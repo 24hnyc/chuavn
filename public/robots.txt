@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /quan-tri
+Disallow: /tai-khoan
+Disallow: /api/
+
+Sitemap: https://chuavn.top/sitemap.xml
