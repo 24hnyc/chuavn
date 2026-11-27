@@ -87,7 +87,7 @@ export function directoryData(params, records, photos, normalize, isPublic) {
   const featured = [];
   if (view === 'home' && offset === 0) {
     const pool = matches.slice();
-    const limit = Math.min(pool.length, 18);
+    const limit = Math.min(pool.length, 3);
     for (let i = 0; i < limit; i++) {
       const draw = i + Math.floor(Math.random() * (pool.length - i));
       [pool[i], pool[draw]] = [pool[draw], pool[i]];

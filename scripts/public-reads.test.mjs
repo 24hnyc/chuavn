@@ -440,6 +440,36 @@ test('directory searches, sitemap and guest session avoid D1 even when the daily
   assert.deepEqual(await (await call('/api/session?public=1')).json(), { user: null });
 });
 
+test('each homepage request samples three distinct public temples from the catalog', async t => {
+  const { call, env, sqlite } = fixture(t);
+  const insert = sqlite.prepare('INSERT INTO records VALUES (?, ?, ?)');
+  const ids = ['example', 'sample-1', 'sample-2', 'sample-3', 'sample-4'];
+  for (const id of ids.slice(1)) {
+    insert.run('temples', id, JSON.stringify({ id, name: id }));
+  }
+  await refreshPublicCatalog(env);
+
+  let draw = 0;
+  t.mock.method(Math, 'random', () => draw);
+  const featured = async () => {
+    const response = await call('/api/temples?view=home');
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('Cache-Control'), 'no-store');
+    const { featured } = await response.json();
+    return featured.map(temple => temple.id);
+  };
+
+  const first = await featured();
+  draw = 0.99;
+  const second = await featured();
+  for (const sample of [first, second]) {
+    assert.equal(sample.length, 3);
+    assert.equal(new Set(sample).size, 3);
+    assert.ok(sample.every(id => ids.includes(id)));
+  }
+  assert.notDeepEqual(new Set(first), new Set(second));
+});
+
 test('a delayed catalog refresh cannot overwrite a newer snapshot', async t => {
   const { env, sqlite, call } = fixture(t);
   const put = env.BUCKET.put.bind(env.BUCKET);

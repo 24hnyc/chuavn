@@ -311,39 +311,10 @@ function bindSearchSuggestions(form) {
 
 function bindFeatured(section, temples, recordReturn) {
   const cards = section.querySelector('.featured-cards');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let start = 0;
-  let timer;
-  const canRotate = () => temples.length > 3 && !motion.matches && !document.hidden &&
-    !cards.contains(document.activeElement) && !cards.matches(':hover');
-  function render() {
-    const visible = Array.from({length: Math.min(3, temples.length)}, (_, i) => temples[(start + i) % temples.length]);
-    cards.innerHTML = visible.map(t => `<a class="featured-card" href="${templePath(t.id)}">
-      ${t.image ? featuredImage(t.image) : '<span class="featured-placeholder" aria-hidden="true">◇</span>'}
-      <span class="featured-copy"><span class="region">${E(localityLabel(t))}</span><strong>${E(t.name)}</strong></span></a>`).join('');
-  }
-  function schedule() {
-    clearTimeout(timer);
-    if (!canRotate()) return;
-    timer = setTimeout(async () => {
-      if (!canRotate()) return;
-      await cards.animate([{opacity: 1}, {opacity: .25}], {duration: 160, easing: 'ease-in'}).finished;
-      if (canRotate()) {
-        start = (start + 3) % temples.length;
-        render();
-        cards.animate([{opacity: .25, transform: 'translateY(4px)'}, {opacity: 1, transform: 'translateY(0)'}],
-          {duration: 280, easing: 'ease-out'});
-      }
-      schedule();
-    }, 8000);
-  }
-  motion.addEventListener('change', schedule);
+  cards.innerHTML = temples.slice(0, 3).map(t => `<a class="featured-card" href="${templePath(t.id)}">
+    ${t.image ? featuredImage(t.image) : '<span class="featured-placeholder" aria-hidden="true">◇</span>'}
+    <span class="featured-copy"><span class="region">${E(localityLabel(t))}</span><strong>${E(t.name)}</strong></span></a>`).join('');
   cards.addEventListener('click', event => { if (event.target.closest('a')) recordReturn(); });
-  for (const event of ['mouseenter','mouseleave','focusin']) cards.addEventListener(event, schedule);
-  cards.addEventListener('focusout', () => queueMicrotask(schedule));
-  document.addEventListener('visibilitychange', schedule);
-  render();
-  schedule();
 }
 
 async function directory(data,home,searchForm,results,requestPage) {

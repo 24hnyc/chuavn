@@ -37060,5 +37060,121 @@ export const templeGuidesData = {
         "VietNamNet · Truyền thuyết ly kỳ ở ngôi chùa cổ có mái xanh nổi bật TP.HCM"
       ]
     ]
+  },
+  "van-son": {
+    "title": "Chùa Vân Sơn (Chùa Núi Một) Côn Đảo – Lịch sử & đường đi",
+    "description": "Chùa Vân Sơn (Vân Sơn Tự – Chùa Núi Một) tại đặc khu Côn Đảo, TP.HCM – ngôi chùa duy nhất trên đảo xây năm 1964, trùng tu 2011 và cẩm nang chiêm bái.",
+    "modified": "2026-11-27",
+    "sections": [
+      {
+        "id": "lich-su",
+        "title": "Lịch sử hình thành Chùa Vân Sơn & Dấu ấn tâm linh giữa biển trời Côn Đảo",
+        "image": {
+          "url": "/van-son-toan-canh.jpg",
+          "caption": "Chánh điện Chùa Vân Sơn (Vân Sơn Tự – Chùa Núi Một) uy nghiêm trên triền núi Côn Đảo"
+        },
+        "paragraphs": [
+          "Tọa lạc trên triền **Núi Một** giữa biển trời Côn Đảo, **Chùa Vân Sơn** (còn gọi là **Vân Sơn Tự** hay **Chùa Núi Một**) là ngôi chùa Phật giáo duy nhất trên quần đảo thiêng liêng này. Với thế đất *tựa sơn hướng thủy* hiếm có – lưng tựa vào sườn núi xanh thẫm, mặt hướng thẳng ra vịnh Côn Sơn, hồ sen An Hải và toàn cảnh trung tâm đảo – ngôi chùa không chỉ là chốn quy hướng tâm linh của người dân địa phương mà còn là điểm dừng chân trang nghiêm của mọi du khách khi đặt chân đến Côn Đảo.",
+          "Theo tư liệu của *Báo Giác Ngộ* và *Phật Sự Online*, **Vân Sơn Tự** được khởi dựng vào năm **1964** dưới sự vận động của cố **Hòa thượng Thích Tâm Giác** (Tổ khai sơn chùa Vĩnh Nghiêm, TP.HCM) cùng chư tôn đức Phật giáo thời bấy giờ. Ban đầu, công trình chỉ là một tịnh thất nhỏ dựng trên triền núi trong bối cảnh Côn Đảo đang là chốn lao tù giam cầm hàng vạn chiến sĩ cách mạng và đồng bào yêu nước.",
+          "Ý nghĩa ra đời của ngôi chùa mang đậm tinh thần từ bi và nhân văn sâu sắc: nương theo tiếng chuông U minh và lời kinh tiếng kệ hằng đêm để xoa dịu nỗi đau tinh thần cho những người tù chính trị nơi địa ngục trần gian, đồng thời cầu siêu độ cho hương linh các anh hùng liệt sĩ đã anh dũng hy sinh trên mảnh đất Côn Đảo. Trải qua nhiều biến động của chiến tranh và thời cuộc, có giai đoạn chùa bị bỏ hoang, xuống cấp nặng nề.",
+          "Bước ngoặt phục hưng diễn ra vào giữa tháng **8/2010**, khi được sự cho phép của các cơ quan chức năng cùng sự chung tay đóng góp của Giáo hội Phật giáo Việt Nam, Quỹ Thiện Tâm, Báo Công an Nhân dân và các mạnh thường quân trên cả nước, công trình đại trùng tu và mở rộng **Chùa Vân Sơn** được chính thức khởi công. Đến tháng **4/2011**, ngôi chùa hoàn thành với quy mô khang trang, bề thế nhưng vẫn giữ trọn nét trầm mặc hài hòa với núi rừng hải đảo. Từ tháng **8/2018**, chùa do **Thượng tọa Thích Trung Sơn** đảm nhiệm trọng trách trụ trì, tiếp tục duy trì nếp sinh hoạt tu học và các hoạt động Phật sự trang nghiêm nơi đảo xa.",
+          "Với tổng diện tích quy hoạch khuôn viên hàng nghìn mét vuông bám theo triền dốc tự nhiên của Núi Một, lần trùng tu năm 2010–2011 đã khôi phục lại gần như toàn bộ hệ thống công trình thờ tự truyền thống, biến **Vân Sơn Tự** từ một ngôi tịnh thất nhỏ bé năm 1964 trở thành một quần thể văn hóa tâm linh hoàn chỉnh, xứng tầm với vị thế là ngôi chùa Phật giáo duy nhất của đặc khu Côn Đảo."
+        ]
+      },
+      {
+        "id": "kien-truc",
+        "title": "Kiến trúc Á Đông trên triền Núi Một, Cổng Tam quan & Gác chuông gỗ",
+        "image": {
+          "url": "/van-son-cong.jpg",
+          "caption": "Cổng Tam quan Vân Sơn Tự nổi bật với mái ngói đỏ và sắc vàng truyền thống dưới tán rừng Côn Đảo"
+        },
+        "paragraphs": [
+          "Tổng thể kiến trúc **Chùa Vân Sơn (Chùa Núi Một)** được thiết kế theo phong cách Phật giáo truyền thống Á Đông, kết hợp hài hòa giữa đường nét cổ tự Việt Nam và địa hình dốc tự nhiên của sườn núi. Ngay từ chân núi, du khách sẽ bắt gặp **Cổng Tam quan** mang sắc vàng trang nhã với hệ thống mái chồng diêm lợp ngói mũi hài đỏ thắm, các đầu đao uốn cong thanh thoát ẩn hiện dưới tán bàng cổ thụ và cây rừng xanh mát.",
+          "Qua cổng Tam quan là hành trình leo **hơn 200 bậc đá** uốn lượn men theo sườn núi dẫn lên sân chùa. Dọc hai bên lối đi rợp bóng cây rừng tự nhiên, tiếng gió biển thổi qua tán lá hòa cùng không khí thanh khiết giúp bước chân hành hương trở nên nhẹ nhàng, thư thái. Càng lên cao, tầm nhìn càng mở rộng, để lộ dần bức tranh sơn thủy hữu tình của hồ An Hải, rừng núi trùng điệp và vịnh biển Côn Sơn xanh ngắt phía xa.",
+          "Khuôn viên trên đỉnh triền núi gồm **sân chùa lát gạch rộng rãi**, **Chánh điện**, **Gác chuông**, **Nhà Tổ** và **khu vực thờ tự ngoài trời**. Ngôi **Chánh điện** nổi bật với kết cấu gỗ lim vững chãi, hai tầng mái ngói đỏ cong vút gắn lưỡng long chầu nguyệt trên bờ nóc; phía trước treo hoành phi đề chữ **Chùa Vân Sơn**. Bên trong nội điện, các cột gỗ lớn sơn son thếp vàng cùng hệ thống bao lam, hoành phi câu đối chạm trổ công phu tạo nên không gian thờ tự trang nghiêm, ấm áp.",
+          "Đứng sừng sững bên góc sân chùa là **Gác chuông** hai tầng tám mái bằng gỗ tự nhiên, nơi treo quả **Đại hồng chung** uy nghi. Mỗi buổi sáng sớm và chiều tà, tiếng chuông chùa Vân Sơn ngân vang từ sườn Núi Một vọng xuống mặt hồ An Hải và lan tỏa ra biển Đông, gợi nhắc truyền thống cầu siêu và giữ gìn sự bình an cho mảnh đất linh thiêng này."
+        ]
+      },
+      {
+        "id": "bao-vat",
+        "title": "Tôn tượng Quán Thế Âm hướng biển & Không gian nội điện trang nghiêm",
+        "image": {
+          "url": "/van-son-quan-am.jpg",
+          "caption": "Tôn tượng Bồ-tát Quán Thế Âm cao khoảng 2m đứng trên đài sen giữa sân Chùa Vân Sơn Côn Đảo"
+        },
+        "paragraphs": [
+          "Điểm nhấn tâm linh nổi bật ngay giữa khoảng sân trước Chánh điện là **tôn tượng Bồ-tát Quán Thế Âm** cao khoảng **2 mét** bằng đá trắng thanh khiết, đứng uy nghiêm trên đài sen chạm khắc tinh xảo, tay cầm tịnh bình cam lồ hướng tầm nhìn ra biển Đông bao la. Hình ảnh Bồ-tát từ bi đứng giữa trời mây Côn Đảo tượng trưng cho sự che chở, ban bình an cho ngư dân vươn khơi bám biển và du khách phương xa.",
+          "Bước vào bên trong **Chánh điện Vân Sơn Tự**, hương án trung tâm tôn trí trang nghiêm tôn tượng **Đức Phật Thích Ca Mâu Ni** cùng **Bồ-tát Quán Thế Âm** và **Bồ-tát Địa Tạng** – vị Bồ-tát đại nguyện cứu độ chúng sinh nơi u minh, vô cùng phù hợp với ý nghĩa lịch sử cầu siêu cho các bậc tiền nhân và anh hùng liệt sĩ tại Côn Đảo. Hai bên vách và cột gỗ treo nhiều đôi câu đối chữ Quốc ngữ và Hán tự ca ngợi công hạnh từ bi, trí tuệ của chư Phật.",
+          "Ngoài khu vực Chánh điện chính, khuôn viên chùa còn bố trí **Nhà Tổ**, khu vực thờ **Hương linh các anh hùng liệt sĩ** và **vườn cây cảnh** được chăm chút xanh tươi quanh năm. Từ lan can đá trước sân tượng Quán Thế Âm, du khách có thể thu vào tầm mắt toàn bộ mặt hồ An Hải lặng sóng cùng đầm sen nở rộ mỗi độ hè về, tạo nên một trong những góc ngắm cảnh đẹp và thanh bình bậc nhất tại Côn Đảo.",
+          "Bên cạnh giá trị kiến trúc gỗ lim chạm trổ tinh xảo, không gian quanh sân chùa còn lưu giữ nhiều tán bàng cổ thụ và hoa sứ trắng tỏa hương dịu nhẹ giữa nắng gió biển khơi. Vào những buổi bình minh hoặc chiều muộn, sương mù nhẹ giăng qua đỉnh Núi Một quyện cùng khói hương trầm tạo nên khung cảnh huyền ảo đúng như tên gọi **Vân Sơn Tự** – ngôi chùa trên núi mây của biển đảo phương Nam."
+        ]
+      },
+      {
+        "id": "van-hoa-tu-hoc",
+        "title": "Đời sống tâm linh Côn Đảo & Các dịp lễ lớn tại Vân Sơn Tự",
+        "image": {
+          "url": "/van-son-gac-chuong.jpg",
+          "caption": "Gác chuông hai tầng mái cong bằng gỗ lưu giữ Đại hồng chung tại Chùa Vân Sơn Côn Đảo"
+        },
+        "paragraphs": [
+          "Là ngôi chùa Phật giáo duy nhất trên quần đảo, **Vân Sơn Tự** giữ vai trò trung tâm trong đời sống tín ngưỡng, tu học của nhân dân và Phật tử tại đặc khu Côn Đảo. Hằng tháng vào các ngày **mùng 1, ngày rằm âm lịch** và đặc biệt vào các dịp đại lễ như **Tết Nguyên Đán, Rằm tháng Giêng, Đại lễ Phật Đản, lễ Vu Lan báo hiếu**, đông đảo người dân địa phương và du khách thập phương lại tìm về chùa dâng hương lễ Phật, cầu nguyện quốc thái dân an.",
+          "Đặc biệt, trong hành trình tri ân về nguồn tại Côn Đảo – bên cạnh việc viếng **Nghĩa trang Hàng Dương**, **Đền thờ Côn Đảo** hay **Miếu Bà Phi Yến** – hầu hết các đoàn khách và Phật tử đều dành thời gian lên **Chùa Núi Một** thắp nén tâm hương, lắng nghe tiếng chuông chiều và chiêm nghiệm về lịch sử bi tráng nhưng hào hùng của dân tộc.",
+          "Dưới sự hướng dẫn của **Thượng tọa Thích Trung Sơn** cùng Tăng chúng bổn tự, chùa thường xuyên tổ chức các khóa lễ cầu siêu, trai đàn chẩn tế tưởng niệm anh linh các chiến sĩ cách mạng, đồng thời tích cực tham gia các chương trình an sinh xã hội, giữ gìn nếp sống thiền môn thanh tịnh giữa điểm đến du lịch tâm linh nổi tiếng bậc nhất miền Nam.",
+          "Không chỉ phục vụ đời sống tâm linh của cư dân trên đảo, **Chùa Vân Sơn** còn là điểm tựa tinh thần cho lực lượng cán bộ, chiến sĩ đang ngày đêm bảo vệ chủ quyền biển đảo quê hương. Tiếng chuông chùa ngân vang mỗi sớm mai và chiều tà hòa cùng nhịp sóng vỗ bờ vịnh Côn Sơn đã trở thành âm thanh quen thuộc, gắn kết giữa đạo pháp với lòng yêu nước và truyền thống uống nước nhớ nguồn của dân tộc Việt Nam.",
+          "Đối với những Phật tử lần đầu đến Côn Đảo, khoảnh khắc đứng trên sân chùa nhìn xuống mặt hồ An Hải phẳng lặng và những triền núi xanh ngát thường mang lại cảm giác bình an sâu lắng. Nhiều người chọn viếng **Chùa Núi Một** vào buổi sáng sớm hoặc cuối buổi chiều để vừa tránh nắng gắt vùng biển đảo, vừa có thời gian tĩnh tâm lễ Phật và ngắm trọn vẹn bức tranh thiên nhiên kỳ vĩ của đặc khu Côn Đảo."
+        ]
+      },
+      {
+        "id": "chiem-bai",
+        "title": "Chùa Vân Sơn (Chùa Núi Một) ở đâu? Hướng dẫn đường đi & lưu ý đi lễ",
+        "paragraphs": [
+          "**Địa chỉ & Tên gọi:** **Chùa Vân Sơn (Vân Sơn Tự – Chùa Núi Một)** tọa lạc trên triền **Núi Một, đường Hà Huy Giáp, Khu 3, đặc khu Côn Đảo, TP. Hồ Chí Minh** (*trước 01/07/2025 thuộc huyện Côn Đảo, tỉnh Bà Rịa – Vũng Tàu*). Lưu ý một số danh bạ cũ từng ghi nhầm dấu thành *Chùa Vạn Sơn*, tên chính thức khắc trên cổng tam quan và chánh điện là **Vân Sơn Tự / Chùa Vân Sơn**.",
+          "**Hướng dẫn đường đi:** Chùa nằm cách trung tâm thị trấn Côn Sơn cũ khoảng **1,6 km** theo hướng đường Hà Huy Giáp (gần khu vực hồ An Hải). Từ trung tâm đảo, bạn di chuyển bằng xe máy, xe điện hoặc taxi khoảng 5–7 phút là tới bãi đỗ xe dưới chân Núi Một, sau đó đi bộ men theo hơn **200 bậc thang đá** rợp bóng cây để lên tới sân Chánh điện.",
+          "**Giờ mở cửa & Chi phí:** Chùa mở cửa đón Phật tử và du khách từ **07:00 đến 18:00** hằng ngày (mở rộng hơn vào các ngày mùng 1, ngày rằm và dịp lễ Tết). Chùa hoàn toàn **miễn phí vé vào cửa** và có khu vực gửi xe dưới chân núi.",
+          "**Lưu ý khi chiêm bái & Kết nối tuyến tâm linh:** Khi lên chùa, du khách nên mang giày thể thao hoặc dép đế thấp để thuận tiện leo bậc đá, mặc trang phục kín đáo, lịch sự (áo có tay, quần hoặc váy dài qua gối), giữ gìn vệ sinh chung và không xả rác xuống sườn núi (khu vực rừng núi có khỉ tự nhiên sinh sống nên cần chú ý bảo quản tư trang, đồ ăn). Nếu bạn hành hương theo trục **Bà Rịa – Vũng Tàu – Côn Đảo (TP.HCM)**, có thể tìm hiểu thêm các ngôi chùa nổi tiếng cùng địa bàn trước khi ra đảo như [Vạn Phật Quang Đại Tòng Lâm](/chua/chua-dai-tong-lam-vung-tau), [Thích Ca Phật Đài](/chua/thich-ca-phat-dai-vung-tau), [Niết Bàn Tịnh Xá](/chua/niet-ban-tinh-xa-vung-tau) và [Chùa Hải Vân](/chua/hai-van-vung-tau).",
+          "**Kinh nghiệm chọn thời điểm vãn cảnh:** Thời tiết Côn Đảo đẹp và biển êm nhất thường từ tháng **3 đến tháng 9** dương lịch, thích hợp để kết hợp hành hương lễ Phật buổi sáng sớm tại Chùa Vân Sơn và tham quan hồ An Hải, bãi Đầm Trầu hay nghĩa trang Hàng Dương trong cùng ngày. Nếu đi vào mùa gió chướng cuối năm, bạn nên khởi hành lên chùa từ khung giờ 07:00–09:00 để tận hưởng ánh nắng dịu nhẹ, không khí trong lành và tầm nhìn quang đãng nhất ra vịnh Côn Sơn."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Chùa Vân Sơn (Chùa Núi Một) Côn Đảo được xây dựng từ năm nào?",
+        "a": "Chùa Vân Sơn (Vân Sơn Tự) được khởi dựng vào năm 1964 theo sáng kiến của cố Hòa thượng Thích Tâm Giác nhằm cầu siêu cho các tù nhân chính trị và liệt sĩ tại Côn Đảo, sau đó được đại trùng tu khang trang từ tháng 8/2010 đến tháng 4/2011."
+      },
+      {
+        "q": "Chùa Vạn Sơn và Chùa Vân Sơn Côn Đảo có phải là một không?",
+        "a": "Đúng, đó là cùng một ngôi chùa trên Núi Một tại Côn Đảo. Tên chính thức khắc trên cổng tam quan là Vân Sơn Tự (Chùa Vân Sơn) hoặc gọi dân gian là Chùa Núi Một; một số tài liệu cũ ghi nhầm dấu thành Chùa Vạn Sơn."
+      },
+      {
+        "q": "Chùa Vân Sơn Côn Đảo mở cửa mấy giờ và có thu vé tham quan không?",
+        "a": "Chùa mở cửa đón Phật tử và du khách từ 07:00 đến 18:00 hằng ngày (mở rộng vào mùng 1, rằm và các dịp lễ lớn) và hoàn toàn miễn phí vé vào cửa."
+      },
+      {
+        "q": "Đường lên Chùa Núi Một Côn Đảo có khó đi không?",
+        "a": "Chùa cách trung tâm Côn Đảo khoảng 1,6 km theo đường Hà Huy Giáp. Xe máy và ô tô có thể chạy tới chân núi, sau đó bạn đi bộ theo hơn 200 bậc thang đá có tay vịn và bóng cây mát để lên sân chùa."
+      },
+      {
+        "q": "Đi lễ Chùa Vân Sơn Côn Đảo cần lưu ý những gì?",
+        "a": "Bạn nên mặc trang phục kín đáo, đi giày dép gọn nhẹ để leo bậc đá, giữ trật tự trong Chánh điện, không xả rác xuống núi và chú ý tư trang vì khu vực sườn núi có khỉ hoang dã sinh sống."
+      }
+    ],
+    "sources": [
+      [
+        "https://giacngo.vn/anh-chua-van-son-dau-an-tam-linh-giua-bien-troi-con-dao-post74900.html",
+        "Báo Giác Ngộ Online · Chùa Vân Sơn: Dấu ấn tâm linh giữa biển trời Côn Đảo"
+      ],
+      [
+        "https://giacngo.vn/ngoi-chua-giua-dao-xa-post16322.html",
+        "Báo Giác Ngộ Online · Ngôi chùa giữa đảo xa (lịch sử kiến tạo 1964 và trùng tu 2010–2011)"
+      ],
+      [
+        "https://phatsuonline.vn/con-dao-cong-bo-quyet-dinh-bo-nhiem-tru-tri-chua-van-son-163513",
+        "Phật Sự Online · Công bố quyết định bổ nhiệm Thượng tọa Thích Trung Sơn trụ trì Chùa Vân Sơn"
+      ],
+      [
+        "https://mia.vn/cam-nang-du-lich/top-5-diem-du-lich-tam-linh-con-dao-dang-den-nhat-6930",
+        "MIA.vn · Chùa Núi Một (Vân Sơn Tự) trong hành trình tâm linh Côn Đảo"
+      ]
+    ]
   }
 };
