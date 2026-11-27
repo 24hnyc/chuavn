@@ -3,27 +3,30 @@ import { isDuplicateTemple, templeLocality, templeLocalityIndex, templeSuggestio
 import { legalPages } from '../legal-pages.mjs';
 import { directoryData, isDirectoryPath, renderDirectoryShell } from './directory.mjs';
 import { isPageNavigation, notFoundResponse } from './not-found.mjs';
-import { greatCompassionArticle, greatCompassionMetadata, renderGreatCompassionArticle, renderScriptureLibrary, scriptureLibrary } from './scripture-library.mjs';
+import { greatCompassionArticle, renderGreatCompassionArticle, renderScriptureLibrary, renderScriptureArticle, scriptureArticleMetadata, scriptureArticleRoute, scriptureEntries, scriptureLibrary, prepareScripture, scriptureListingSQL, scriptureWriteSQL } from './scripture-library.mjs';
 import { stayFields, validateStay } from './stays.mjs';
 import { canReplyToComment, commentAuthor, commentEmailTemplateId, limitGuestComments, notifyCommentApproval, validateCommentEmail } from './comment-notifications.mjs';
 import { defaultCommentEmail } from '../public/comment-email.js';
-import { escapeHTML, renderTempleGuide } from '../public/temple-guide.js';
-import { templeGuidesData } from '../public/temple-guides-data.js';
+import { withoutHeaderAccount } from '../public/html.js';
+import { escapeHTML, renderTempleGuide } from '../public/temple-guide-renderer.js';
 import { selectTempleCover } from '../public/temple-cover.js';
 import { renderTempleDetail, renderTempleOverview } from '../public/temple-detail.js';
 import { renderNextTempleEvent, startOf } from '../public/temple-events.js';
 import { excerpt, isHistorical, postPath, renderPostArticle, renderPostCards } from '../public/temple-post.js';
 import { fallbackRecords } from './fallback-records.mjs';
-import { photoAtPath, publicCatalog, refreshPublicCatalog, templeContent } from './public-content.mjs';
+import { ensurePublicIndexes, photoAtPath, publicCatalog, refreshPublicCatalog, templeContent } from './public-content.mjs';
+import { clearTempleCovers, contributionsForUser } from './contribution-queries.mjs';
+import { practiceResponse } from './practice.mjs';
+import { addPublicCanonical, canonicalTempleId, publicRedirectPath } from './public-routes.mjs';
+import { informationPage, informationRoute, informationListingSQL, informationWriteSQL, initialInformationArticle, informationEntries, prepareInformation, informationIndex, informationArticle } from './information.mjs';
+import { informationImagePrefix, informationImagePublishedSQL, informationMediaEntries, informationMediaSQL, informationPublicPhotosSQL, informationArticleSQL, matchesInformationURL } from './information.mjs';
+import { informationImagePath } from '../public/rich-editor-model.js';
 
 // D1 Helpers with Fallback
 const get = async (db, kind, id) => {
   try {
     const row = await db.prepare('SELECT body FROM records WHERE kind=? AND id=?').bind(kind, id).first();
     if (row && row.body) return JSON.parse(row.body);
-    if (fallbackRecords[kind] && fallbackRecords[kind][id]) {
-      return fallbackRecords[kind][id];
-    }
     return null;
   } catch (err) {
     if (fallbackRecords[kind] && fallbackRecords[kind][id]) {
@@ -36,13 +39,7 @@ const get = async (db, kind, id) => {
 const all = async (db, kind) => {
   try {
     const { results } = await db.prepare('SELECT body FROM records WHERE kind=? ORDER BY rowid').bind(kind).all();
-    if (results && results.length > 0) {
-      return results.map(r => JSON.parse(r.body));
-    }
-    if (fallbackRecords[kind]) {
-      return Object.values(fallbackRecords[kind]);
-    }
-    return [];
+    return results.map(r => JSON.parse(r.body));
   } catch (err) {
     if (fallbackRecords[kind]) {
       return Object.values(fallbackRecords[kind]);
@@ -51,10 +48,9 @@ const all = async (db, kind) => {
   }
 };
 
-const put = async (db, kind, item) => {
-  await db.prepare('INSERT INTO records VALUES (?,?,?) ON CONFLICT(kind,id) DO UPDATE SET body=excluded.body')
-    .bind(kind, item.id, JSON.stringify(item)).run();
-};
+const putStatement = (db, kind, item) => db.prepare('INSERT INTO records VALUES (?,?,?) ON CONFLICT(kind,id) DO UPDATE SET body=excluded.body')
+  .bind(kind, item.id, JSON.stringify(item));
+const put = (db, kind, item) => putStatement(db, kind, item).run();
 
 const del = async (db, kind, id) => {
   await db.prepare('DELETE FROM records WHERE kind=? AND id=?').bind(kind, id).run();
@@ -169,7 +165,7 @@ const imageMime = bytes => {
 
 const imageId = url => /^\/anh\/([a-f0-9-]{36})$/.exec(url || '')?.[1];
 
-async function saveImage(bucket, encoded) {
+async function saveImage(bucket, encoded, prefix = '') {
   if (typeof encoded !== 'string' || encoded.length > 5_592_408 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) {
     fail('Ảnh tải lên phải nhỏ hơn hoặc bằng 4 MB.');
   }
@@ -177,10 +173,10 @@ async function saveImage(bucket, encoded) {
   const mime = imageMime(bytes);
   if (!mime || bytes.length > 4 * 1024 * 1024) fail('Chọn tệp JPG, PNG hoặc WebP hợp lệ, tối đa 4 MB.');
   const id = randomUUID();
-  await bucket.put(id, bytes, {
+  await bucket.put(prefix + id, bytes, {
     httpMetadata: { contentType: mime }
   });
-  return '/anh/' + id;
+  return (prefix ? '/anh-thong-tin/' : '/anh/') + id;
 }
 
 async function saveContent(db, bucket, kind, input) {
@@ -199,15 +195,8 @@ async function saveContent(db, bucket, kind, input) {
     const previousImage = imageId(old?.url);
     if (input.upload) item.url = await saveImage(bucket, input.upload);
     else if (!previousImage || item.url !== old.url) needed(safeLink(item.url, true), 'Tải ảnh lên hoặc nhập URL ảnh.');
-    if (previousImage && old.url !== item.url) await bucket.delete(previousImage);
     safeLink(item.license);
     item.cover = item.cover === 'true';
-    if (item.cover && isPublic(item)) {
-      const allPhotos = await all(db, 'photos');
-      for (const photo of allPhotos.filter(p => p.id !== old?.id && p.temple === item.temple && p.cover && isPublic(p))) {
-        await put(db, 'photos', { ...photo, cover: false, revision: (photo.revision ?? 0) + 1 });
-      }
-    }
   } else if (kind === 'stays') {
     validateStay(item, fail);
   } else {
@@ -235,9 +224,12 @@ async function saveContent(db, bucket, kind, input) {
     const { meta } = await db.prepare(`UPDATE records SET body=? WHERE kind='stays' AND id=? AND json_extract(body,'$.revision')=?`)
       .bind(JSON.stringify(record), id, old.revision).run();
     if (!meta.changes) fail('Dữ liệu vừa được thay đổi. Đóng biểu mẫu và tải lại danh sách trước khi sửa.', 409);
+  } else if (kind === 'photos' && item.cover && isPublic(item)) {
+    await db.batch([db.prepare(clearTempleCovers).bind(item.temple, id), putStatement(db, kind, record)]);
   } else {
     await put(db, kind, record);
   }
+  if (kind === 'photos' && imageId(old?.url) && old.url !== item.url) await bucket.delete(imageId(old.url));
   return { ...item, id };
 }
 
@@ -350,16 +342,21 @@ function articleHead({ title, description, canonical, image, schema }) {
     '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>';
 }
 
+async function templePageData(db, temple) {
+  const [content, guide] = await Promise.all([templeContent(db, temple.id), get(db, 'guides', temple.id)]);
+  return { temple: { ...temple, ...templeLocality(temple, normalize) }, ...content, guide };
+}
+
 function renderGuidePage(html, data, origin) {
   const { temple, photos, posts, events, stays, comments } = data;
-  const guide = renderTempleGuide(temple, '', photos);
+  const guide = renderTempleGuide(temple, '', photos, data.guide);
   const photo = selectTempleCover(photos);
   const sortedEvents = [...events].sort((a,b) => startOf(a)-startOf(b));
   const article = renderTempleDetail({
-    temple, cover: photo, overview: renderTempleOverview(temple, guide, stays, photos, comments), nextEvent: renderNextTempleEvent(sortedEvents),
+    temple, cover: photo, overview: renderTempleOverview(temple, guide, stays, photos, comments, data.guide), nextEvent: renderNextTempleEvent(sortedEvents),
     fallbackPosts: posts.length ? renderPostCards(temple, posts, comments) : ''
   });
-  const custom = templeGuidesData[temple.id];
+  const custom = data.guide;
   const title = custom?.title || (temple.name + (temple.province ? ' (' + temple.province + ')' : '') + ' – Lịch sử, kiến trúc và cẩm nang đi lễ');
   const description = (custom?.description || temple.description || [temple.name, temple.address || temple.ward, temple.province].filter(Boolean).join(', ')).slice(0, 160);
   const modified = custom?.modified || temple.verified || undefined;
@@ -410,7 +407,7 @@ function renderLegalPage(html, page, email) {
 }
 
 // API Handler
-async function handleApi(request, env, url) {
+async function handleApi(request, env, url, ctx) {
   const route = url.pathname.split('/').slice(2).map(decodeURIComponent);
   const [section, id, action] = route;
   if (request.method === 'GET' && section === 'wards' && !id) return { wards: wardOptions(url.searchParams.get('province'), normalize) };
@@ -421,7 +418,7 @@ async function handleApi(request, env, url) {
   if (request.method === 'GET' && section === 'temples' && id) {
     const temple = await get(env.DB, 'temples', id);
     if (!isPublic(temple)) fail('Không tìm thấy chùa.', 404);
-    return { temple: { ...temple, ...templeLocality(temple, normalize) }, ...await templeContent(env.DB, id) };
+    return templePageData(env.DB, temple);
   }
   const current = await session(request, env.DB);
   const user = current.user;
@@ -434,29 +431,31 @@ async function handleApi(request, env, url) {
     }
     if (section === 'contributions') {
       if (!user) fail('Đăng nhập để xem đóng góp.', 401);
-      const suggestions = await all(env.DB, 'suggestions');
-      const comments = await all(env.DB, 'comments');
-      const temples = await all(env.DB, 'temples');
-      const templeMap = new Map(temples.map(t => [t.id, t]));
-      const contentPosts = await all(env.DB, 'posts');
-      const contentPhotos = await all(env.DB, 'photos');
-      const targetMap = new Map([...contentPosts, ...contentPhotos].map(c => [c.id, c]));
-
-      const items = [...suggestions, ...comments].filter(item => item.userId === user.id).map(item => ({
-        kind: item.kind || 'suggestions',
-        temple: item.temple,
-        name: templeMap.get(item.temple)?.name,
-        label: item.field || targetMap.get(item.target)?.title,
-        text: item.text ?? item.value,
-        status: item.status,
-        note: item.note,
-        created: item.created
-      }));
-      return items.sort((a, b) => b.created.localeCompare(a.created));
+      const { results } = await env.DB.prepare(contributionsForUser).bind(user.id).all();
+      return results.map(({ body, name, title }) => {
+        const item = JSON.parse(body);
+        return { kind: item.kind || 'suggestions', temple: item.temple, name: name ?? undefined,
+          label: item.field || title || undefined,
+          text: item.text ?? item.value, status: item.status, note: item.note, created: item.created };
+      });
     }
     if (section === 'admin') {
       requireAdmin(user);
       if (id === 'email-template') return (await get(env.DB, 'settings', commentEmailTemplateId))?.template ?? defaultCommentEmail;
+      if (id === 'information' && !action) {
+        const { results } = await env.DB.prepare("SELECT body FROM records WHERE kind='information' ORDER BY rowid DESC").all();
+        return informationEntries(results.map(row => JSON.parse(row.body)));
+      }
+      if (id === 'information' && action === 'media') {
+        const [uploads, photos] = await Promise.all([
+          env.DB.prepare(informationMediaSQL).all(), env.DB.prepare(informationPublicPhotosSQL).all(),
+        ]);
+        return informationMediaEntries(uploads.results,photos.results);
+      }
+      if (id === 'scriptures' && !action) {
+        const { results } = await env.DB.prepare("SELECT body FROM records WHERE kind='scriptures' ORDER BY rowid").all();
+        return scriptureEntries(results.map(row => JSON.parse(row.body)));
+      }
       if (!['temples', 'suggestions', 'comments', ...Object.keys(contentFields)].includes(id)) fail('Không tìm thấy mục quản trị.', 404);
       const items = await all(env.DB, id);
       if (id === 'temples') return items.map(item => ({ ...item, ...templeLocality(item, normalize) }));
@@ -475,7 +474,7 @@ async function handleApi(request, env, url) {
   }
 
   if (request.method === 'POST') {
-    const photoUpload = section === 'admin' && id === 'photos';
+    const photoUpload = section === 'admin' && (id === 'photos' || (id === 'information' && action === 'image'));
     if (section === 'admin') requireAdmin(user);
     const input = await readJSON(request, photoUpload ? 6_000_000 : undefined);
 
@@ -525,6 +524,38 @@ async function handleApi(request, env, url) {
       return { id: record.id, status: record.status };
     }
     if (section === 'admin') {
+      async function updateCatalog() {
+        const job = refreshPublicCatalog(env).catch(error => console.error('Catalog update failed after saving', error.message));
+        if (ctx?.waitUntil) ctx.waitUntil(job);
+        else await job;
+      }
+      if (id === 'information' && action === 'image') {
+        const url = await saveImage(env.BUCKET, input.upload, informationImagePrefix);
+        try {
+          await put(env.DB, 'information-media', {id:url,url,name:clean(input.name,180)});
+        } catch(error) {
+          await env.BUCKET.delete(informationImagePrefix + informationImagePath.exec(url)[1]).catch(() => {});
+          throw error;
+        }
+        return {url};
+      }
+      if (id === 'information' && !action) {
+        const row = typeof input.id === 'string' && await env.DB.prepare("SELECT body FROM records WHERE kind='information' AND id=?").bind(input.id).first();
+        const previous = row ? JSON.parse(row.body) : null;
+        const item = prepareInformation(input, previous, fail);
+        const saved = await env.DB.prepare(informationWriteSQL).bind(item.slug, item.id, JSON.stringify(item), previous?.revision ?? 0).run();
+        if (!saved.meta.changes) fail('Đường dẫn đã được sử dụng hoặc bài viết vừa thay đổi. Hãy kiểm tra lại trước khi lưu.',409);
+        await updateCatalog();
+        return informationEntries([item])[0];
+      }
+      if (id === 'scriptures' && !action) {
+        const row = typeof input.id === 'string' && await env.DB.prepare("SELECT body FROM records WHERE kind='scriptures' AND id=?").bind(input.id).first();
+        const previous = row ? JSON.parse(row.body) : null;
+        const item = prepareScripture(input, previous, slug, fail);
+        const saved = await env.DB.prepare(scriptureWriteSQL).bind(item.id, JSON.stringify(item), previous?.revision ?? 0).run();
+        if (!saved.meta.changes) fail('Bài kinh vừa được thay đổi. Hãy tải lại danh sách trước khi sửa.', 409);
+        return scriptureEntries([item]).find(entry => entry.id === item.id);
+      }
       if (id === 'email-template') {
         const template = validateCommentEmail(input, fail);
         await put(env.DB, 'settings', { id: commentEmailTemplateId, template });
@@ -550,12 +581,17 @@ async function handleApi(request, env, url) {
             throw error;
           }
         }
+        if (input.preview !== true) await updateCatalog();
         return { count: staged.length };
       }
-      if (id === 'temples') return saveTemple(env.DB, input);
-      if (Object.hasOwn(contentFields, id)) return saveContent(env.DB, env.BUCKET, id, input);
+      if (id === 'temples' || Object.hasOwn(contentFields, id)) {
+        const saved = id === 'temples' ? await saveTemple(env.DB, input) : await saveContent(env.DB, env.BUCKET, id, input);
+        if (['temples', 'posts', 'photos'].includes(id)) await updateCatalog();
+        return saved;
+      }
       if (['suggestions', 'comments'].includes(id)) {
         const item = await review(env.DB, id, input, user);
+        if (id === 'suggestions' && item.status === 'approved') await updateCatalog();
         if (id === 'comments' && item.status === 'approved' && item.email) {
           const [temple, target, settings] = await Promise.all([
             get(env.DB, 'temples', item.temple), get(env.DB, item.kind, item.target), get(env.DB, 'settings', commentEmailTemplateId)
@@ -573,12 +609,25 @@ async function handleApi(request, env, url) {
 // Main Fetch Handler
 export default {
   async scheduled(_event, env) {
+    await ensurePublicIndexes(env.DB);
     await refreshPublicCatalog(env);
   },
   async fetch(request, env, ctx) {
     try {
       const url = new URL(request.url);
       const origin = env.PAGODA_PUBLIC_ORIGIN || url.origin;
+      const navigation = request.method === 'GET' || request.method === 'HEAD';
+      const redirectPath = navigation ? publicRedirectPath(url.pathname) : undefined;
+      if (url.protocol === 'http:' && origin === 'https://' + url.host) {
+        const secure = new URL(origin);
+        secure.pathname = redirectPath || url.pathname;
+        secure.search = url.search;
+        return Response.redirect(secure, navigation ? 301 : 308);
+      }
+      if (redirectPath) return Response.redirect(new URL(redirectPath + url.search, origin), 301);
+      if (url.pathname === '/api/tu-tap/bai-tung' || url.pathname.startsWith('/tu-tap/am-thanh/')) {
+        return await practiceResponse(request, env, url);
+      }
 
       // 0. Robots.txt
       if (url.pathname === '/robots.txt') {
@@ -595,7 +644,7 @@ export default {
 
       // 0.1 Dynamic Sitemap.xml from D1
       if (url.pathname === '/sitemap.xml') {
-        const { temples, posts } = await publicCatalog(env.BUCKET);
+        const { temples, posts, information } = await publicCatalog(env.BUCKET);
         const visibleTempleIds = new Set(temples.map(temple => temple.id));
         const today = new Date().toISOString().slice(0, 10);
 
@@ -603,8 +652,12 @@ export default {
         xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
         xml += `  <url><loc>${origin}/</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>\n`;
         xml += `  <url><loc>${origin}/danh-sach</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>\n`;
+        xml += `  <url><loc>${origin}/tu-tap/</loc></url>\n`;
         xml += `  <url><loc>${origin}${scriptureLibrary.path}</loc></url>\n`;
         xml += `  <url><loc>${origin}${greatCompassionArticle.path}</loc></url>\n`;
+        for (const path of [informationPage.path, ...informationEntries(information).filter(item => item.visibility === 'published').map(item => item.href)]) {
+          xml += `  <url><loc>${origin}${path}</loc></url>\n`;
+        }
         xml += `  <url><loc>${origin}/dieu-khoan</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>\n`;
         xml += `  <url><loc>${origin}/chinh-sach</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>\n`;
 
@@ -624,7 +677,7 @@ export default {
           status: 200,
           headers: {
             'Content-Type': 'application/xml; charset=utf-8',
-            'Cache-Control': 'public, max-age=3600',
+            'Cache-Control': 'public, max-age=30, must-revalidate',
             'X-Content-Type-Options': 'nosniff'
           }
         });
@@ -632,7 +685,7 @@ export default {
 
       // 1. API Endpoints
       if (url.pathname.startsWith('/api/')) {
-        const result = await handleApi(request, env, url);
+        const result = await handleApi(request, env, url, ctx);
         const headers = new Headers({
           'Content-Type': 'application/json; charset=utf-8',
           'Cache-Control': 'no-store',
@@ -644,6 +697,18 @@ export default {
       }
 
       // 2. Dynamic Images from R2: /anh/:id
+      const informationImage = informationImagePath.exec(url.pathname);
+      if (informationImage) {
+        if (!navigation) return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+        const visible = await env.DB.prepare(informationImagePublishedSQL).bind(url.pathname).first();
+        if (!visible && (await session(request, env.DB)).user?.role !== 'admin') fail('Không tìm thấy ảnh.', 404);
+        const image = await (request.method === 'HEAD' ? env.BUCKET.head(informationImagePrefix + informationImage[1])
+          : env.BUCKET.get(informationImagePrefix + informationImage[1]));
+        if (!image) fail('Không tìm thấy ảnh.', 404);
+        const headers = new Headers({ 'Cache-Control': visible ? 'no-cache' : 'private, no-store', 'X-Content-Type-Options': 'nosniff' });
+        image.writeHttpMetadata(headers);
+        return new Response(request.method === 'HEAD' ? null : image.body, { headers });
+      }
       const asset = imageId(url.pathname);
       if (asset) {
         const photo = await photoAtPath(env.DB, url.pathname);
@@ -670,13 +735,18 @@ export default {
       // 3. SSR / SEO and HTML Pages
       const legal = Object.hasOwn(legalPages, url.pathname.replace(/\/$/, '')) && legalPages[url.pathname.replace(/\/$/, '')];
       const scripturePage = url.pathname.replace(/\/$/, '') === scriptureLibrary.path;
-      const scriptureArticle = url.pathname.replace(/\/$/, '') === greatCompassionArticle.path;
-      if (scriptureArticle && url.pathname.endsWith('/')) {
-        return Response.redirect(new URL(greatCompassionArticle.path + url.search, url), 301);
-      }
+      const scriptureArticle = scriptureArticleRoute.exec(url.pathname);
+      const information = informationRoute.exec(url.pathname);
       const articleRoute = /^\/chua\/([a-z0-9-]+)\/bai-viet\/([a-z0-9-]+)\/?$/.exec(url.pathname);
       const isTempleGuide = /^\/chua\/([a-z0-9-]+)\/?$/.exec(url.pathname);
       const isAdminPage = /^\/quan-tri\/?$/.test(url.pathname);
+      const anonymousRead = navigation && !request.headers.has('Cookie') && !request.headers.has('Authorization');
+      const pageCache = anonymousRead && !url.search && (articleRoute || isTempleGuide) && globalThis.caches?.default;
+      const pageKey = pageCache && new Request(url.href);
+      if (pageCache) {
+        const cached = await pageCache.match(pageKey);
+        if (cached) return request.method === 'HEAD' ? new Response(null, cached) : cached;
+      }
       const isSpaPage = /^\/(?:$|danh-sach\/?$|quan-tri\/?$|tai-khoan\/?$)/.test(url.pathname);
 
       if (isAdminPage) {
@@ -695,57 +765,105 @@ export default {
         }
       }
 
-      if (legal || scripturePage || scriptureArticle || articleRoute || isTempleGuide || isSpaPage) {
+      if (legal || scripturePage || scriptureArticle || information || articleRoute || isTempleGuide || isSpaPage) {
         // Fetch base index.html from static assets
         const indexReq = new Request(new URL('/index.html', request.url));
         const indexRes = await env.ASSETS.fetch(indexReq);
         if (!indexRes.ok) return indexRes;
         let html = await indexRes.text();
+        let canonicalPath;
+        if (isAdminPage) html = withoutHeaderAccount(html);
 
         if (isDirectoryPath(url.pathname)) {
           html = renderDirectoryShell(html, url, normalize);
+        } else if (information) {
+          const [, id] = information;
+          if (id) {
+            let item;
+            try {
+              const row = await env.DB.prepare(informationArticleSQL).bind(id).first();
+              item = row ? JSON.parse(row.body) : initialInformationArticle(id);
+            } catch {
+              const catalog = await publicCatalog(env.BUCKET);
+              const cached = catalog.information?.find(entry => matchesInformationURL(entry,id));
+              if (cached && cached.visibility !== 'published') return notFoundResponse(request.method);
+              item = initialInformationArticle(id);
+              if (cached || !item) fail('Bài viết tạm thời chưa tải được.', 503);
+            }
+            if (item?.visibility !== 'published') return notFoundResponse(request.method);
+            const article = informationArticle(item);
+            if (navigation && url.pathname !== article.path) return new Response(null, {status:301,headers:{
+              Location:new URL(article.path + url.search, origin).href, 'Cache-Control':'no-store',
+            }});
+            html = replaceMain(describePage(html, article.title, article.description), article.content);
+            html = html.replace('</head>', () => scriptureArticleMetadata(origin, article) + '</head>');
+          } else {
+            let records = [];
+            try {
+              const { results } = await env.DB.prepare(informationListingSQL).all();
+              records = results.map(row => JSON.parse(row.body));
+            } catch {
+              const catalog = await publicCatalog(env.BUCKET);
+              records = (catalog.information ?? []).slice().reverse();
+            }
+            const index = informationIndex(records, url.searchParams.get('trang'));
+            if (!index) return notFoundResponse(request.method);
+            canonicalPath = index.href;
+            html = replaceMain(describePage(html, index.title, informationPage.description), index.content);
+          }
+          html = html.replace('<a href="/thong-tin">', '<a href="/thong-tin" aria-current="' + (id ? 'true' : 'page') + '">');
         } else if (scripturePage) {
-          html = replaceMain(describePage(html, scriptureLibrary.title, scriptureLibrary.description), renderScriptureLibrary());
+          let records = [];
+          try {
+            const { results } = await env.DB.prepare(scriptureListingSQL).all();
+            records = results.map(row => JSON.parse(row.body));
+          } catch { /* The bundled editions remain available when D1 is unavailable. */ }
+          html = replaceMain(describePage(html, scriptureLibrary.title, scriptureLibrary.description), renderScriptureLibrary(records));
         } else if (scriptureArticle) {
-          html = replaceMain(describePage(html, greatCompassionArticle.title, greatCompassionArticle.description), renderGreatCompassionArticle());
-          html = html.replace('</head>', () => greatCompassionMetadata(origin) + '</head>');
+          const [, id] = scriptureArticle;
+          if (url.pathname === greatCompassionArticle.path) {
+            html = replaceMain(describePage(html, greatCompassionArticle.title, greatCompassionArticle.description), renderGreatCompassionArticle());
+            html = html.replace('</head>', () => scriptureArticleMetadata(origin, greatCompassionArticle) + '</head>');
+          } else {
+            const item = await get(env.DB, 'scriptures', id);
+            if (item?.visibility !== 'published' || !item.body) return notFoundResponse(request.method);
+            const path = scriptureLibrary.path + '/' + item.id;
+            if (navigation && url.pathname !== path) return Response.redirect(new URL(path + url.search, origin), 301);
+            const description = item.summary || item.body.slice(0, 160).replace(/\s+/g, ' ');
+            html = replaceMain(describePage(html, item.title, description), renderScriptureArticle(item));
+            html = html.replace('</head>', () => scriptureArticleMetadata(origin, {...item, path, description}) + '</head>');
+          }
         } else if (legal) {
           html = renderLegalPage(html, legal, env.PAGODA_CONTACT_EMAIL);
         } else if (articleRoute) {
-          const [, templeId, postId] = articleRoute;
-          if (templeId === 'phuoc-long') {
-            return Response.redirect(new URL(postPath('chua-ba-chau-doc-3', 'chua-ba-chau-doc-3-chua-phuoc-long') + url.search, request.url).href, 301);
-          }
-          if (templeId === 'thien-hau-binh-duong') {
-            return Response.redirect(new URL(postPath('mieu-ba-thien-hau-binh-duong', postId) + url.search, request.url).href, 301);
-          }
+          const [, requestedId, postId] = articleRoute;
+          const templeId = canonicalTempleId(requestedId);
           const temple = await get(env.DB, 'temples', templeId);
           const post = await get(env.DB, 'posts', postId);
           if (!isPublic(temple) || !isPublic(post) || post.temple !== templeId) {
             return notFoundResponse(request.method);
-          } else if (url.pathname.endsWith('/')) {
-            return Response.redirect(new URL(postPath(templeId, postId) + url.search, request.url).href, 301);
+          } else if (navigation && (requestedId !== templeId || url.pathname.endsWith('/'))) {
+            return Response.redirect(new URL(postPath(templeId, postId) + url.search, origin), 301);
           } else {
             html = await renderArticlePage(html, temple, post, env.DB, origin);
           }
         } else if (isTempleGuide) {
-          const templeId = isTempleGuide[1];
-          if (templeId === 'phuoc-long') {
-            return Response.redirect(new URL('/chua/chua-ba-chau-doc-3' + url.search, request.url).href, 301);
-          }
-          if (templeId === 'thien-hau-binh-duong') {
-            return Response.redirect(new URL('/chua/mieu-ba-thien-hau-binh-duong' + url.search, request.url).href, 301);
-          }
+          const requestedId = isTempleGuide[1];
+          const templeId = canonicalTempleId(requestedId);
           const temple = await get(env.DB, 'temples', templeId);
           if (!isPublic(temple)) {
             return notFoundResponse(request.method);
           }
-          const data = { temple: { ...temple, ...templeLocality(temple, normalize) }, ...await templeContent(env.DB, templeId) };
+          if (navigation && (requestedId !== templeId || url.pathname.endsWith('/'))) {
+            return Response.redirect(new URL('/chua/' + templeId + url.search, origin), 301);
+          }
+          const data = await templePageData(env.DB, temple);
           const initialData = JSON.stringify(data).replace(/</g, '\\u003c');
           html = renderGuidePage(html, data, origin).replace('</body>', () =>
             '<script type="application/json" id="temple-data">' + initialData + '</script></body>');
         }
 
+        html = addPublicCanonical(html, url.pathname, origin, canonicalPath);
         const headers = new Headers({
           'Content-Type': 'text/html; charset=utf-8',
           'X-Content-Type-Options': 'nosniff',
@@ -764,7 +882,16 @@ export default {
 </script>
 </head>`);
         }
-        return new Response(html, { status: 200, headers });
+        if (isDirectoryPath(url.pathname) || articleRoute || isTempleGuide) {
+          headers.set('Cache-Control', anonymousRead ? 'public, max-age=0, s-maxage=60, must-revalidate' : 'private, no-store');
+          headers.set('Vary', 'Cookie, Authorization');
+        }
+        if (scripturePage || scriptureArticle || information) headers.set('Cache-Control', 'no-cache');
+        const response = new Response(request.method === 'HEAD' ? null : html, { status: 200, headers });
+        if (pageCache && ctx && request.method === 'GET') {
+          ctx.waitUntil(pageCache.put(pageKey, response.clone()).catch(error => console.warn('HTML cache write failed', error.message)));
+        }
+        return response;
       }
 
       // 4. Static Assets from ./public (CSS, JS, Static images)

@@ -1,4 +1,6 @@
-import {escapeHTML as h} from './temple-guide.js';
+import {escapeHTML as h} from './html.js';
+import {renderSourceLink as externalLink} from './source-links.js';
+import {renderPhotoCredit} from './temple-cover.js';
 
 export const postPath=(templeId,postId)=>'/chua/'+encodeURIComponent(templeId)+'/bai-viet/'+encodeURIComponent(postId);
 export const isHistorical=post=>post.category==='Phát biểu của trụ trì';
@@ -18,9 +20,6 @@ function metadata(post) {
   const dateLabel=date && Number.isFinite(Date.parse(date))
     ? (isHistorical(post)?'Tư liệu ngày ':'')+'<time datetime="'+h(date)+'">'+h(formatDate.format(Date.parse(date)))+'</time>' : '';
   return [h(post.category),dateLabel,h(post.speaker)].filter(Boolean).join(' <span aria-hidden="true">·</span> ');
-}
-function externalLink(url,label) {
-  return url?'<a class="text-link" href="'+h(url)+'" target="_blank" rel="noopener noreferrer">'+h(label)+'</a>':'';
 }
 export function renderPostCards(temple,posts,comments=[]) {
   const cards=sortPosts(posts).map(post=>{
@@ -59,7 +58,7 @@ export function renderPostArticle(temple,post,{related,photo,comments}) {
     return '<p>'+h(block)+'</p>';
   }).join('');
   const cover=post.image?'<figure class="story-cover"><img src="'+h(post.image)+'" alt="'+h(photo?.title||'')+'">'+
-    (photo?'<figcaption>'+[h(photo.title),externalLink(photo.source,photo.credit)].filter(Boolean).join(' · ')+'</figcaption>':'')+'</figure>':'';
+    (photo?'<figcaption>'+[h(photo.title),renderPhotoCredit(photo)].filter(Boolean).join(' · ')+'</figcaption>':'')+'</figure>':'';
   const more=sortPosts(related).slice(0,3).map(item=>'<li><a class="text-link" href="'+postPath(temple.id,item.id)+'">'+h(item.title)+'</a></li>').join('');
   return '<div class="detail story-page"><nav class="crumb story-crumb" aria-label="Đường dẫn"><a class="text-link" href="'+templeUrl+'">'+h(temple.name)+'</a><span aria-hidden="true"> · </span><a class="text-link" href="'+templeUrl+'#bai-viet">Bài viết và tư liệu</a></nav>'+
     '<article class="card story-article"><header><p class="tag post-meta">'+metadata(post)+'</p><h1>'+h(post.title)+'</h1></header>'+cover+

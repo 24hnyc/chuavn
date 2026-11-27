@@ -1,4 +1,4 @@
-import { escapeHTML as E } from './temple-guide.js';
+import { escapeHTML as E } from './html.js';
 
 const number = new Intl.NumberFormat('vi-VN',{maximumFractionDigits:1});
 

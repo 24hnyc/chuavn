@@ -11,7 +11,9 @@ export const templeImageVariants = {
         "url": "/temple-images/bai-dinh-cover.1c26a430e502aa5c.webp",
         "width": 1280
       }
-    ]
+    ],
+    "card": "/temple-images/bai-dinh-cover.8c5a2e9c68995876.webp",
+    "cardMobile": "/temple-images/bai-dinh-cover.50da67ecb285be1e.webp"
   },
   "/bao-quoc-tam-quan.jpg": {
     "thumbnail": "/temple-images/bao-quoc-tam-quan.848ed407bfaba33c.webp",
@@ -24,7 +26,9 @@ export const templeImageVariants = {
         "url": "/temple-images/bao-quoc-tam-quan.223a03e53a9021bb.webp",
         "width": 1224
       }
-    ]
+    ],
+    "card": "/temple-images/bao-quoc-tam-quan.e7d1754bd342e05e.webp",
+    "cardMobile": "/temple-images/bao-quoc-tam-quan.31d089be04a94328.webp"
   },
   "/bich-dong-ninh-binh.jpg": {
     "thumbnail": "/temple-images/bich-dong-ninh-binh.4bef52387be6472d.webp",
@@ -37,7 +41,9 @@ export const templeImageVariants = {
         "url": "/temple-images/bich-dong-ninh-binh.26c4cfb7dd052589.webp",
         "width": 924
       }
-    ]
+    ],
+    "card": "/temple-images/bich-dong-ninh-binh.bb2e73a1fda7d6a5.webp",
+    "cardMobile": "/temple-images/bich-dong-ninh-binh.b4a66e188a33d5a2.webp"
   },
   "/bo-da-toan-canh.jpg": {
     "thumbnail": "/temple-images/bo-da-toan-canh.f05d2dc082bbb40f.webp",
@@ -50,7 +56,9 @@ export const templeImageVariants = {
         "url": "/temple-images/bo-da-toan-canh.37a1e687bddc72c9.webp",
         "width": 1440
       }
-    ]
+    ],
+    "card": "/temple-images/bo-da-toan-canh.bbb6c44a8f41dc55.webp",
+    "cardMobile": "/temple-images/bo-da-toan-canh.e54ccb28e2c22308.webp"
   },
   "/but-thap-thap-bao-nghiem.jpg": {
     "thumbnail": "/temple-images/but-thap-thap-bao-nghiem.b47ddfe753ce445e.webp",
@@ -63,7 +71,9 @@ export const templeImageVariants = {
         "url": "/temple-images/but-thap-thap-bao-nghiem.5064708ea811d712.webp",
         "width": 1224
       }
-    ]
+    ],
+    "card": "/temple-images/but-thap-thap-bao-nghiem.927408bcb32707e1.webp",
+    "cardMobile": "/temple-images/but-thap-thap-bao-nghiem.18aa80ef98e20e07.webp"
   },
   "/buu-long-bao-thap.jpg": {
     "thumbnail": "/temple-images/buu-long-bao-thap.be8eb1688826ff74.webp",
@@ -76,7 +86,9 @@ export const templeImageVariants = {
         "url": "/temple-images/buu-long-bao-thap.7b8414c4b41b4042.webp",
         "width": 1224
       }
-    ]
+    ],
+    "card": "/temple-images/buu-long-bao-thap.bb1fcac58e4f6012.webp",
+    "cardMobile": "/temple-images/buu-long-bao-thap.ee1adeb2fdafeaa5.webp"
   },
   "/chua-dau-thap-hoa-phong.jpg": {
     "thumbnail": "/temple-images/chua-dau-thap-hoa-phong.b0ec92be43884493.webp",
@@ -89,7 +101,9 @@ export const templeImageVariants = {
         "url": "/temple-images/chua-dau-thap-hoa-phong.b3d579c18d11a770.webp",
         "width": 1440
       }
-    ]
+    ],
+    "card": "/temple-images/chua-dau-thap-hoa-phong.90e66283dd01347d.webp",
+    "cardMobile": "/temple-images/chua-dau-thap-hoa-phong.00c3686c57b2f64c.webp"
   },
   "/chua-doi-cong-chinh.jpg": {
     "thumbnail": "/temple-images/chua-doi-cong-chinh.187cd9e52db6b682.webp",
@@ -102,7 +116,9 @@ export const templeImageVariants = {
         "url": "/temple-images/chua-doi-cong-chinh.6adfece24ea8a588.webp",
         "width": 1280
       }
-    ]
+    ],
+    "card": "/temple-images/chua-doi-cong-chinh.c7efe5e8b32170e6.webp",
+    "cardMobile": "/temple-images/chua-doi-cong-chinh.4b2c50a27cf7e795.webp"
   },
   "/chua-ha-tam-quan.jpg": {
     "thumbnail": "/temple-images/chua-ha-tam-quan.66dc98f30414dc51.webp",
@@ -115,7 +131,9 @@ export const templeImageVariants = {
         "url": "/temple-images/chua-ha-tam-quan.af9ac0c5ca32d964.webp",
         "width": 1280
       }
-    ]
+    ],
+    "card": "/temple-images/chua-ha-tam-quan.c913630f782f5b02.webp",
+    "cardMobile": "/temple-images/chua-ha-tam-quan.68c4f2ef5b34a288.webp"
   },
   "/chua-huong-thien-tru.jpg": {
     "thumbnail": "/temple-images/chua-huong-thien-tru.afd4686c5b882cae.webp",
@@ -141,7 +159,9 @@ export const templeImageVariants = {
         "url": "/temple-images/chua-thay-sai-son.175a1d9b097bec97.webp",
         "width": 1088
       }
-    ]
+    ],
+    "card": "/temple-images/chua-thay-sai-son.19e728ae0c0d9f14.webp",
+    "cardMobile": "/temple-images/chua-thay-sai-son.4b529c2a014be707.webp"
   },
   "/con-son-tam-quan.jpg": {
     "thumbnail": "/temple-images/con-son-tam-quan.d229e4082fc76680.webp",
@@ -154,7 +174,9 @@ export const templeImageVariants = {
         "url": "/temple-images/con-son-tam-quan.ae82ac51e2153057.webp",
         "width": 1088
       }
-    ]
+    ],
+    "card": "/temple-images/con-son-tam-quan.30e4e58121a9eeb3.webp",
+    "cardMobile": "/temple-images/con-son-tam-quan.e1a6e217bb4e8086.webp"
   },
   "/giac-lam-tam-quan.jpg": {
     "thumbnail": "/temple-images/giac-lam-tam-quan.24adc28434942cad.webp",
@@ -167,7 +189,9 @@ export const templeImageVariants = {
         "url": "/temple-images/giac-lam-tam-quan.00dc46d43882d19d.webp",
         "width": 1440
       }
-    ]
+    ],
+    "card": "/temple-images/giac-lam-tam-quan.252f7065dc7a308f.webp",
+    "cardMobile": "/temple-images/giac-lam-tam-quan.4f02ec227e4d7f52.webp"
   },
   "/giac-vien-tam-quan.jpg": {
     "thumbnail": "/temple-images/giac-vien-tam-quan.1427ddf2d945b520.webp",
@@ -180,7 +204,9 @@ export const templeImageVariants = {
         "url": "/temple-images/giac-vien-tam-quan.99c1383b5e1e53d3.webp",
         "width": 1224
       }
-    ]
+    ],
+    "card": "/temple-images/giac-vien-tam-quan.6c40d1142a13a0d6.webp",
+    "cardMobile": "/temple-images/giac-vien-tam-quan.5e0779810f1a5ed8.webp"
   },
   "/hoa-yen-chinh-dien.jpg": {
     "thumbnail": "/temple-images/hoa-yen-chinh-dien.ced55e6c50f63bdf.webp",
@@ -193,7 +219,9 @@ export const templeImageVariants = {
         "url": "/temple-images/hoa-yen-chinh-dien.b17b815f5411d9be.webp",
         "width": 1440
       }
-    ]
+    ],
+    "card": "/temple-images/hoa-yen-chinh-dien.c26456102bd8a176.webp",
+    "cardMobile": "/temple-images/hoa-yen-chinh-dien.9d0b9fdcb0766342.webp"
   },
   "/hoang-phap-toan-canh.jpg": {
     "thumbnail": "/temple-images/hoang-phap-toan-canh.1a1a6a9c146de49c.webp",
@@ -206,7 +234,9 @@ export const templeImageVariants = {
         "url": "/temple-images/hoang-phap-toan-canh.30b4e9d88b1a1dfd.webp",
         "width": 1440
       }
-    ]
+    ],
+    "card": "/temple-images/hoang-phap-toan-canh.850d9158635a0688.webp",
+    "cardMobile": "/temple-images/hoang-phap-toan-canh.1abee2e3056701d1.webp"
   },
   "/huong-suoi-yen.jpg": {
     "thumbnail": "/temple-images/huong-suoi-yen.fc6e03fa3720cebe.webp",
@@ -219,7 +249,9 @@ export const templeImageVariants = {
         "url": "/temple-images/huong-suoi-yen.62c3fd51c47c3881.webp",
         "width": 1040
       }
-    ]
+    ],
+    "card": "/temple-images/huong-suoi-yen.8ea4ce50661a5485.webp",
+    "cardMobile": "/temple-images/huong-suoi-yen.28e7a1eec965f3de.webp"
   },
   "/lan-yen-tu-tam-quan.jpg": {
     "thumbnail": "/temple-images/lan-yen-tu-tam-quan.3dff2c133ff68166.webp",
@@ -232,7 +264,9 @@ export const templeImageVariants = {
         "url": "/temple-images/lan-yen-tu-tam-quan.ac8ffe0c0ddfc00a.webp",
         "width": 1224
       }
-    ]
+    ],
+    "card": "/temple-images/lan-yen-tu-tam-quan.44272daff6d61eba.webp",
+    "cardMobile": "/temple-images/lan-yen-tu-tam-quan.c4cc9488de2417a0.webp"
   },
   "/lau-tinh-bien-toan-canh.jpg": {
     "thumbnail": "/temple-images/lau-tinh-bien-toan-canh.7e87c15211dd4964.webp",
@@ -245,7 +279,9 @@ export const templeImageVariants = {
         "url": "/temple-images/lau-tinh-bien-toan-canh.c85e95e075280f2e.webp",
         "width": 1000
       }
-    ]
+    ],
+    "card": "/temple-images/lau-tinh-bien-toan-canh.ce5ecdc9c9d264d0.webp",
+    "cardMobile": "/temple-images/lau-tinh-bien-toan-canh.d5975c259163fd2c.webp"
   },
   "/linh-phuoc-toan-canh.jpg": {
     "thumbnail": "/temple-images/linh-phuoc-toan-canh.8c9c31694074df45.webp",
@@ -258,7 +294,9 @@ export const templeImageVariants = {
         "url": "/temple-images/linh-phuoc-toan-canh.191c6e43c763b610.webp",
         "width": 1440
       }
-    ]
+    ],
+    "card": "/temple-images/linh-phuoc-toan-canh.caf3ce93472c85c0.webp",
+    "cardMobile": "/temple-images/linh-phuoc-toan-canh.b5aa722b23dbc7e0.webp"
   },
   "/linh-ung-toan-canh.jpg": {
     "thumbnail": "/temple-images/linh-ung-toan-canh.e21664d405af3bd0.webp",
@@ -271,7 +309,9 @@ export const templeImageVariants = {
         "url": "/temple-images/linh-ung-toan-canh.36dfc0cfeba8ca16.webp",
         "width": 1224
       }
-    ]
+    ],
+    "card": "/temple-images/linh-ung-toan-canh.b9835abbf5f32f4b.webp",
+    "cardMobile": "/temple-images/linh-ung-toan-canh.0daf0a2edd044b5b.webp"
   },
   "/long-son-kim-than-phat-to.jpg": {
     "thumbnail": "/temple-images/long-son-kim-than-phat-to.63f74c8495edeffa.webp",
@@ -284,7 +324,9 @@ export const templeImageVariants = {
         "url": "/temple-images/long-son-kim-than-phat-to.bf230d3d2ba1bf5f.webp",
         "width": 1040
       }
-    ]
+    ],
+    "card": "/temple-images/long-son-kim-than-phat-to.cf4f7398e506ab77.webp",
+    "cardMobile": "/temple-images/long-son-kim-than-phat-to.d3bad5bcef7955cf.webp"
   },
   "/minh-thanh-bao-thap.jpg": {
     "thumbnail": "/temple-images/minh-thanh-bao-thap.a59386e0866b2ada.webp",
@@ -297,7 +339,9 @@ export const templeImageVariants = {
         "url": "/temple-images/minh-thanh-bao-thap.eb46cac04383bec0.webp",
         "width": 1280
       }
-    ]
+    ],
+    "card": "/temple-images/minh-thanh-bao-thap.7ef32fec70e46e43.webp",
+    "cardMobile": "/temple-images/minh-thanh-bao-thap.47aaedfcf17a3dca.webp"
   },
   "/mot-cot-toan-canh.jpg": {
     "thumbnail": "/temple-images/mot-cot-toan-canh.942e1cc7ca6e2ade.webp",
@@ -310,7 +354,9 @@ export const templeImageVariants = {
         "url": "/temple-images/mot-cot-toan-canh.f5a3682516efe8a8.webp",
         "width": 1224
       }
-    ]
+    ],
+    "card": "/temple-images/mot-cot-toan-canh.62589f0a29fcca38.webp",
+    "cardMobile": "/temple-images/mot-cot-toan-canh.fd0df9d9075e9659.webp"
   },
   "/ngoc-hoang-tam-quan.jpg": {
     "thumbnail": "/temple-images/ngoc-hoang-tam-quan.e7f0ebde491742fb.webp",
@@ -323,7 +369,9 @@ export const templeImageVariants = {
         "url": "/temple-images/ngoc-hoang-tam-quan.89f04b0de03c5cc9.webp",
         "width": 1440
       }
-    ]
+    ],
+    "card": "/temple-images/ngoc-hoang-tam-quan.502fa5c04e0e041f.webp",
+    "cardMobile": "/temple-images/ngoc-hoang-tam-quan.56e480c9e0685a69.webp"
   },
   "/phap-bao-toan-canh.jpg": {
     "thumbnail": "/temple-images/phap-bao-toan-canh.2cb5802483019e6e.webp",
@@ -336,7 +384,9 @@ export const templeImageVariants = {
         "url": "/temple-images/phap-bao-toan-canh.c0948ab408ec9b99.webp",
         "width": 1224
       }
-    ]
+    ],
+    "card": "/temple-images/phap-bao-toan-canh.07766b86bc95571b.webp",
+    "cardMobile": "/temple-images/phap-bao-toan-canh.c7655f52902c63a4.webp"
   },
   "/phat-tich-dai-tuong.jpg": {
     "thumbnail": "/temple-images/phat-tich-dai-tuong.07881712125730de.webp",
@@ -349,7 +399,9 @@ export const templeImageVariants = {
         "url": "/temple-images/phat-tich-dai-tuong.54f0085ad0940573.webp",
         "width": 1440
       }
-    ]
+    ],
+    "card": "/temple-images/phat-tich-dai-tuong.2d0357e28026c6bf.webp",
+    "cardMobile": "/temple-images/phat-tich-dai-tuong.c44dc02a7ba97f89.webp"
   },
   "/quan-su-tam-quan.jpg": {
     "thumbnail": "/temple-images/quan-su-tam-quan.388e9cbdcfd2adea.webp",
@@ -362,7 +414,9 @@ export const templeImageVariants = {
         "url": "/temple-images/quan-su-tam-quan.87a7d933b377bbc6.webp",
         "width": 1280
       }
-    ]
+    ],
+    "card": "/temple-images/quan-su-tam-quan.5ece9a5b6c64b591.webp",
+    "cardMobile": "/temple-images/quan-su-tam-quan.82e78abfe55dc5b5.webp"
   },
   "/som-rong-bao-thap.jpg": {
     "thumbnail": "/temple-images/som-rong-bao-thap.3768351c34bd9825.webp",
@@ -375,7 +429,9 @@ export const templeImageVariants = {
         "url": "/temple-images/som-rong-bao-thap.3b6b7d87876c43ff.webp",
         "width": 1280
       }
-    ]
+    ],
+    "card": "/temple-images/som-rong-bao-thap.162eaa44dbca716e.webp",
+    "cardMobile": "/temple-images/som-rong-bao-thap.a329ea15c0d7fe25.webp"
   },
   "/tam-chuc-toan-canh.jpg": {
     "thumbnail": "/temple-images/tam-chuc-toan-canh.8f681e2e9e3bdcf2.webp",
@@ -388,7 +444,9 @@ export const templeImageVariants = {
         "url": "/temple-images/tam-chuc-toan-canh.eb7106c491fb9d3f.webp",
         "width": 924
       }
-    ]
+    ],
+    "card": "/temple-images/tam-chuc-toan-canh.6f1e8ebc93f826bb.webp",
+    "cardMobile": "/temple-images/tam-chuc-toan-canh.d328d9eddafebd61.webp"
   },
   "/tay-an-mat-tien.jpg": {
     "thumbnail": "/temple-images/tay-an-mat-tien.17484bf52974a6dd.webp",
@@ -401,7 +459,9 @@ export const templeImageVariants = {
         "url": "/temple-images/tay-an-mat-tien.1ff4b4866fd6fc64.webp",
         "width": 1440
       }
-    ]
+    ],
+    "card": "/temple-images/tay-an-mat-tien.7773fee602785c14.webp",
+    "cardMobile": "/temple-images/tay-an-mat-tien.3821171f280dd328.webp"
   },
   "/thien-mu-thap-phuoc-duyen.jpg": {
     "thumbnail": "/temple-images/thien-mu-thap-phuoc-duyen.32443fd3e513e3ce.webp",
@@ -414,7 +474,9 @@ export const templeImageVariants = {
         "url": "/temple-images/thien-mu-thap-phuoc-duyen.7e4388f0a6a47dee.webp",
         "width": 1440
       }
-    ]
+    ],
+    "card": "/temple-images/thien-mu-thap-phuoc-duyen.d2cfe6adfcb9547f.webp",
+    "cardMobile": "/temple-images/thien-mu-thap-phuoc-duyen.59742ff5c3775ec5.webp"
   },
   "/tran-quoc-ho-tay.jpg": {
     "thumbnail": "/temple-images/tran-quoc-ho-tay.69883b81730057d0.webp",
@@ -427,7 +489,9 @@ export const templeImageVariants = {
         "url": "/temple-images/tran-quoc-ho-tay.9a7852444e7338e1.webp",
         "width": 1280
       }
-    ]
+    ],
+    "card": "/temple-images/tran-quoc-ho-tay.10d2ba868a94e96b.webp",
+    "cardMobile": "/temple-images/tran-quoc-ho-tay.19282259d2dd3e9c.webp"
   },
   "/truc-lam-da-lat-chinh-dien.jpg": {
     "thumbnail": "/temple-images/truc-lam-da-lat-chinh-dien.5c3bf3f00bd4e398.webp",
@@ -440,7 +504,9 @@ export const templeImageVariants = {
         "url": "/temple-images/truc-lam-da-lat-chinh-dien.72cd68dee5a033d2.webp",
         "width": 1440
       }
-    ]
+    ],
+    "card": "/temple-images/truc-lam-da-lat-chinh-dien.7bff4c9288965991.webp",
+    "cardMobile": "/temple-images/truc-lam-da-lat-chinh-dien.4862544308848b43.webp"
   },
   "/tu-hieu-tam-quan.jpg": {
     "thumbnail": "/temple-images/tu-hieu-tam-quan.9de223d8eb4ce6f9.webp",
@@ -453,7 +519,9 @@ export const templeImageVariants = {
         "url": "/temple-images/tu-hieu-tam-quan.f9769c016e38db49.webp",
         "width": 1224
       }
-    ]
+    ],
+    "card": "/temple-images/tu-hieu-tam-quan.48dc4026a717b90d.webp",
+    "cardMobile": "/temple-images/tu-hieu-tam-quan.0144a22fb84c0f50.webp"
   },
   "/viet-nam-quoc-tu-toan-canh.jpg": {
     "thumbnail": "/temple-images/viet-nam-quoc-tu-toan-canh.850e781ec891fdd0.webp",
@@ -466,7 +534,9 @@ export const templeImageVariants = {
         "url": "/temple-images/viet-nam-quoc-tu-toan-canh.aa7bf74ec43cc4ec.webp",
         "width": 1440
       }
-    ]
+    ],
+    "card": "/temple-images/viet-nam-quoc-tu-toan-canh.d2991d2044611c4c.webp",
+    "cardMobile": "/temple-images/viet-nam-quoc-tu-toan-canh.ef0e77611621b7a2.webp"
   },
   "/vinh-nghiem-bn-toan-canh.jpg": {
     "thumbnail": "/temple-images/vinh-nghiem-bn-toan-canh.639e475428f2ed9f.webp",
@@ -479,7 +549,9 @@ export const templeImageVariants = {
         "url": "/temple-images/vinh-nghiem-bn-toan-canh.5ef9d31edf080b41.webp",
         "width": 1224
       }
-    ]
+    ],
+    "card": "/temple-images/vinh-nghiem-bn-toan-canh.896571c9b8c03126.webp",
+    "cardMobile": "/temple-images/vinh-nghiem-bn-toan-canh.8e1b7f80979b06ac.webp"
   },
   "/vinh-nghiem-tam-quan.jpg": {
     "thumbnail": "/temple-images/vinh-nghiem-tam-quan.bfe6e947e877707b.webp",
@@ -492,7 +564,9 @@ export const templeImageVariants = {
         "url": "/temple-images/vinh-nghiem-tam-quan.cbda54afc010d40d.webp",
         "width": 1280
       }
-    ]
+    ],
+    "card": "/temple-images/vinh-nghiem-tam-quan.03957040dbb2d799.webp",
+    "cardMobile": "/temple-images/vinh-nghiem-tam-quan.cf9bf5ee480a80b8.webp"
   },
   "/vinh-trang-mat-tien.jpg": {
     "thumbnail": "/temple-images/vinh-trang-mat-tien.84dce6031936bc13.webp",
@@ -505,7 +579,9 @@ export const templeImageVariants = {
         "url": "/temple-images/vinh-trang-mat-tien.4686c2cd7cb8c379.webp",
         "width": 1088
       }
-    ]
+    ],
+    "card": "/temple-images/vinh-trang-mat-tien.46f0bcf6908cd363.webp",
+    "cardMobile": "/temple-images/vinh-trang-mat-tien.ec82ed79836466ed.webp"
   },
   "/xa-loi-tam-quan.jpg": {
     "thumbnail": "/temple-images/xa-loi-tam-quan.8076ee69dca5c7f1.webp",
@@ -518,7 +594,9 @@ export const templeImageVariants = {
         "url": "/temple-images/xa-loi-tam-quan.d9393755f489eec6.webp",
         "width": 1440
       }
-    ]
+    ],
+    "card": "/temple-images/xa-loi-tam-quan.cb92aea3a50d57ea.webp",
+    "cardMobile": "/temple-images/xa-loi-tam-quan.43a5e74f6212800a.webp"
   },
   "/yen-tu-toan-canh.jpg": {
     "thumbnail": "/temple-images/yen-tu-toan-canh.c14ee6b08c3fbc67.webp",
@@ -531,6 +609,2108 @@ export const templeImageVariants = {
         "url": "/temple-images/yen-tu-toan-canh.28093b95185867f2.webp",
         "width": 1440
       }
-    ]
+    ],
+    "card": "/temple-images/yen-tu-toan-canh.d14755e692b0cbfc.webp",
+    "cardMobile": "/temple-images/yen-tu-toan-canh.e98eccbb6bff279e.webp"
+  },
+  "/a-di-da-toan-canh.jpg": {
+    "thumbnail": "/temple-images/a-di-da-toan-canh.8649f434cb25e6d5.webp",
+    "card": "/temple-images/a-di-da-toan-canh.9cdae065d0e742ac.webp",
+    "cardMobile": "/temple-images/a-di-da-toan-canh.b97a051fc121068f.webp"
+  },
+  "/am-cac-toan-canh.jpg": {
+    "thumbnail": "/temple-images/am-cac-toan-canh.e560fd1763713cab.webp",
+    "card": "/temple-images/am-cac-toan-canh.7783a321e82d95c2.webp",
+    "cardMobile": "/temple-images/am-cac-toan-canh.c1df06625226e63e.webp"
+  },
+  "/am-ha-tinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/am-ha-tinh-toan-canh.d849fd5c4025b52b.webp",
+    "card": "/temple-images/am-ha-tinh-toan-canh.4f059761c9b359f6.webp",
+    "cardMobile": "/temple-images/am-ha-tinh-toan-canh.ac85ad551b8a6e10.webp"
+  },
+  "/am-tra-vinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/am-tra-vinh-toan-canh.59f1bd3b6f7114ed.webp",
+    "card": "/temple-images/am-tra-vinh-toan-canh.d616784d4f446e40.webp",
+    "cardMobile": "/temple-images/am-tra-vinh-toan-canh.e5546e0ab608e9ea.webp"
+  },
+  "/an-bien-co-tu-hai-phong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/an-bien-co-tu-hai-phong-toan-canh.75622de938858181.webp",
+    "card": "/temple-images/an-bien-co-tu-hai-phong-toan-canh.4ca9a3a861b24eea.webp",
+    "cardMobile": "/temple-images/an-bien-co-tu-hai-phong-toan-canh.4a294eaa43e52722.webp"
+  },
+  "/an-hoa-toan-canh.jpg": {
+    "thumbnail": "/temple-images/an-hoa-toan-canh.428887b53e854535.webp",
+    "card": "/temple-images/an-hoa-toan-canh.17964cc8ba97f647.webp",
+    "cardMobile": "/temple-images/an-hoa-toan-canh.799050901c2a4dcb.webp"
+  },
+  "/an-khanh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/an-khanh-toan-canh.1aec79f658205890.webp",
+    "card": "/temple-images/an-khanh-toan-canh.bff5e0f6aef469e8.webp",
+    "cardMobile": "/temple-images/an-khanh-toan-canh.39f4bb75cc445e3c.webp"
+  },
+  "/an-lac-thu-duc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/an-lac-thu-duc-toan-canh.658653064d9aa4c0.webp",
+    "card": "/temple-images/an-lac-thu-duc-toan-canh.24b0c5637eb50c23.webp",
+    "cardMobile": "/temple-images/an-lac-thu-duc-toan-canh.cd8fe71fd7fc3e43.webp"
+  },
+  "/an-linh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/an-linh-toan-canh.6d7c89bbb072816f.webp",
+    "card": "/temple-images/an-linh-toan-canh.3a28d39114c2f05e.webp",
+    "cardMobile": "/temple-images/an-linh-toan-canh.b308f18645544e92.webp"
+  },
+  "/an-phu-toan-canh.jpg": {
+    "thumbnail": "/temple-images/an-phu-toan-canh.ffe898e38b241c16.webp",
+    "card": "/temple-images/an-phu-toan-canh.33ae655e6a795477.webp",
+    "cardMobile": "/temple-images/an-phu-toan-canh.7204833771a01389.webp"
+  },
+  "/an-phuoc-binh-thanh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/an-phuoc-binh-thanh-toan-canh.60a18fbfc67390a8.webp",
+    "card": "/temple-images/an-phuoc-binh-thanh-toan-canh.200b0368e65de810.webp",
+    "cardMobile": "/temple-images/an-phuoc-binh-thanh-toan-canh.d8bd29096a1259c6.webp"
+  },
+  "/an-phuoc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/an-phuoc-toan-canh.4b6f37a14b791794.webp",
+    "card": "/temple-images/an-phuoc-toan-canh.ec53acd193b9773a.webp",
+    "cardMobile": "/temple-images/an-phuoc-toan-canh.fb7480d4efd28651.webp"
+  },
+  "/an-quang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/an-quang-toan-canh.622b52f12a15414d.webp",
+    "card": "/temple-images/an-quang-toan-canh.1b8de13907014cb4.webp",
+    "cardMobile": "/temple-images/an-quang-toan-canh.770a83725f12763c.webp"
+  },
+  "/an-son-toan-canh.jpg": {
+    "thumbnail": "/temple-images/an-son-toan-canh.9108bf575c8f66c9.webp",
+    "card": "/temple-images/an-son-toan-canh.a8122f190eaed673.webp",
+    "cardMobile": "/temple-images/an-son-toan-canh.9a4eb99bdc59f243.webp"
+  },
+  "/an-vinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/an-vinh-toan-canh.87a06596dcb7f775.webp",
+    "card": "/temple-images/an-vinh-toan-canh.3dddef1d97889f1d.webp",
+    "cardMobile": "/temple-images/an-vinh-toan-canh.48250a4275824412.webp"
+  },
+  "/an-xa-toan-canh.jpg": {
+    "thumbnail": "/temple-images/an-xa-toan-canh.c4bfa12880ab81e1.webp",
+    "card": "/temple-images/an-xa-toan-canh.bf2c1c7f030fb4b1.webp",
+    "cardMobile": "/temple-images/an-xa-toan-canh.7ddee21993d13832.webp"
+  },
+  "/ang-tra-vinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/ang-tra-vinh-toan-canh.89023a201e089a9b.webp",
+    "card": "/temple-images/ang-tra-vinh-toan-canh.f6b73302fef6566a.webp",
+    "cardMobile": "/temple-images/ang-tra-vinh-toan-canh.67d0983f3b64bfe7.webp"
+  },
+  "/ba-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/ba-an-toan-canh.bda085a7a2b2b0e3.webp",
+    "card": "/temple-images/ba-an-toan-canh.f136ced7cc6f0a3f.webp",
+    "cardMobile": "/temple-images/ba-an-toan-canh.0d3720bceb6764b0.webp"
+  },
+  "/ba-chua-kho-toan-canh.jpg": {
+    "thumbnail": "/temple-images/ba-chua-kho-toan-canh.80f7392cd347dfb3.webp",
+    "card": "/temple-images/ba-chua-kho-toan-canh.be994c3247431f3e.webp",
+    "cardMobile": "/temple-images/ba-chua-kho-toan-canh.33c76e52a8e713d7.webp"
+  },
+  "/ba-chua-xu-toan-canh.jpg": {
+    "thumbnail": "/temple-images/ba-chua-xu-toan-canh.b48fe488ce3f65bf.webp",
+    "card": "/temple-images/ba-chua-xu-toan-canh.3b77b1932eeb63ee.webp",
+    "cardMobile": "/temple-images/ba-chua-xu-toan-canh.b5b59376a7f8aa29.webp"
+  },
+  "/ba-da-toan-canh.jpg": {
+    "thumbnail": "/temple-images/ba-da-toan-canh.776a5772e33d81f0.webp",
+    "card": "/temple-images/ba-da-toan-canh.47e608fca36b32dd.webp",
+    "cardMobile": "/temple-images/ba-da-toan-canh.1ed35c2e7898417f.webp"
+  },
+  "/ba-danh-tam-quan.jpg": {
+    "thumbnail": "/temple-images/ba-danh-tam-quan.aca294540cab33f5.webp",
+    "card": "/temple-images/ba-danh-tam-quan.b21e8a92664fcc48.webp",
+    "cardMobile": "/temple-images/ba-danh-tam-quan.6b5fc603e845ca9c.webp"
+  },
+  "/ba-de-toan-canh.jpg": {
+    "thumbnail": "/temple-images/ba-de-toan-canh.ba9a90065ad94ae5.webp",
+    "card": "/temple-images/ba-de-toan-canh.572082c933782a77.webp",
+    "cardMobile": "/temple-images/ba-de-toan-canh.41c003e6d97ea0a5.webp"
+  },
+  "/ba-tam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/ba-tam-toan-canh.cb9a4a41d7ac9d96.webp",
+    "card": "/temple-images/ba-tam-toan-canh.e49b9c87a8cbfa8d.webp",
+    "cardMobile": "/temple-images/ba-tam-toan-canh.7d71b7e603092c84.webp"
+  },
+  "/ba-vang-tam-quan.jpg": {
+    "thumbnail": "/temple-images/ba-vang-tam-quan.d9438277a1bf5ff4.webp",
+    "card": "/temple-images/ba-vang-tam-quan.2c494c26924f1291.webp",
+    "cardMobile": "/temple-images/ba-vang-tam-quan.6ceb4cc7e40be0a3.webp"
+  },
+  "/bac-ma-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bac-ma-toan-canh.01152c5e17c01bd2.webp",
+    "card": "/temple-images/bac-ma-toan-canh.8c40932b620c72e7.webp",
+    "cardMobile": "/temple-images/bac-ma-toan-canh.416d0f713612c077.webp"
+  },
+  "/bac-nga-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bac-nga-toan-canh.a79e26be2185ee37.webp",
+    "card": "/temple-images/bac-nga-toan-canh.0a130481e48cbbaf.webp",
+    "cardMobile": "/temple-images/bac-nga-toan-canh.f97cdac52dd620a3.webp"
+  },
+  "/bach-lien-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bach-lien-toan-canh.8675a02a723d72e3.webp",
+    "card": "/temple-images/bach-lien-toan-canh.3513ee8a0d6d0c30.webp",
+    "cardMobile": "/temple-images/bach-lien-toan-canh.ce5d3c937c1cf4c4.webp"
+  },
+  "/bach-mon-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bach-mon-toan-canh.0dbc80f2daf37627.webp",
+    "card": "/temple-images/bach-mon-toan-canh.dfcbfac659ee8654.webp",
+    "cardMobile": "/temple-images/bach-mon-toan-canh.d0c5a849dcbf12c6.webp"
+  },
+  "/bang-tone-sa-soc-trang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bang-tone-sa-soc-trang-toan-canh.db389dbadc8cdf88.webp",
+    "card": "/temple-images/bang-tone-sa-soc-trang-toan-canh.281efd76b19b93b7.webp",
+    "cardMobile": "/temple-images/bang-tone-sa-soc-trang-toan-canh.ac685c3a9c75e3e0.webp"
+  },
+  "/bao-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bao-an-toan-canh.c997f8fab70948ef.webp",
+    "card": "/temple-images/bao-an-toan-canh.72bb2836efc140f1.webp",
+    "cardMobile": "/temple-images/bao-an-toan-canh.7608f26aceb6e998.webp"
+  },
+  "/bao-hai-linh-thong-tu-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bao-hai-linh-thong-tu-toan-canh.68629b1d68a62556.webp",
+    "card": "/temple-images/bao-hai-linh-thong-tu-toan-canh.d45e5fb1b40a06b9.webp",
+    "cardMobile": "/temple-images/bao-hai-linh-thong-tu-toan-canh.9f8f0b97d4e0e7a6.webp"
+  },
+  "/bao-lam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bao-lam-toan-canh.f4b07f25df361ae7.webp",
+    "card": "/temple-images/bao-lam-toan-canh.816ff0128951daff.webp",
+    "cardMobile": "/temple-images/bao-lam-toan-canh.1d5739558e62aa6b.webp"
+  },
+  "/bao-minh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bao-minh-toan-canh.f88edf31850e4594.webp",
+    "card": "/temple-images/bao-minh-toan-canh.fe9e0a0bfe8c3335.webp",
+    "cardMobile": "/temple-images/bao-minh-toan-canh.7cb1cb44576beb56.webp"
+  },
+  "/bao-nham-nghe-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bao-nham-nghe-an-toan-canh.ff5e7a3d398d1c73.webp",
+    "card": "/temple-images/bao-nham-nghe-an-toan-canh.ea4e49d0fce5fbb6.webp",
+    "cardMobile": "/temple-images/bao-nham-nghe-an-toan-canh.b2d79fd9a20b3579.webp"
+  },
+  "/bao-son-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bao-son-toan-canh.5f5f16388b6e6afc.webp",
+    "card": "/temple-images/bao-son-toan-canh.41a8c07371154b55.webp",
+    "cardMobile": "/temple-images/bao-son-toan-canh.8981af014725d1dc.webp"
+  },
+  "/bao-tang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bao-tang-toan-canh.845e28916dc7bbcd.webp",
+    "card": "/temple-images/bao-tang-toan-canh.f7fb07e00735ed40.webp",
+    "cardMobile": "/temple-images/bao-tang-toan-canh.66af22b7981951b2.webp"
+  },
+  "/bao-tinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bao-tinh-toan-canh.6189274f0e692bdb.webp",
+    "card": "/temple-images/bao-tinh-toan-canh.8fa00b3297922dae.webp",
+    "cardMobile": "/temple-images/bao-tinh-toan-canh.766e6577a600750f.webp"
+  },
+  "/bat-buu-phat-dai-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bat-buu-phat-dai-toan-canh.5df9db9c36e3821d.webp",
+    "card": "/temple-images/bat-buu-phat-dai-toan-canh.6d69e981c0717e1c.webp",
+    "cardMobile": "/temple-images/bat-buu-phat-dai-toan-canh.6a5c05c258af7a3d.webp"
+  },
+  "/bat-nha-binh-thanh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bat-nha-binh-thanh-toan-canh.35baedfb12f0e9ac.webp",
+    "card": "/temple-images/bat-nha-binh-thanh-toan-canh.99990f67a554e423.webp",
+    "cardMobile": "/temple-images/bat-nha-binh-thanh-toan-canh.95d69ede97ffc40f.webp"
+  },
+  "/bat-nha-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bat-nha-toan-canh.5440f2f5cba7f3c6.webp",
+    "card": "/temple-images/bat-nha-toan-canh.b57f9181564f27d7.webp",
+    "cardMobile": "/temple-images/bat-nha-toan-canh.26ab41f889122bcc.webp"
+  },
+  "/bat-thap-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bat-thap-toan-canh.5fb1c42e7df0dac6.webp",
+    "card": "/temple-images/bat-thap-toan-canh.3d1f826ac96f5965.webp",
+    "cardMobile": "/temple-images/bat-thap-toan-canh.933448186a156d56.webp"
+  },
+  "/bau-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bau-toan-canh.e5443228b9f2d1bc.webp",
+    "card": "/temple-images/bau-toan-canh.be84bc4ebd101e93.webp",
+    "cardMobile": "/temple-images/bau-toan-canh.2a75334523521f49.webp"
+  },
+  "/bia-ba-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bia-ba-toan-canh.84813c5fd791a014.webp",
+    "card": "/temple-images/bia-ba-toan-canh.d7215d7962bebcf7.webp",
+    "cardMobile": "/temple-images/bia-ba-toan-canh.b87f3f351dc788de.webp"
+  },
+  "/bien-son-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bien-son-toan-canh.d678c68228f2df30.webp",
+    "card": "/temple-images/bien-son-toan-canh.9560cf804fe7bca4.webp",
+    "cardMobile": "/temple-images/bien-son-toan-canh.059ab0c60c17a42e.webp"
+  },
+  "/binh-a-toan-canh.jpg": {
+    "thumbnail": "/temple-images/binh-a-toan-canh.3a5d78fd65d44b4e.webp",
+    "card": "/temple-images/binh-a-toan-canh.72c10841267e2213.webp",
+    "cardMobile": "/temple-images/binh-a-toan-canh.884fc073c5b1e816.webp"
+  },
+  "/binh-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/binh-an-toan-canh.0c2a777d710fc988.webp",
+    "card": "/temple-images/binh-an-toan-canh.055e9189eb1fc276.webp",
+    "cardMobile": "/temple-images/binh-an-toan-canh.8cea68ad67d35fc4.webp"
+  },
+  "/binh-lam-ha-giang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/binh-lam-ha-giang-toan-canh.62851fe44fa3a625.webp",
+    "card": "/temple-images/binh-lam-ha-giang-toan-canh.b41da9d23d2be95f.webp",
+    "cardMobile": "/temple-images/binh-lam-ha-giang-toan-canh.3bff37d9c99b2d8e.webp"
+  },
+  "/binh-nhon-toan-canh.jpg": {
+    "thumbnail": "/temple-images/binh-nhon-toan-canh.7af88324ae4357a4.webp",
+    "card": "/temple-images/binh-nhon-toan-canh.9d663d2a60b8a3b3.webp",
+    "cardMobile": "/temple-images/binh-nhon-toan-canh.d02b748a1dbf6797.webp"
+  },
+  "/binh-son-toan-canh.jpg": {
+    "thumbnail": "/temple-images/binh-son-toan-canh.b2fba4d6d318c8ff.webp",
+    "card": "/temple-images/binh-son-toan-canh.ef80b3f251e13915.webp",
+    "cardMobile": "/temple-images/binh-son-toan-canh.423c59b5f43622a5.webp"
+  },
+  "/bo-de-dao-trang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bo-de-dao-trang-toan-canh.2f460b752e02536b.webp",
+    "card": "/temple-images/bo-de-dao-trang-toan-canh.7fd156d0bad30a0d.webp",
+    "cardMobile": "/temple-images/bo-de-dao-trang-toan-canh.9bd85d10d33668e6.webp"
+  },
+  "/bo-de-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bo-de-toan-canh.dbe1d7b4e13c1a17.webp",
+    "card": "/temple-images/bo-de-toan-canh.15206d362b9813b0.webp",
+    "cardMobile": "/temple-images/bo-de-toan-canh.298f2cbbc2481881.webp"
+  },
+  "/boi-khe-toan-canh.jpg": {
+    "thumbnail": "/temple-images/boi-khe-toan-canh.1255ed561d4be2e5.webp",
+    "card": "/temple-images/boi-khe-toan-canh.2d36f4ba5dd0154a.webp",
+    "cardMobile": "/temple-images/boi-khe-toan-canh.8ea9330956cd1391.webp"
+  },
+  "/bon-mat-soc-trang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/bon-mat-soc-trang-toan-canh.ece5bc00453093db.webp",
+    "card": "/temple-images/bon-mat-soc-trang-toan-canh.80877ed8a1a5c24b.webp",
+    "cardMobile": "/temple-images/bon-mat-soc-trang-toan-canh.e580f7e8720fd3cf.webp"
+  },
+  "/buu-duc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/buu-duc-toan-canh.8a37383ac25bddf9.webp",
+    "card": "/temple-images/buu-duc-toan-canh.dad4bb919619daf1.webp",
+    "cardMobile": "/temple-images/buu-duc-toan-canh.cee91cf38010d105.webp"
+  },
+  "/buu-lam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/buu-lam-toan-canh.b4d0b456bc8c0e5a.webp",
+    "card": "/temple-images/buu-lam-toan-canh.504ac9ac585687f1.webp",
+    "cardMobile": "/temple-images/buu-lam-toan-canh.d050b977050f8fe3.webp"
+  },
+  "/buu-lien-toan-canh.jpg": {
+    "thumbnail": "/temple-images/buu-lien-toan-canh.ca9438b20d73ae44.webp",
+    "card": "/temple-images/buu-lien-toan-canh.4526053a36767b2a.webp",
+    "cardMobile": "/temple-images/buu-lien-toan-canh.daa8e5a1388535ba.webp"
+  },
+  "/buu-phong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/buu-phong-toan-canh.0b86f65cdc0688a4.webp",
+    "card": "/temple-images/buu-phong-toan-canh.281a7f3220581594.webp",
+    "cardMobile": "/temple-images/buu-phong-toan-canh.81930508484b2458.webp"
+  },
+  "/buu-quang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/buu-quang-toan-canh.121e8cb4e480513c.webp",
+    "card": "/temple-images/buu-quang-toan-canh.08154bf0047e7be7.webp",
+    "cardMobile": "/temple-images/buu-quang-toan-canh.41ffb94171a58fee.webp"
+  },
+  "/buu-son-tan-uyen-toan-canh.jpg": {
+    "thumbnail": "/temple-images/buu-son-tan-uyen-toan-canh.93a2093a65fdaec4.webp",
+    "card": "/temple-images/buu-son-tan-uyen-toan-canh.0851926051113861.webp",
+    "cardMobile": "/temple-images/buu-son-tan-uyen-toan-canh.3d2c09aa3621fc37.webp"
+  },
+  "/buu-son-toan-canh.jpg": {
+    "thumbnail": "/temple-images/buu-son-toan-canh.a9b11eb04d65973d.webp",
+    "card": "/temple-images/buu-son-toan-canh.c1db2a7fdc1da912.webp",
+    "cardMobile": "/temple-images/buu-son-toan-canh.8240a8dedeac7af6.webp"
+  },
+  "/cam-ha-toan-canh.jpg": {
+    "thumbnail": "/temple-images/cam-ha-toan-canh.c7bf0a8f4acc4b1e.webp",
+    "card": "/temple-images/cam-ha-toan-canh.58135290d312749a.webp",
+    "cardMobile": "/temple-images/cam-ha-toan-canh.e96c3416c2be5516.webp"
+  },
+  "/can-linh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/can-linh-toan-canh.4ecd88e38eff3d20.webp",
+    "card": "/temple-images/can-linh-toan-canh.35488c9753f9b262.webp",
+    "cardMobile": "/temple-images/can-linh-toan-canh.3a83562f62c328b1.webp"
+  },
+  "/cao-son-tu-toan-canh.jpg": {
+    "thumbnail": "/temple-images/cao-son-tu-toan-canh.2a05e750de7c49a5.webp",
+    "card": "/temple-images/cao-son-tu-toan-canh.ecdfe259d8d71b17.webp",
+    "cardMobile": "/temple-images/cao-son-tu-toan-canh.bda844e717d99033.webp"
+  },
+  "/chan-tien-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chan-tien-toan-canh.f40797a36a057c46.webp",
+    "card": "/temple-images/chan-tien-toan-canh.016b187333aeac4c.webp",
+    "cardMobile": "/temple-images/chan-tien-toan-canh.e27356dc8c487171.webp"
+  },
+  "/chanh-giac-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chanh-giac-toan-canh.8f2983410dd14a26.webp",
+    "card": "/temple-images/chanh-giac-toan-canh.c17a201a138275b6.webp",
+    "cardMobile": "/temple-images/chanh-giac-toan-canh.bd89648767ead3a0.webp"
+  },
+  "/chanh-tri-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chanh-tri-toan-canh.5afe5835f13ebea6.webp",
+    "card": "/temple-images/chanh-tri-toan-canh.e40aa5ce93fb2d86.webp",
+    "cardMobile": "/temple-images/chanh-tri-toan-canh.363bb5f484ce0ff2.webp"
+  },
+  "/chantarangsay-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chantarangsay-toan-canh.f49639fcd085c127.webp",
+    "card": "/temple-images/chantarangsay-toan-canh.ea1a983cb4972197.webp",
+    "cardMobile": "/temple-images/chantarangsay-toan-canh.dc1e9ec7f3f78ede.webp"
+  },
+  "/chau-hung-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chau-hung-toan-canh.da9706321132c504.webp",
+    "card": "/temple-images/chau-hung-toan-canh.87de4838569e2323.webp",
+    "cardMobile": "/temple-images/chau-hung-toan-canh.ac3c7eebdfb26afd.webp"
+  },
+  "/chau-thoi-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chau-thoi-toan-canh.56c43fc77ba98207.webp",
+    "card": "/temple-images/chau-thoi-toan-canh.a6964bb6be80a043.webp",
+    "cardMobile": "/temple-images/chau-thoi-toan-canh.f6189b44bdab480b.webp"
+  },
+  "/chen-kieu-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chen-kieu-toan-canh.ac632b6a6a11727d.webp",
+    "card": "/temple-images/chen-kieu-toan-canh.bce3b0bd9bc64d37.webp",
+    "cardMobile": "/temple-images/chen-kieu-toan-canh.e77c7fef6177ab3c.webp"
+  },
+  "/chi-linh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chi-linh-toan-canh.bcc004e1ee67d4c8.webp",
+    "card": "/temple-images/chi-linh-toan-canh.fed1bd17895b7ddc.webp",
+    "cardMobile": "/temple-images/chi-linh-toan-canh.421dfbaee38824d9.webp"
+  },
+  "/chieu-ung-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chieu-ung-toan-canh.792320a22382de14.webp",
+    "card": "/temple-images/chieu-ung-toan-canh.c763929ab3084b20.webp",
+    "cardMobile": "/temple-images/chieu-ung-toan-canh.ea034f265a7a8713.webp"
+  },
+  "/chon-khong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chon-khong-toan-canh.aad91531de2ddb8d.webp",
+    "card": "/temple-images/chon-khong-toan-canh.8fce2195c21d63a7.webp",
+    "cardMobile": "/temple-images/chon-khong-toan-canh.9f2d50639daf890b.webp"
+  },
+  "/chua-ba-da-ha-noi-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-ba-da-ha-noi-toan-canh.68554628ceed2f35.webp",
+    "card": "/temple-images/chua-ba-da-ha-noi-toan-canh.03ba6f01eb1d65e8.webp",
+    "cardMobile": "/temple-images/chua-ba-da-ha-noi-toan-canh.adb64b3642cb5e79.webp"
+  },
+  "/chua-ba-la-mat-hue-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-ba-la-mat-hue-toan-canh.6b958ccaa8f59489.webp",
+    "card": "/temple-images/chua-ba-la-mat-hue-toan-canh.6241b676ce69f141.webp",
+    "cardMobile": "/temple-images/chua-ba-la-mat-hue-toan-canh.5ca45c2db1b17fba.webp"
+  },
+  "/chua-bach-van-ben-tre-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-bach-van-ben-tre-toan-canh.35b61d76951a9c30.webp",
+    "card": "/temple-images/chua-bach-van-ben-tre-toan-canh.19e0d38911b548ec.webp",
+    "cardMobile": "/temple-images/chua-bach-van-ben-tre-toan-canh.4edaf04071654eb7.webp"
+  },
+  "/chua-bao-ninh-sung-phuc-tuyen-quang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-bao-ninh-sung-phuc-tuyen-quang-toan-canh.93a2093a65fdaec4.webp",
+    "card": "/temple-images/chua-bao-ninh-sung-phuc-tuyen-quang-toan-canh.0851926051113861.webp",
+    "cardMobile": "/temple-images/chua-bao-ninh-sung-phuc-tuyen-quang-toan-canh.3d2c09aa3621fc37.webp"
+  },
+  "/chua-boc-ha-noi-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-boc-ha-noi-toan-canh.bf13018078a46224.webp",
+    "card": "/temple-images/chua-boc-ha-noi-toan-canh.ef66498f62fb88a0.webp",
+    "cardMobile": "/temple-images/chua-boc-ha-noi-toan-canh.8426cb2b3efb3bab.webp"
+  },
+  "/chua-buu-minh-gia-lai-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-buu-minh-gia-lai-toan-canh.dd235496695af6b5.webp",
+    "card": "/temple-images/chua-buu-minh-gia-lai-toan-canh.c81c9b063b710d73.webp",
+    "cardMobile": "/temple-images/chua-buu-minh-gia-lai-toan-canh.4f575b950edadb57.webp"
+  },
+  "/chua-buu-son-bac-lieu-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-buu-son-bac-lieu-toan-canh.4db50435d6bf7f0f.webp",
+    "card": "/temple-images/chua-buu-son-bac-lieu-toan-canh.cd85d20ad5fb8857.webp",
+    "cardMobile": "/temple-images/chua-buu-son-bac-lieu-toan-canh.012a76475b42de4f.webp"
+  },
+  "/chua-buu-thang-gia-lai-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-buu-thang-gia-lai-toan-canh.a4d1b94abf6e0558.webp",
+    "card": "/temple-images/chua-buu-thang-gia-lai-toan-canh.40402fbd5864e2bb.webp",
+    "cardMobile": "/temple-images/chua-buu-thang-gia-lai-toan-canh.08474a7f192f2740.webp"
+  },
+  "/chua-cau-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-cau-toan-canh.230a8c5089c99abd.webp",
+    "card": "/temple-images/chua-cau-toan-canh.e20c1ea4adaa0bab.webp",
+    "cardMobile": "/temple-images/chua-cau-toan-canh.f95a11a8ce921c29.webp"
+  },
+  "/chua-chau-vien-quan-1-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-chau-vien-quan-1-toan-canh.1cb7ffd694db4bb0.webp",
+    "card": "/temple-images/chua-chau-vien-quan-1-toan-canh.93e04598fad717af.webp",
+    "cardMobile": "/temple-images/chua-chau-vien-quan-1-toan-canh.fe99ad320f640fb9.webp"
+  },
+  "/chua-da-quan-cao-bang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-da-quan-cao-bang-toan-canh.4ec3832fa6d52459.webp",
+    "card": "/temple-images/chua-da-quan-cao-bang-toan-canh.8b94d21166773b38.webp",
+    "cardMobile": "/temple-images/chua-da-quan-cao-bang-toan-canh.e6102320ae4edf6c.webp"
+  },
+  "/chua-dai-tong-lam-vung-tau-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-dai-tong-lam-vung-tau-toan-canh.35b61d76951a9c30.webp",
+    "card": "/temple-images/chua-dai-tong-lam-vung-tau-toan-canh.19e0d38911b548ec.webp",
+    "cardMobile": "/temple-images/chua-dai-tong-lam-vung-tau-toan-canh.4edaf04071654eb7.webp"
+  },
+  "/chua-dat-set-soc-trang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-dat-set-soc-trang-toan-canh.6c560229a1d8dec8.webp",
+    "card": "/temple-images/chua-dat-set-soc-trang-toan-canh.cc9706de43e167c6.webp",
+    "cardMobile": "/temple-images/chua-dat-set-soc-trang-toan-canh.3f99038708b39d0a.webp"
+  },
+  "/chua-dong-ngo-hai-duong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-dong-ngo-hai-duong-toan-canh.57670970e8377e1b.webp",
+    "card": "/temple-images/chua-dong-ngo-hai-duong-toan-canh.a73044cd30201ea9.webp",
+    "cardMobile": "/temple-images/chua-dong-ngo-hai-duong-toan-canh.897d8514e47991f6.webp"
+  },
+  "/chua-du-xuyen-ha-noi-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-du-xuyen-ha-noi-toan-canh.0d04eef123dc4d0a.webp",
+    "card": "/temple-images/chua-du-xuyen-ha-noi-toan-canh.9151dae3c9b2e166.webp",
+    "cardMobile": "/temple-images/chua-du-xuyen-ha-noi-toan-canh.c64872e7f4befe61.webp"
+  },
+  "/chua-duong-long-binh-dinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-duong-long-binh-dinh-toan-canh.ff298a76a4372a3f.webp",
+    "card": "/temple-images/chua-duong-long-binh-dinh-toan-canh.fdcf9ae7af0ec857.webp",
+    "cardMobile": "/temple-images/chua-duong-long-binh-dinh-toan-canh.33fc68a1a62bdded.webp"
+  },
+  "/chua-duong-long-tra-vinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-duong-long-tra-vinh-toan-canh.0d04eef123dc4d0a.webp",
+    "card": "/temple-images/chua-duong-long-tra-vinh-toan-canh.9151dae3c9b2e166.webp",
+    "cardMobile": "/temple-images/chua-duong-long-tra-vinh-toan-canh.c64872e7f4befe61.webp"
+  },
+  "/chua-ghositaram-bac-lieu-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-ghositaram-bac-lieu-toan-canh.69aeb39f1b48a857.webp",
+    "card": "/temple-images/chua-ghositaram-bac-lieu-toan-canh.bd360755ea9d6370.webp",
+    "cardMobile": "/temple-images/chua-ghositaram-bac-lieu-toan-canh.6211f7c42fd23e38.webp"
+  },
+  "/chua-giac-hoa-dak-nong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-giac-hoa-dak-nong-toan-canh.1e8a2d987ab07363.webp",
+    "card": "/temple-images/chua-giac-hoa-dak-nong-toan-canh.09d6fe29a3883372.webp",
+    "cardMobile": "/temple-images/chua-giac-hoa-dak-nong-toan-canh.e3d06ce8891996f2.webp"
+  },
+  "/chua-ha-hai-phong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-ha-hai-phong-toan-canh.0d04eef123dc4d0a.webp",
+    "card": "/temple-images/chua-ha-hai-phong-toan-canh.9151dae3c9b2e166.webp",
+    "cardMobile": "/temple-images/chua-ha-hai-phong-toan-canh.c64872e7f4befe61.webp"
+  },
+  "/chua-ha-tien-vinh-phuc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-ha-tien-vinh-phuc-toan-canh.d64dc46a7d188ef4.webp",
+    "card": "/temple-images/chua-ha-tien-vinh-phuc-toan-canh.26abf3eb5552659b.webp",
+    "cardMobile": "/temple-images/chua-ha-tien-vinh-phuc-toan-canh.405220075c45aaa6.webp"
+  },
+  "/chua-hai-duc-hue-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-hai-duc-hue-toan-canh.93a2093a65fdaec4.webp",
+    "card": "/temple-images/chua-hai-duc-hue-toan-canh.0851926051113861.webp",
+    "cardMobile": "/temple-images/chua-hai-duc-hue-toan-canh.3d2c09aa3621fc37.webp"
+  },
+  "/chua-hang-binh-dinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-hang-binh-dinh-toan-canh.ff298a76a4372a3f.webp",
+    "card": "/temple-images/chua-hang-binh-dinh-toan-canh.fdcf9ae7af0ec857.webp",
+    "cardMobile": "/temple-images/chua-hang-binh-dinh-toan-canh.33fc68a1a62bdded.webp"
+  },
+  "/chua-hang-thai-nguyen-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-hang-thai-nguyen-toan-canh.e87bd18e682e3bac.webp",
+    "card": "/temple-images/chua-hang-thai-nguyen-toan-canh.ddcf7fd55dbebbf2.webp",
+    "cardMobile": "/temple-images/chua-hang-thai-nguyen-toan-canh.d227e9864b795e7b.webp"
+  },
+  "/chua-hoa-nghiem-dak-lak-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-hoa-nghiem-dak-lak-toan-canh.0aecc5c9c89938db.webp",
+    "card": "/temple-images/chua-hoa-nghiem-dak-lak-toan-canh.abc74479878d8d4c.webp",
+    "cardMobile": "/temple-images/chua-hoa-nghiem-dak-lak-toan-canh.ce016cbf5df0118b.webp"
+  },
+  "/chua-hoi-an-binh-duong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-hoi-an-binh-duong-toan-canh.1e8a2d987ab07363.webp",
+    "card": "/temple-images/chua-hoi-an-binh-duong-toan-canh.09d6fe29a3883372.webp",
+    "cardMobile": "/temple-images/chua-hoi-an-binh-duong-toan-canh.e3d06ce8891996f2.webp"
+  },
+  "/chua-kem-bac-giang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-kem-bac-giang-toan-canh.4cea0fc75982b362.webp",
+    "card": "/temple-images/chua-kem-bac-giang-toan-canh.b3aed8ae0b2b3a53.webp",
+    "cardMobile": "/temple-images/chua-kem-bac-giang-toan-canh.9705b45ae85829b5.webp"
+  },
+  "/chua-kien-an-cung-sa-dec-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-kien-an-cung-sa-dec-toan-canh.35b61d76951a9c30.webp",
+    "card": "/temple-images/chua-kien-an-cung-sa-dec-toan-canh.19e0d38911b548ec.webp",
+    "cardMobile": "/temple-images/chua-kien-an-cung-sa-dec-toan-canh.4edaf04071654eb7.webp"
+  },
+  "/chua-kim-qui-dong-anh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-kim-qui-dong-anh-toan-canh.0340e01269c7e2ff.webp",
+    "card": "/temple-images/chua-kim-qui-dong-anh-toan-canh.77fff5570676a41a.webp",
+    "cardMobile": "/temple-images/chua-kim-qui-dong-anh-toan-canh.9a4ed3726abb0902.webp"
+  },
+  "/chua-la-han-soc-trang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-la-han-soc-trang-toan-canh.6c560229a1d8dec8.webp",
+    "card": "/temple-images/chua-la-han-soc-trang-toan-canh.cc9706de43e167c6.webp",
+    "cardMobile": "/temple-images/chua-la-han-soc-trang-toan-canh.3f99038708b39d0a.webp"
+  },
+  "/chua-long-hoa-long-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-long-hoa-long-an-toan-canh.1e8809dc94a9bda9.webp",
+    "card": "/temple-images/chua-long-hoa-long-an-toan-canh.a2077fee5ef8112e.webp",
+    "cardMobile": "/temple-images/chua-long-hoa-long-an-toan-canh.a6a8b807f00b8afe.webp"
+  },
+  "/chua-long-huong-ba-ria-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-long-huong-ba-ria-toan-canh.ee4f7ec0812f2fe8.webp",
+    "card": "/temple-images/chua-long-huong-ba-ria-toan-canh.c26d6519e14332d5.webp",
+    "cardMobile": "/temple-images/chua-long-huong-ba-ria-toan-canh.eaf628fb7d0f3961.webp"
+  },
+  "/chua-long-tuyen-hoi-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-long-tuyen-hoi-an-toan-canh.1e8809dc94a9bda9.webp",
+    "card": "/temple-images/chua-long-tuyen-hoi-an-toan-canh.a2077fee5ef8112e.webp",
+    "cardMobile": "/temple-images/chua-long-tuyen-hoi-an-toan-canh.a6a8b807f00b8afe.webp"
+  },
+  "/chua-ngoc-son-binh-dinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-ngoc-son-binh-dinh-toan-canh.ff298a76a4372a3f.webp",
+    "card": "/temple-images/chua-ngoc-son-binh-dinh-toan-canh.fdcf9ae7af0ec857.webp",
+    "cardMobile": "/temple-images/chua-ngoc-son-binh-dinh-toan-canh.33fc68a1a62bdded.webp"
+  },
+  "/chua-nguyet-nham-bac-giang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-nguyet-nham-bac-giang-toan-canh.1e8809dc94a9bda9.webp",
+    "card": "/temple-images/chua-nguyet-nham-bac-giang-toan-canh.a2077fee5ef8112e.webp",
+    "cardMobile": "/temple-images/chua-nguyet-nham-bac-giang-toan-canh.a6a8b807f00b8afe.webp"
+  },
+  "/chua-oc-tu-van-cam-ranh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-oc-tu-van-cam-ranh-toan-canh.afee3966a95ef87e.webp",
+    "card": "/temple-images/chua-oc-tu-van-cam-ranh-toan-canh.71186af0dfdb8dc2.webp",
+    "cardMobile": "/temple-images/chua-oc-tu-van-cam-ranh-toan-canh.dc8f966d77352cb5.webp"
+  },
+  "/chua-ong-cu-lao-pho-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-ong-cu-lao-pho-toan-canh.784b01ad5b4fa7a3.webp",
+    "card": "/temple-images/chua-ong-cu-lao-pho-toan-canh.ce93efe2da0bfa01.webp",
+    "cardMobile": "/temple-images/chua-ong-cu-lao-pho-toan-canh.c9271b33ecd248dd.webp"
+  },
+  "/chua-ong-hoi-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-ong-hoi-an-toan-canh.24b28b14de13547d.webp",
+    "card": "/temple-images/chua-ong-hoi-an-toan-canh.21fb0a392ae3d707.webp",
+    "cardMobile": "/temple-images/chua-ong-hoi-an-toan-canh.c544867ca4300bab.webp"
+  },
+  "/chua-ong-phan-thiet-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-ong-phan-thiet-toan-canh.ff5e7a3d398d1c73.webp",
+    "card": "/temple-images/chua-ong-phan-thiet-toan-canh.ea4e49d0fce5fbb6.webp",
+    "cardMobile": "/temple-images/chua-ong-phan-thiet-toan-canh.b2d79fd9a20b3579.webp"
+  },
+  "/chua-phap-hoa-dak-nong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-phap-hoa-dak-nong-toan-canh.de7b1aa1b2cab127.webp",
+    "card": "/temple-images/chua-phap-hoa-dak-nong-toan-canh.202c5ee56f9960f2.webp",
+    "cardMobile": "/temple-images/chua-phap-hoa-dak-nong-toan-canh.621ba7cbf64d39c3.webp"
+  },
+  "/chua-phap-hoa-nha-trang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-phap-hoa-nha-trang-toan-canh.a4d1b94abf6e0558.webp",
+    "card": "/temple-images/chua-phap-hoa-nha-trang-toan-canh.40402fbd5864e2bb.webp",
+    "cardMobile": "/temple-images/chua-phap-hoa-nha-trang-toan-canh.08474a7f192f2740.webp"
+  },
+  "/chua-phat-lon-rach-gia-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-phat-lon-rach-gia-toan-canh.0ca7a51ef670a6d7.webp",
+    "card": "/temple-images/chua-phat-lon-rach-gia-toan-canh.00ba637f47ffd74e.webp",
+    "cardMobile": "/temple-images/chua-phat-lon-rach-gia-toan-canh.c659773471f00b65.webp"
+  },
+  "/chua-phat-quoc-van-thanh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-phat-quoc-van-thanh-toan-canh.a4d1b94abf6e0558.webp",
+    "card": "/temple-images/chua-phat-quoc-van-thanh-toan-canh.40402fbd5864e2bb.webp",
+    "cardMobile": "/temple-images/chua-phat-quoc-van-thanh-toan-canh.08474a7f192f2740.webp"
+  },
+  "/chua-phat-tich-truc-lam-ta-lung-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-phat-tich-truc-lam-ta-lung-toan-canh.1e8809dc94a9bda9.webp",
+    "card": "/temple-images/chua-phat-tich-truc-lam-ta-lung-toan-canh.a2077fee5ef8112e.webp",
+    "cardMobile": "/temple-images/chua-phat-tich-truc-lam-ta-lung-toan-canh.a6a8b807f00b8afe.webp"
+  },
+  "/chua-pho-quang-phu-tho-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-pho-quang-phu-tho-toan-canh.0d04eef123dc4d0a.webp",
+    "card": "/temple-images/chua-pho-quang-phu-tho-toan-canh.9151dae3c9b2e166.webp",
+    "cardMobile": "/temple-images/chua-pho-quang-phu-tho-toan-canh.c64872e7f4befe61.webp"
+  },
+  "/chua-phuc-minh-nam-dinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-phuc-minh-nam-dinh-toan-canh.75622de938858181.webp",
+    "card": "/temple-images/chua-phuc-minh-nam-dinh-toan-canh.4ca9a3a861b24eea.webp",
+    "cardMobile": "/temple-images/chua-phuc-minh-nam-dinh-toan-canh.4a294eaa43e52722.webp"
+  },
+  "/chua-phung-son-quan-11-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-phung-son-quan-11-toan-canh.1e8a2d987ab07363.webp",
+    "card": "/temple-images/chua-phung-son-quan-11-toan-canh.09d6fe29a3883372.webp",
+    "cardMobile": "/temple-images/chua-phung-son-quan-11-toan-canh.e3d06ce8891996f2.webp"
+  },
+  "/chua-phuoc-tuong-thu-duc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-phuoc-tuong-thu-duc-toan-canh.35b61d76951a9c30.webp",
+    "card": "/temple-images/chua-phuoc-tuong-thu-duc-toan-canh.19e0d38911b548ec.webp",
+    "cardMobile": "/temple-images/chua-phuoc-tuong-thu-duc-toan-canh.4edaf04071654eb7.webp"
+  },
+  "/chua-phuoc-van-long-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-phuoc-van-long-an-toan-canh.0d04eef123dc4d0a.webp",
+    "card": "/temple-images/chua-phuoc-van-long-an-toan-canh.9151dae3c9b2e166.webp",
+    "cardMobile": "/temple-images/chua-phuoc-van-long-an-toan-canh.c64872e7f4befe61.webp"
+  },
+  "/chua-quan-am-on-lang-quan-5-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-quan-am-on-lang-quan-5-toan-canh.df24dd2c6293a707.webp",
+    "card": "/temple-images/chua-quan-am-on-lang-quan-5-toan-canh.aa0fdafb81f71def.webp",
+    "cardMobile": "/temple-images/chua-quan-am-on-lang-quan-5-toan-canh.cef23eb93d7cbe18.webp"
+  },
+  "/chua-quang-duc-phu-yen-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-quang-duc-phu-yen-toan-canh.a4d1b94abf6e0558.webp",
+    "card": "/temple-images/chua-quang-duc-phu-yen-toan-canh.40402fbd5864e2bb.webp",
+    "cardMobile": "/temple-images/chua-quang-duc-phu-yen-toan-canh.08474a7f192f2740.webp"
+  },
+  "/chua-quang-minh-binh-phuoc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-quang-minh-binh-phuoc-toan-canh.ad209359c30e212e.webp",
+    "card": "/temple-images/chua-quang-minh-binh-phuoc-toan-canh.b22984c55e159d35.webp",
+    "cardMobile": "/temple-images/chua-quang-minh-binh-phuoc-toan-canh.c903d5c37bcedb14.webp"
+  },
+  "/chua-que-lam-son-la-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-que-lam-son-la-toan-canh.75622de938858181.webp",
+    "card": "/temple-images/chua-que-lam-son-la-toan-canh.4ca9a3a861b24eea.webp",
+    "cardMobile": "/temple-images/chua-que-lam-son-la-toan-canh.4a294eaa43e52722.webp"
+  },
+  "/chua-se-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-se-toan-canh.f5ff445b0e219c9c.webp",
+    "card": "/temple-images/chua-se-toan-canh.5929812a415484d0.webp",
+    "cardMobile": "/temple-images/chua-se-toan-canh.6a7f08260a124762.webp"
+  },
+  "/chua-set-tador-soc-trang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-set-tador-soc-trang-toan-canh.d64dc46a7d188ef4.webp",
+    "card": "/temple-images/chua-set-tador-soc-trang-toan-canh.26abf3eb5552659b.webp",
+    "cardMobile": "/temple-images/chua-set-tador-soc-trang-toan-canh.405220075c45aaa6.webp"
+  },
+  "/chua-soc-xoai-hon-dat-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-soc-xoai-hon-dat-toan-canh.4cea0fc75982b362.webp",
+    "card": "/temple-images/chua-soc-xoai-hon-dat-toan-canh.b3aed8ae0b2b3a53.webp",
+    "cardMobile": "/temple-images/chua-soc-xoai-hon-dat-toan-canh.9705b45ae85829b5.webp"
+  },
+  "/chua-sui-ha-noi-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-sui-ha-noi-toan-canh.ecabbb1c785a158b.webp",
+    "card": "/temple-images/chua-sui-ha-noi-toan-canh.f7a383776dba4680.webp",
+    "cardMobile": "/temple-images/chua-sui-ha-noi-toan-canh.c8a8d80aa831bfeb.webp"
+  },
+  "/chua-suoi-do-khanh-hoa-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-suoi-do-khanh-hoa-toan-canh.ff298a76a4372a3f.webp",
+    "card": "/temple-images/chua-suoi-do-khanh-hoa-toan-canh.fdcf9ae7af0ec857.webp",
+    "cardMobile": "/temple-images/chua-suoi-do-khanh-hoa-toan-canh.33fc68a1a62bdded.webp"
+  },
+  "/chua-tam-dung-dak-lak-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-tam-dung-dak-lak-toan-canh.ad209359c30e212e.webp",
+    "card": "/temple-images/chua-tam-dung-dak-lak-toan-canh.b22984c55e159d35.webp",
+    "cardMobile": "/temple-images/chua-tam-dung-dak-lak-toan-canh.c903d5c37bcedb14.webp"
+  },
+  "/chua-tay-khanh-thai-binh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-tay-khanh-thai-binh-toan-canh.ee4f7ec0812f2fe8.webp",
+    "card": "/temple-images/chua-tay-khanh-thai-binh-toan-canh.c26d6519e14332d5.webp",
+    "cardMobile": "/temple-images/chua-tay-khanh-thai-binh-toan-canh.eaf628fb7d0f3961.webp"
+  },
+  "/chua-tay-thien-hue-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-tay-thien-hue-toan-canh.ef83124001226cba.webp",
+    "card": "/temple-images/chua-tay-thien-hue-toan-canh.f19116d70e44a82b.webp",
+    "cardMobile": "/temple-images/chua-tay-thien-hue-toan-canh.7ff565886f022e6d.webp"
+  },
+  "/chua-thanh-lang-son-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-thanh-lang-son-toan-canh.28c51f75b79ca421.webp",
+    "card": "/temple-images/chua-thanh-lang-son-toan-canh.95c4b9bb27ef00d4.webp",
+    "cardMobile": "/temple-images/chua-thanh-lang-son-toan-canh.5c0435eb6f6405ab.webp"
+  },
+  "/chua-thien-an-quang-ngai-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-thien-an-quang-ngai-toan-canh.cc643052fdcae934.webp",
+    "card": "/temple-images/chua-thien-an-quang-ngai-toan-canh.cb9868f8781ae076.webp",
+    "cardMobile": "/temple-images/chua-thien-an-quang-ngai-toan-canh.cc2fc56aefd47874.webp"
+  },
+  "/chua-thoi-long-can-tho-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-thoi-long-can-tho-toan-canh.afee3966a95ef87e.webp",
+    "card": "/temple-images/chua-thoi-long-can-tho-toan-canh.71186af0dfdb8dc2.webp",
+    "cardMobile": "/temple-images/chua-thoi-long-can-tho-toan-canh.dc8f966d77352cb5.webp"
+  },
+  "/chua-tien-chau-vinh-long-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-tien-chau-vinh-long-toan-canh.afee3966a95ef87e.webp",
+    "card": "/temple-images/chua-tien-chau-vinh-long-toan-canh.71186af0dfdb8dc2.webp",
+    "cardMobile": "/temple-images/chua-tien-chau-vinh-long-toan-canh.dc8f966d77352cb5.webp"
+  },
+  "/chua-tien-lang-son-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-tien-lang-son-toan-canh.ecabbb1c785a158b.webp",
+    "card": "/temple-images/chua-tien-lang-son-toan-canh.f7a383776dba4680.webp",
+    "cardMobile": "/temple-images/chua-tien-lang-son-toan-canh.c8a8d80aa831bfeb.webp"
+  },
+  "/chua-trang-kenh-hai-phong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-trang-kenh-hai-phong-toan-canh.0d04eef123dc4d0a.webp",
+    "card": "/temple-images/chua-trang-kenh-hai-phong-toan-canh.9151dae3c9b2e166.webp",
+    "cardMobile": "/temple-images/chua-trang-kenh-hai-phong-toan-canh.c64872e7f4befe61.webp"
+  },
+  "/chua-trieu-ton-phu-yen-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-trieu-ton-phu-yen-toan-canh.2688df3e45b8d882.webp",
+    "card": "/temple-images/chua-trieu-ton-phu-yen-toan-canh.b0f2fd1a4e09f626.webp",
+    "cardMobile": "/temple-images/chua-trieu-ton-phu-yen-toan-canh.c1401cd19014a177.webp"
+  },
+  "/chua-tuyen-linh-ben-tre-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-tuyen-linh-ben-tre-toan-canh.6c560229a1d8dec8.webp",
+    "card": "/temple-images/chua-tuyen-linh-ben-tre-toan-canh.cc9706de43e167c6.webp",
+    "cardMobile": "/temple-images/chua-tuyen-linh-ben-tre-toan-canh.3f99038708b39d0a.webp"
+  },
+  "/chua-vam-ray-tra-vinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-vam-ray-tra-vinh-toan-canh.ee4f7ec0812f2fe8.webp",
+    "card": "/temple-images/chua-vam-ray-tra-vinh-toan-canh.c26d6519e14332d5.webp",
+    "cardMobile": "/temple-images/chua-vam-ray-tra-vinh-toan-canh.eaf628fb7d0f3961.webp"
+  },
+  "/chua-ve-hai-phong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-ve-hai-phong-toan-canh.eaf0633f601afecd.webp",
+    "card": "/temple-images/chua-ve-hai-phong-toan-canh.dfb7d339c5e66308.webp",
+    "cardMobile": "/temple-images/chua-ve-hai-phong-toan-canh.6aadb3e98b83183f.webp"
+  },
+  "/chua-vien-giac-hoi-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-vien-giac-hoi-an-toan-canh.a4d1b94abf6e0558.webp",
+    "card": "/temple-images/chua-vien-giac-hoi-an-toan-canh.40402fbd5864e2bb.webp",
+    "cardMobile": "/temple-images/chua-vien-giac-hoi-an-toan-canh.08474a7f192f2740.webp"
+  },
+  "/chua-vong-cung-nam-dinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-vong-cung-nam-dinh-toan-canh.1e8809dc94a9bda9.webp",
+    "card": "/temple-images/chua-vong-cung-nam-dinh-toan-canh.a2077fee5ef8112e.webp",
+    "cardMobile": "/temple-images/chua-vong-cung-nam-dinh-toan-canh.a6a8b807f00b8afe.webp"
+  },
+  "/chua-vua-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-vua-toan-canh.7ce471106e63dcf2.webp",
+    "card": "/temple-images/chua-vua-toan-canh.10d736572a4177ce.webp",
+    "cardMobile": "/temple-images/chua-vua-toan-canh.db7f3fb06abec2d5.webp"
+  },
+  "/chua-xa-ton-an-giang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chua-xa-ton-an-giang-toan-canh.0ca7a51ef670a6d7.webp",
+    "card": "/temple-images/chua-xa-ton-an-giang-toan-canh.69c68ebedd8c42a1.webp",
+    "cardMobile": "/temple-images/chua-xa-ton-an-giang-toan-canh.342a32b4a50ce16c.webp"
+  },
+  "/chuc-thanh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chuc-thanh-toan-canh.5385138c8f0259a6.webp",
+    "card": "/temple-images/chuc-thanh-toan-canh.14d2eb01465569a5.webp",
+    "cardMobile": "/temple-images/chuc-thanh-toan-canh.74262bf26cc5c6b1.webp"
+  },
+  "/chuong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/chuong-toan-canh.881787c2b19924d0.webp",
+    "card": "/temple-images/chuong-toan-canh.1d246a0fdce84bef.webp",
+    "cardMobile": "/temple-images/chuong-toan-canh.f9333768864a6c9d.webp"
+  },
+  "/co-am-nghe-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/co-am-nghe-an-toan-canh.45ff803000255e80.webp",
+    "card": "/temple-images/co-am-nghe-an-toan-canh.2072db4fb7b540a7.webp",
+    "cardMobile": "/temple-images/co-am-nghe-an-toan-canh.aa6aae14e9f05c39.webp"
+  },
+  "/co-lam-quang-nam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/co-lam-quang-nam-toan-canh.4ecd88e38eff3d20.webp",
+    "card": "/temple-images/co-lam-quang-nam-toan-canh.35488c9753f9b262.webp",
+    "cardMobile": "/temple-images/co-lam-quang-nam-toan-canh.3a83562f62c328b1.webp"
+  },
+  "/co-le-toan-canh.jpg": {
+    "thumbnail": "/temple-images/co-le-toan-canh.fbae4d6aac459c84.webp",
+    "card": "/temple-images/co-le-toan-canh.590d39fd4e8fe557.webp",
+    "cardMobile": "/temple-images/co-le-toan-canh.85539c10dbbc83af.webp"
+  },
+  "/co-thach-toan-canh.jpg": {
+    "thumbnail": "/temple-images/co-thach-toan-canh.335f50e616c51046.webp",
+    "card": "/temple-images/co-thach-toan-canh.106e4feb3db4d142.webp",
+    "cardMobile": "/temple-images/co-thach-toan-canh.ff25fbce673337ce.webp"
+  },
+  "/cot-toan-canh.jpg": {
+    "thumbnail": "/temple-images/cot-toan-canh.c1d2693184e6710d.webp",
+    "card": "/temple-images/cot-toan-canh.f00b2dba7ab536e9.webp",
+    "cardMobile": "/temple-images/cot-toan-canh.134549a37a2d7ea1.webp"
+  },
+  "/cu-da-toan-canh.jpg": {
+    "thumbnail": "/temple-images/cu-da-toan-canh.392fb41988f45c31.webp",
+    "card": "/temple-images/cu-da-toan-canh.a284216af8817c8d.webp",
+    "cardMobile": "/temple-images/cu-da-toan-canh.ddad85192be5a73c.webp"
+  },
+  "/cuc-lac-toan-canh.jpg": {
+    "thumbnail": "/temple-images/cuc-lac-toan-canh.a76169c9b57ce4bc.webp",
+    "card": "/temple-images/cuc-lac-toan-canh.952eb3f2a74b7a34.webp",
+    "cardMobile": "/temple-images/cuc-lac-toan-canh.fb43621542676915.webp"
+  },
+  "/dai-bi-thanh-hoa-toan-canh.jpg": {
+    "thumbnail": "/temple-images/dai-bi-thanh-hoa-toan-canh.d678c68228f2df30.webp",
+    "card": "/temple-images/dai-bi-thanh-hoa-toan-canh.9560cf804fe7bca4.webp",
+    "cardMobile": "/temple-images/dai-bi-thanh-hoa-toan-canh.059ab0c60c17a42e.webp"
+  },
+  "/dai-giac-toan-canh.jpg": {
+    "thumbnail": "/temple-images/dai-giac-toan-canh.5f36cbbb0f9b619c.webp",
+    "card": "/temple-images/dai-giac-toan-canh.afe17d12a13b59e9.webp",
+    "cardMobile": "/temple-images/dai-giac-toan-canh.7f0bd581fe1eb3d0.webp"
+  },
+  "/dai-tue-toan-canh.jpg": {
+    "thumbnail": "/temple-images/dai-tue-toan-canh.d678c68228f2df30.webp",
+    "card": "/temple-images/dai-tue-toan-canh.35c618918bf00844.webp",
+    "cardMobile": "/temple-images/dai-tue-toan-canh.cabab85c0c99e0b3.webp"
+  },
+  "/dam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/dam-toan-canh.7907c69f07ffc857.webp",
+    "card": "/temple-images/dam-toan-canh.40264dae9ee1f13f.webp",
+    "cardMobile": "/temple-images/dam-toan-canh.5de1b31971f58dc6.webp"
+  },
+  "/dau-thuong-tin-toan-canh.jpg": {
+    "thumbnail": "/temple-images/dau-thuong-tin-toan-canh.62851fe44fa3a625.webp",
+    "card": "/temple-images/dau-thuong-tin-toan-canh.b41da9d23d2be95f.webp",
+    "cardMobile": "/temple-images/dau-thuong-tin-toan-canh.3bff37d9c99b2d8e.webp"
+  },
+  "/di-da-toan-canh.jpg": {
+    "thumbnail": "/temple-images/di-da-toan-canh.edb899ac3fe72ab8.webp",
+    "card": "/temple-images/di-da-toan-canh.4e1e8b45db150612.webp",
+    "cardMobile": "/temple-images/di-da-toan-canh.cc45f1269de02ea4.webp"
+  },
+  "/di-lac-toan-canh.jpg": {
+    "thumbnail": "/temple-images/di-lac-toan-canh.3ad4d7f13074cd86.webp",
+    "card": "/temple-images/di-lac-toan-canh.1ef117865f703f8a.webp",
+    "cardMobile": "/temple-images/di-lac-toan-canh.aae3f9113cb82eee.webp"
+  },
+  "/dia-tang-phi-lai-toan-canh.jpg": {
+    "thumbnail": "/temple-images/dia-tang-phi-lai-toan-canh.0abc692240c04634.webp",
+    "card": "/temple-images/dia-tang-phi-lai-toan-canh.c212e9cc8630cb11.webp",
+    "cardMobile": "/temple-images/dia-tang-phi-lai-toan-canh.ee0f1d39a527f8b2.webp"
+  },
+  "/dich-long-toan-canh.jpg": {
+    "thumbnail": "/temple-images/dich-long-toan-canh.c10e6d450122c4e6.webp",
+    "card": "/temple-images/dich-long-toan-canh.ec33e1447c3b5999.webp",
+    "cardMobile": "/temple-images/dich-long-toan-canh.b1525373654fec0d.webp"
+  },
+  "/diec-toan-canh.jpg": {
+    "thumbnail": "/temple-images/diec-toan-canh.b074e551738bdaa2.webp",
+    "card": "/temple-images/diec-toan-canh.9eef9f218111cac3.webp",
+    "cardMobile": "/temple-images/diec-toan-canh.74bf940045a92e46.webp"
+  },
+  "/dien-phuc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/dien-phuc-toan-canh.5e95d74484c07d79.webp",
+    "card": "/temple-images/dien-phuc-toan-canh.392378198fb1e149.webp",
+    "cardMobile": "/temple-images/dien-phuc-toan-canh.1a025373203aeaf1.webp"
+  },
+  "/dieu-de-toan-canh.jpg": {
+    "thumbnail": "/temple-images/dieu-de-toan-canh.e8da62bb36fefe3c.webp",
+    "card": "/temple-images/dieu-de-toan-canh.88a7c96750d40603.webp",
+    "cardMobile": "/temple-images/dieu-de-toan-canh.a14f91b1af1bdcf6.webp"
+  },
+  "/dieu-giac-toan-canh.jpg": {
+    "thumbnail": "/temple-images/dieu-giac-toan-canh.a5912c49992adbc3.webp",
+    "card": "/temple-images/dieu-giac-toan-canh.65a5a910751dc7a4.webp",
+    "cardMobile": "/temple-images/dieu-giac-toan-canh.37b38702fcfc87e0.webp"
+  },
+  "/dieu-phap-binh-thanh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/dieu-phap-binh-thanh-toan-canh.986a9e1941fba007.webp",
+    "card": "/temple-images/dieu-phap-binh-thanh-toan-canh.a8c6a54a82a79079.webp",
+    "cardMobile": "/temple-images/dieu-phap-binh-thanh-toan-canh.f33f3083e6a6e982.webp"
+  },
+  "/dong-cao-toan-canh.jpg": {
+    "thumbnail": "/temple-images/dong-cao-toan-canh.122fce9ea95b4870.webp",
+    "card": "/temple-images/dong-cao-toan-canh.e6ec4d223e9cbae2.webp",
+    "cardMobile": "/temple-images/dong-cao-toan-canh.0f810f3984b84c37.webp"
+  },
+  "/dong-dac-toan-canh.jpg": {
+    "thumbnail": "/temple-images/dong-dac-toan-canh.3f9caa70d51c7be5.webp",
+    "card": "/temple-images/dong-dac-toan-canh.ad110ce0bc47587c.webp",
+    "cardMobile": "/temple-images/dong-dac-toan-canh.ec4929cfe85f9886.webp"
+  },
+  "/dong-thuyen-hue-toan-canh.jpg": {
+    "thumbnail": "/temple-images/dong-thuyen-hue-toan-canh.62851fe44fa3a625.webp",
+    "card": "/temple-images/dong-thuyen-hue-toan-canh.b41da9d23d2be95f.webp",
+    "cardMobile": "/temple-images/dong-thuyen-hue-toan-canh.3bff37d9c99b2d8e.webp"
+  },
+  "/dong-yen-tu-toan-canh.jpg": {
+    "thumbnail": "/temple-images/dong-yen-tu-toan-canh.d15208c7c1a5d1c6.webp",
+    "card": "/temple-images/dong-yen-tu-toan-canh.b8b483e2dfa84c08.webp",
+    "cardMobile": "/temple-images/dong-yen-tu-toan-canh.9e32ddcd2ee3b83e.webp"
+  },
+  "/du-hang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/du-hang-toan-canh.8a2ad2f4f2a0f78d.webp",
+    "card": "/temple-images/du-hang-toan-canh.417c841aa07a4533.webp",
+    "cardMobile": "/temple-images/du-hang-toan-canh.41d508f03742b20d.webp"
+  },
+  "/duc-hoa-di-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/duc-hoa-di-an-toan-canh.58b29e2c439fdadf.webp",
+    "card": "/temple-images/duc-hoa-di-an-toan-canh.61c6d6e6f2f67724.webp",
+    "cardMobile": "/temple-images/duc-hoa-di-an-toan-canh.47433ea902c12d2d.webp"
+  },
+  "/due-tu-toan-canh.jpg": {
+    "thumbnail": "/temple-images/due-tu-toan-canh.f1cb9f8419efd176.webp",
+    "card": "/temple-images/due-tu-toan-canh.04c43c90a4f8b4d7.webp",
+    "cardMobile": "/temple-images/due-tu-toan-canh.afa60f4a8f181936.webp"
+  },
+  "/duoc-su-toan-canh.jpg": {
+    "thumbnail": "/temple-images/duoc-su-toan-canh.b8f127e6a526cb98.webp",
+    "card": "/temple-images/duoc-su-toan-canh.32bdd7d5c91e9ed0.webp",
+    "cardMobile": "/temple-images/duoc-su-toan-canh.cdc782b3d318b6d5.webp"
+  },
+  "/duyen-ninh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/duyen-ninh-toan-canh.b19bb2ea5c10839b.webp",
+    "card": "/temple-images/duyen-ninh-toan-canh.3b2a5e1f4a9518ea.webp",
+    "cardMobile": "/temple-images/duyen-ninh-toan-canh.eba9a682fa196bca.webp"
+  },
+  "/gam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/gam-toan-canh.1277cae7957090d4.webp",
+    "card": "/temple-images/gam-toan-canh.4d8db5463ef86d2f.webp",
+    "cardMobile": "/temple-images/gam-toan-canh.756d55063e862636.webp"
+  },
+  "/giac-hoa-toan-canh.jpg": {
+    "thumbnail": "/temple-images/giac-hoa-toan-canh.d6dd3dabe88f7f01.webp",
+    "card": "/temple-images/giac-hoa-toan-canh.58c7932a8f107122.webp",
+    "cardMobile": "/temple-images/giac-hoa-toan-canh.e76fb8bc464f9fa0.webp"
+  },
+  "/giac-hoang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/giac-hoang-toan-canh.45db2082a77b285e.webp",
+    "card": "/temple-images/giac-hoang-toan-canh.d2b735aece821630.webp",
+    "cardMobile": "/temple-images/giac-hoang-toan-canh.41a93ab80ca1ffe0.webp"
+  },
+  "/giac-hue-toan-canh.jpg": {
+    "thumbnail": "/temple-images/giac-hue-toan-canh.4cec1400b8842b0a.webp",
+    "card": "/temple-images/giac-hue-toan-canh.08cf83bfc3f1bd13.webp",
+    "cardMobile": "/temple-images/giac-hue-toan-canh.9c7982eb3fd2d312.webp"
+  },
+  "/giac-ngan-toan-canh.jpg": {
+    "thumbnail": "/temple-images/giac-ngan-toan-canh.8d33f402d73dcea3.webp",
+    "card": "/temple-images/giac-ngan-toan-canh.38cf4d14350ed3e1.webp",
+    "cardMobile": "/temple-images/giac-ngan-toan-canh.03367cbc8678cf4a.webp"
+  },
+  "/giac-ngo-toan-canh.jpg": {
+    "thumbnail": "/temple-images/giac-ngo-toan-canh.8472f7d92dd49adb.webp",
+    "card": "/temple-images/giac-ngo-toan-canh.1d84cc6e17287af4.webp",
+    "cardMobile": "/temple-images/giac-ngo-toan-canh.7a95f3b0f2bef4ae.webp"
+  },
+  "/giac-nguyen-toan-canh.jpg": {
+    "thumbnail": "/temple-images/giac-nguyen-toan-canh.654727beb9e890d7.webp",
+    "card": "/temple-images/giac-nguyen-toan-canh.323bbace5c5e207b.webp",
+    "cardMobile": "/temple-images/giac-nguyen-toan-canh.ad320e998130142f.webp"
+  },
+  "/giac-quang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/giac-quang-toan-canh.0f2d42a4326c25f0.webp",
+    "card": "/temple-images/giac-quang-toan-canh.629b3a97ac75ff79.webp",
+    "cardMobile": "/temple-images/giac-quang-toan-canh.f34ba9db5b373167.webp"
+  },
+  "/giac-sanh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/giac-sanh-toan-canh.15078d377874b134.webp",
+    "card": "/temple-images/giac-sanh-toan-canh.97c29d886d28868c.webp",
+    "cardMobile": "/temple-images/giac-sanh-toan-canh.ead3c808ab01cddb.webp"
+  },
+  "/giac-tam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/giac-tam-toan-canh.cc8dc938de64ac3e.webp",
+    "card": "/temple-images/giac-tam-toan-canh.3a292de97ae5f484.webp",
+    "cardMobile": "/temple-images/giac-tam-toan-canh.7d3b4d46dc3be6bd.webp"
+  },
+  "/giac-ton-toan-canh.jpg": {
+    "thumbnail": "/temple-images/giac-ton-toan-canh.dff80ba0a8c0feef.webp",
+    "card": "/temple-images/giac-ton-toan-canh.b35bd206647a4c3f.webp",
+    "cardMobile": "/temple-images/giac-ton-toan-canh.f9ffe7a131bfdc38.webp"
+  },
+  "/giac-vuong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/giac-vuong-toan-canh.edae9310a8ab5c43.webp",
+    "card": "/temple-images/giac-vuong-toan-canh.d37ee58e27962d01.webp",
+    "cardMobile": "/temple-images/giac-vuong-toan-canh.26a30d8a06cfbfab.webp"
+  },
+  "/giam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/giam-toan-canh.c80d374b030381c7.webp",
+    "card": "/temple-images/giam-toan-canh.bef0138d09cf7b8a.webp",
+    "cardMobile": "/temple-images/giam-toan-canh.6cb2a71561187620.webp"
+  },
+  "/giang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/giang-toan-canh.5d97a9a6002c85a7.webp",
+    "card": "/temple-images/giang-toan-canh.7a5c6790d8479c69.webp",
+    "cardMobile": "/temple-images/giang-toan-canh.ba9864d26123b918.webp"
+  },
+  "/giong-thanh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/giong-thanh-toan-canh.dae030ddfe79a9f5.webp",
+    "card": "/temple-images/giong-thanh-toan-canh.61bee3969902d82a.webp",
+    "cardMobile": "/temple-images/giong-thanh-toan-canh.7004e78e69e61caf.webp"
+  },
+  "/go-ken-toan-canh.jpg": {
+    "thumbnail": "/temple-images/go-ken-toan-canh.a407b81177504ad7.webp",
+    "card": "/temple-images/go-ken-toan-canh.55fe2ab049ed8a1c.webp",
+    "cardMobile": "/temple-images/go-ken-toan-canh.8f4648ce8bd6c533.webp"
+  },
+  "/hai-ba-trung-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hai-ba-trung-toan-canh.5a20947c53c35a0b.webp",
+    "card": "/temple-images/hai-ba-trung-toan-canh.61c00e98c8dd6c01.webp",
+    "cardMobile": "/temple-images/hai-ba-trung-toan-canh.dd0094a1e7623aa4.webp"
+  },
+  "/hai-duc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hai-duc-toan-canh.7988ad1685df9d1e.webp",
+    "card": "/temple-images/hai-duc-toan-canh.d5449add4408c09f.webp",
+    "cardMobile": "/temple-images/hai-duc-toan-canh.f1689fab6dfc1e28.webp"
+  },
+  "/hai-quang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hai-quang-toan-canh.024904f946b0da29.webp",
+    "card": "/temple-images/hai-quang-toan-canh.af02f592f4b6e924.webp",
+    "cardMobile": "/temple-images/hai-quang-toan-canh.d227601eba5b6811.webp"
+  },
+  "/hai-tang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hai-tang-toan-canh.6e869754830b7d89.webp",
+    "card": "/temple-images/hai-tang-toan-canh.b0f4593c0ea77759.webp",
+    "cardMobile": "/temple-images/hai-tang-toan-canh.7682e2d2d4babdbe.webp"
+  },
+  "/hai-van-vung-tau-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hai-van-vung-tau-toan-canh.bf13018078a46224.webp",
+    "card": "/temple-images/hai-van-vung-tau-toan-canh.ef66498f62fb88a0.webp",
+    "cardMobile": "/temple-images/hai-van-vung-tau-toan-canh.8426cb2b3efb3bab.webp"
+  },
+  "/ham-long-tam-quan.jpg": {
+    "thumbnail": "/temple-images/ham-long-tam-quan.b20736fecbd7f48a.webp",
+    "card": "/temple-images/ham-long-tam-quan.195cf67b056ae715.webp",
+    "cardMobile": "/temple-images/ham-long-tam-quan.cf88aa407db2ccf6.webp"
+  },
+  "/hang-do-son-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hang-do-son-toan-canh.2ae888280cbf965d.webp",
+    "card": "/temple-images/hang-do-son-toan-canh.f38696a44680c942.webp",
+    "cardMobile": "/temple-images/hang-do-son-toan-canh.552ec8b3287ad634.webp"
+  },
+  "/hang-ha-tinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hang-ha-tinh-toan-canh.b81fda4c50b1f0cb.webp",
+    "card": "/temple-images/hang-ha-tinh-toan-canh.e5516025432cc540.webp",
+    "cardMobile": "/temple-images/hang-ha-tinh-toan-canh.5988ae298896cd63.webp"
+  },
+  "/hang-kien-giang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hang-kien-giang-toan-canh.b20f3e871a03b545.webp",
+    "card": "/temple-images/hang-kien-giang-toan-canh.94002069dd0cce73.webp",
+    "cardMobile": "/temple-images/hang-kien-giang-toan-canh.09c177ebb4c427ba.webp"
+  },
+  "/hang-ly-son-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hang-ly-son-toan-canh.2337f7429e46f752.webp",
+    "card": "/temple-images/hang-ly-son-toan-canh.4a1811b507969652.webp",
+    "cardMobile": "/temple-images/hang-ly-son-toan-canh.b1e27d1303a5099a.webp"
+  },
+  "/hang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hang-toan-canh.0466ceb001432f78.webp",
+    "card": "/temple-images/hang-toan-canh.85f3377c93933e30.webp",
+    "cardMobile": "/temple-images/hang-toan-canh.c79d4cc45d4c9088.webp"
+  },
+  "/hang-tra-vinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hang-tra-vinh-toan-canh.0ef113ad165a4c47.webp",
+    "card": "/temple-images/hang-tra-vinh-toan-canh.884c0bc55781b22e.webp",
+    "cardMobile": "/temple-images/hang-tra-vinh-toan-canh.9d84fe84f8d2b573.webp"
+  },
+  "/hang-tuyen-quang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hang-tuyen-quang-toan-canh.ae63a56e4cb11d2f.webp",
+    "card": "/temple-images/hang-tuyen-quang-toan-canh.768b4546731de468.webp",
+    "cardMobile": "/temple-images/hang-tuyen-quang-toan-canh.548a0131cf70273b.webp"
+  },
+  "/ho-phap-toan-canh.jpg": {
+    "thumbnail": "/temple-images/ho-phap-toan-canh.145fa9160dc3ed1e.webp",
+    "card": "/temple-images/ho-phap-toan-canh.56d48defc8447691.webp",
+    "cardMobile": "/temple-images/ho-phap-toan-canh.42e57f2ad5b11689.webp"
+  },
+  "/ho-son-phu-yen-toan-canh.jpg": {
+    "thumbnail": "/temple-images/ho-son-phu-yen-toan-canh.bf13018078a46224.webp",
+    "card": "/temple-images/ho-son-phu-yen-toan-canh.ef66498f62fb88a0.webp",
+    "cardMobile": "/temple-images/ho-son-phu-yen-toan-canh.8426cb2b3efb3bab.webp"
+  },
+  "/ho-thien-toan-canh.jpg": {
+    "thumbnail": "/temple-images/ho-thien-toan-canh.7d27fed0b42b79f7.webp",
+    "card": "/temple-images/ho-thien-toan-canh.12c160e184550664.webp",
+    "cardMobile": "/temple-images/ho-thien-toan-canh.3c3d3cd76210c921.webp"
+  },
+  "/hoa-khanh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hoa-khanh-toan-canh.0cb474d6bddfe68a.webp",
+    "card": "/temple-images/hoa-khanh-toan-canh.1c2315baf293cb32.webp",
+    "cardMobile": "/temple-images/hoa-khanh-toan-canh.2170dc686ffe6d5a.webp"
+  },
+  "/hoa-lam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hoa-lam-toan-canh.17fa6b54b6a123de.webp",
+    "card": "/temple-images/hoa-lam-toan-canh.88edc7e0399b533b.webp",
+    "cardMobile": "/temple-images/hoa-lam-toan-canh.aaaed9f82dc8bcbf.webp"
+  },
+  "/hoa-nghiem-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hoa-nghiem-toan-canh.7f09b9ce6856c04b.webp",
+    "card": "/temple-images/hoa-nghiem-toan-canh.3b86d9b57c92fba3.webp",
+    "cardMobile": "/temple-images/hoa-nghiem-toan-canh.7b66060a84b58303.webp"
+  },
+  "/hoa-phuc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hoa-phuc-toan-canh.ff89f0b69fdc7025.webp",
+    "card": "/temple-images/hoa-phuc-toan-canh.f4d77e8612da2ebe.webp",
+    "cardMobile": "/temple-images/hoa-phuc-toan-canh.767719104c5c417a.webp"
+  },
+  "/hoang-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hoang-an-toan-canh.345d1d739eb32b76.webp",
+    "card": "/temple-images/hoang-an-toan-canh.a32b5a962b25adf3.webp",
+    "cardMobile": "/temple-images/hoang-an-toan-canh.c81a00054bbcfead.webp"
+  },
+  "/hoang-phuc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hoang-phuc-toan-canh.6d366eea5d211021.webp",
+    "card": "/temple-images/hoang-phuc-toan-canh.e825da3688e6a200.webp",
+    "cardMobile": "/temple-images/hoang-phuc-toan-canh.98fbcf4d88787f74.webp"
+  },
+  "/hoang-xa-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hoang-xa-toan-canh.d3db7e9506d1f6a7.webp",
+    "card": "/temple-images/hoang-xa-toan-canh.288c82db2705fa89.webp",
+    "cardMobile": "/temple-images/hoang-xa-toan-canh.9a67c6b9147eb254.webp"
+  },
+  "/hoe-nhai-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hoe-nhai-toan-canh.3916171d61b4544f.webp",
+    "card": "/temple-images/hoe-nhai-toan-canh.114a77d7fb5f6c0e.webp",
+    "cardMobile": "/temple-images/hoe-nhai-toan-canh.3f6640f59f8714d4.webp"
+  },
+  "/hoi-khanh-binh-duong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hoi-khanh-binh-duong-toan-canh.d678c68228f2df30.webp",
+    "card": "/temple-images/hoi-khanh-binh-duong-toan-canh.9560cf804fe7bca4.webp",
+    "cardMobile": "/temple-images/hoi-khanh-binh-duong-toan-canh.059ab0c60c17a42e.webp"
+  },
+  "/hoi-long-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hoi-long-toan-canh.a59daa836df1f906.webp",
+    "card": "/temple-images/hoi-long-toan-canh.9928654991c56775.webp",
+    "cardMobile": "/temple-images/hoi-long-toan-canh.c7c4d3f0331473e9.webp"
+  },
+  "/hong-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hong-an-toan-canh.30122033e26f4b6f.webp",
+    "card": "/temple-images/hong-an-toan-canh.2b54e64224bd9e22.webp",
+    "cardMobile": "/temple-images/hong-an-toan-canh.575dc40e032ca540.webp"
+  },
+  "/hue-chieu-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hue-chieu-toan-canh.40282f2d3630a775.webp",
+    "card": "/temple-images/hue-chieu-toan-canh.072e3a45b199192c.webp",
+    "cardMobile": "/temple-images/hue-chieu-toan-canh.273666f65953045a.webp"
+  },
+  "/hue-lam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hue-lam-toan-canh.e89e7b34a2884eb0.webp",
+    "card": "/temple-images/hue-lam-toan-canh.a10ba3a29e05d2bc.webp",
+    "cardMobile": "/temple-images/hue-lam-toan-canh.433c70d578bd80ac.webp"
+  },
+  "/hue-nghiem-thu-duc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hue-nghiem-thu-duc-toan-canh.72542c1e778ea329.webp",
+    "card": "/temple-images/hue-nghiem-thu-duc-toan-canh.dcec55998e1fba6c.webp",
+    "cardMobile": "/temple-images/hue-nghiem-thu-duc-toan-canh.7b5029d08173ec33.webp"
+  },
+  "/hue-nghiem-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hue-nghiem-toan-canh.181f03525754179d.webp",
+    "card": "/temple-images/hue-nghiem-toan-canh.696f822510bfb580.webp",
+    "cardMobile": "/temple-images/hue-nghiem-toan-canh.3544d18c331d071f.webp"
+  },
+  "/hue-quang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hue-quang-toan-canh.9aed97c3f1f88522.webp",
+    "card": "/temple-images/hue-quang-toan-canh.2bcd39de72ba735a.webp",
+    "cardMobile": "/temple-images/hue-quang-toan-canh.7a88b4130885792a.webp"
+  },
+  "/hung-khanh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hung-khanh-toan-canh.c975dfd843bf42d0.webp",
+    "card": "/temple-images/hung-khanh-toan-canh.4479bc21b204491c.webp",
+    "cardMobile": "/temple-images/hung-khanh-toan-canh.9e2dfa7d4048014e.webp"
+  },
+  "/hung-long-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hung-long-toan-canh.5930b9ccebb64c8b.webp",
+    "card": "/temple-images/hung-long-toan-canh.42552ce1f49a6723.webp",
+    "cardMobile": "/temple-images/hung-long-toan-canh.ddd058c19b949896.webp"
+  },
+  "/hung-phap-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hung-phap-toan-canh.35e8677be8cbb9a9.webp",
+    "card": "/temple-images/hung-phap-toan-canh.3927cd7efd28151a.webp",
+    "cardMobile": "/temple-images/hung-phap-toan-canh.96205e4c9a83417c.webp"
+  },
+  "/hung-phuc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hung-phuc-toan-canh.4d6f85f31cd8df54.webp",
+    "card": "/temple-images/hung-phuc-toan-canh.f561e457128d329d.webp",
+    "cardMobile": "/temple-images/hung-phuc-toan-canh.3c9c2bc7e5ce05a9.webp"
+  },
+  "/hung-quoc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/hung-quoc-toan-canh.03f9fad16c7cfb3a.webp",
+    "card": "/temple-images/hung-quoc-toan-canh.817b5aacf749d0bb.webp",
+    "cardMobile": "/temple-images/hung-quoc-toan-canh.a65cd7948e694ed7.webp"
+  },
+  "/huong-lang-hung-yen-toan-canh.jpg": {
+    "thumbnail": "/temple-images/huong-lang-hung-yen-toan-canh.79581880c109ad00.webp",
+    "card": "/temple-images/huong-lang-hung-yen-toan-canh.c92b47451f28a140.webp",
+    "cardMobile": "/temple-images/huong-lang-hung-yen-toan-canh.dceac04986a8da7a.webp"
+  },
+  "/huong-nghiem-toan-canh.jpg": {
+    "thumbnail": "/temple-images/huong-nghiem-toan-canh.4d6f85f31cd8df54.webp",
+    "card": "/temple-images/huong-nghiem-toan-canh.f561e457128d329d.webp",
+    "cardMobile": "/temple-images/huong-nghiem-toan-canh.3c9c2bc7e5ce05a9.webp"
+  },
+  "/huong-tich-toan-canh.jpg": {
+    "thumbnail": "/temple-images/huong-tich-toan-canh.d1d8baefe498eac6.webp",
+    "card": "/temple-images/huong-tich-toan-canh.35f035e1858d4fc2.webp",
+    "cardMobile": "/temple-images/huong-tich-toan-canh.a61f271b22528d84.webp"
+  },
+  "/huyen-khong-son-thuong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/huyen-khong-son-thuong-toan-canh.d8950e7c31fb7edf.webp",
+    "card": "/temple-images/huyen-khong-son-thuong-toan-canh.4836be8959863f9a.webp",
+    "cardMobile": "/temple-images/huyen-khong-son-thuong-toan-canh.44caf30e41947194.webp"
+  },
+  "/huyen-trang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/huyen-trang-toan-canh.b4bf7ce18fb4f691.webp",
+    "card": "/temple-images/huyen-trang-toan-canh.2c75f039d0ccf564.webp",
+    "cardMobile": "/temple-images/huyen-trang-toan-canh.ed748ffa6e10c201.webp"
+  },
+  "/huynh-dao-toan-canh.jpg": {
+    "thumbnail": "/temple-images/huynh-dao-toan-canh.e28b9b1f0952d941.webp",
+    "card": "/temple-images/huynh-dao-toan-canh.71e952f71e9c1a48.webp",
+    "cardMobile": "/temple-images/huynh-dao-toan-canh.cfde1b7adabb3661.webp"
+  },
+  "/huynh-kim-toan-canh.jpg": {
+    "thumbnail": "/temple-images/huynh-kim-toan-canh.b1165c2f8d9f0bba.webp",
+    "card": "/temple-images/huynh-kim-toan-canh.77986a38969d4d8b.webp",
+    "cardMobile": "/temple-images/huynh-kim-toan-canh.38d482807386c2a5.webp"
+  },
+  "/keo-hanh-thien-toan-canh.jpg": {
+    "thumbnail": "/temple-images/keo-hanh-thien-toan-canh.773f640c923b4ae1.webp",
+    "card": "/temple-images/keo-hanh-thien-toan-canh.c67fc4c9d7a28270.webp",
+    "cardMobile": "/temple-images/keo-hanh-thien-toan-canh.1d05e0e8e8e78c9d.webp"
+  },
+  "/khai-nguyen-tam-quan.jpg": {
+    "thumbnail": "/temple-images/khai-nguyen-tam-quan.a45768a528c5de75.webp",
+    "card": "/temple-images/khai-nguyen-tam-quan.38ccec0cb9850fa0.webp",
+    "cardMobile": "/temple-images/khai-nguyen-tam-quan.f7733510a52a2189.webp"
+  },
+  "/khanh-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/khanh-an-toan-canh.18f636db713a4c2d.webp",
+    "card": "/temple-images/khanh-an-toan-canh.1fce68423fb2653c.webp",
+    "cardMobile": "/temple-images/khanh-an-toan-canh.8d3e29d1f9820560.webp"
+  },
+  "/khanh-hung-toan-canh.jpg": {
+    "thumbnail": "/temple-images/khanh-hung-toan-canh.7056fbcaa94cf16f.webp",
+    "card": "/temple-images/khanh-hung-toan-canh.91f0f7f93e50bcad.webp",
+    "cardMobile": "/temple-images/khanh-hung-toan-canh.3031783153047b7d.webp"
+  },
+  "/khanh-lam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/khanh-lam-toan-canh.ec2313dbc505ef99.webp",
+    "card": "/temple-images/khanh-lam-toan-canh.7228b36670f025d2.webp",
+    "cardMobile": "/temple-images/khanh-lam-toan-canh.8b277cbc392e8fe2.webp"
+  },
+  "/khanh-van-toan-canh.jpg": {
+    "thumbnail": "/temple-images/khanh-van-toan-canh.99d600d8da50500e.webp",
+    "card": "/temple-images/khanh-van-toan-canh.1616b97e940efc8b.webp",
+    "cardMobile": "/temple-images/khanh-van-toan-canh.5bf569f82e5c69a2.webp"
+  },
+  "/khleang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/khleang-toan-canh.118ec6d15ec8ec84.webp",
+    "card": "/temple-images/khleang-toan-canh.53fd0b1c78917b48.webp",
+    "cardMobile": "/temple-images/khleang-toan-canh.1b74a67a91da9520.webp"
+  },
+  "/kieu-dam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/kieu-dam-toan-canh.3cad35287d60d0e8.webp",
+    "card": "/temple-images/kieu-dam-toan-canh.2bb6db4a96aaa991.webp",
+    "cardMobile": "/temple-images/kieu-dam-toan-canh.8c6a77a463fc8e5f.webp"
+  },
+  "/kim-cang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/kim-cang-toan-canh.473e094371a9ba5a.webp",
+    "card": "/temple-images/kim-cang-toan-canh.1bec3132dcb19e89.webp",
+    "cardMobile": "/temple-images/kim-cang-toan-canh.b72673a57cfa6a66.webp"
+  },
+  "/kim-hue-toan-canh.jpg": {
+    "thumbnail": "/temple-images/kim-hue-toan-canh.a910343d9e9b790c.webp",
+    "card": "/temple-images/kim-hue-toan-canh.f64002e8ccbbac6e.webp",
+    "cardMobile": "/temple-images/kim-hue-toan-canh.6f4a148534d96a66.webp"
+  },
+  "/kim-lien-toan-canh.jpg": {
+    "thumbnail": "/temple-images/kim-lien-toan-canh.3434ad38872d02a3.webp",
+    "card": "/temple-images/kim-lien-toan-canh.2ed20d344e778645.webp",
+    "cardMobile": "/temple-images/kim-lien-toan-canh.c9272285cbbeba2e.webp"
+  },
+  "/kim-long-toan-canh.jpg": {
+    "thumbnail": "/temple-images/kim-long-toan-canh.dfeb72c993abf8b6.webp",
+    "card": "/temple-images/kim-long-toan-canh.241bdbafeb0b9426.webp",
+    "cardMobile": "/temple-images/kim-long-toan-canh.2f04d901ab0d2346.webp"
+  },
+  "/kim-ngan-toan-canh.jpg": {
+    "thumbnail": "/temple-images/kim-ngan-toan-canh.dc925e13bc702441.webp",
+    "card": "/temple-images/kim-ngan-toan-canh.e7a680b02976669d.webp",
+    "cardMobile": "/temple-images/kim-ngan-toan-canh.b835b3d0c1c7508b.webp"
+  },
+  "/kim-nguu-toan-canh.jpg": {
+    "thumbnail": "/temple-images/kim-nguu-toan-canh.f7e09853f0a8cbea.webp",
+    "card": "/temple-images/kim-nguu-toan-canh.d17b154a7aea7d68.webp",
+    "cardMobile": "/temple-images/kim-nguu-toan-canh.9cdc7e12d4f5be8f.webp"
+  },
+  "/kim-son-lac-hong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/kim-son-lac-hong-toan-canh.0ffaae6fea233c44.webp",
+    "card": "/temple-images/kim-son-lac-hong-toan-canh.92934f4f42e18f68.webp",
+    "cardMobile": "/temple-images/kim-son-lac-hong-toan-canh.5eca817b878b789c.webp"
+  },
+  "/kim-tien-toan-canh.jpg": {
+    "thumbnail": "/temple-images/kim-tien-toan-canh.b53c542e27ef7727.webp",
+    "card": "/temple-images/kim-tien-toan-canh.af4b8f29324089ef.webp",
+    "cardMobile": "/temple-images/kim-tien-toan-canh.6e6710bc18c1851b.webp"
+  },
+  "/ky-quang-2-tam-quan.jpg": {
+    "thumbnail": "/temple-images/ky-quang-2-tam-quan.a2115242ddd3d8d2.webp",
+    "card": "/temple-images/ky-quang-2-tam-quan.0e80a6d0d083eb46.webp",
+    "cardMobile": "/temple-images/ky-quang-2-tam-quan.cc62f22c29dbfb67.webp"
+  },
+  "/ky-vien-toan-canh.jpg": {
+    "thumbnail": "/temple-images/ky-vien-toan-canh.efa29d3b4965fb9a.webp",
+    "card": "/temple-images/ky-vien-toan-canh.fd37ad16a5cfa77b.webp",
+    "cardMobile": "/temple-images/ky-vien-toan-canh.d5e35c60b424c7e8.webp"
+  },
+  "/lang-cat-kien-giang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/lang-cat-kien-giang-toan-canh.b9e635b396d3039d.webp",
+    "card": "/temple-images/lang-cat-kien-giang-toan-canh.b01b467d84f388bc.webp",
+    "cardMobile": "/temple-images/lang-cat-kien-giang-toan-canh.e8067c16101a609a.webp"
+  },
+  "/lang-tam-quan.jpg": {
+    "thumbnail": "/temple-images/lang-tam-quan.0042b9a48ca110d9.webp",
+    "card": "/temple-images/lang-tam-quan.7d8676650ccb04f7.webp",
+    "cardMobile": "/temple-images/lang-tam-quan.f8a73ac2867533ff.webp"
+  },
+  "/lien-hoa-ha-noi-toan-canh.jpg": {
+    "thumbnail": "/temple-images/lien-hoa-ha-noi-toan-canh.3fcc6216378ff113.webp",
+    "card": "/temple-images/lien-hoa-ha-noi-toan-canh.8d8c05542aadb1be.webp",
+    "cardMobile": "/temple-images/lien-hoa-ha-noi-toan-canh.854885a47e03e2db.webp"
+  },
+  "/lien-phai-thap-dieu-quang.jpg": {
+    "thumbnail": "/temple-images/lien-phai-thap-dieu-quang.09d3907010c5c8a8.webp",
+    "card": "/temple-images/lien-phai-thap-dieu-quang.c62665ae3cae7356.webp",
+    "cardMobile": "/temple-images/lien-phai-thap-dieu-quang.76b5802329934710.webp"
+  },
+  "/lien-tri-toan-canh.jpg": {
+    "thumbnail": "/temple-images/lien-tri-toan-canh.3d74bca083e2fa02.webp",
+    "card": "/temple-images/lien-tri-toan-canh.c3a324570def87ef.webp",
+    "cardMobile": "/temple-images/lien-tri-toan-canh.eddbada36718cd26.webp"
+  },
+  "/linh-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/linh-an-toan-canh.8ff21f8c8148001f.webp",
+    "card": "/temple-images/linh-an-toan-canh.a8fa78b287e10b14.webp",
+    "cardMobile": "/temple-images/linh-an-toan-canh.5e61e155a115bc6f.webp"
+  },
+  "/linh-coc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/linh-coc-toan-canh.8800a07afcbf53c0.webp",
+    "card": "/temple-images/linh-coc-toan-canh.db19d478f02ba144.webp",
+    "cardMobile": "/temple-images/linh-coc-toan-canh.f4f0046e4339d6c3.webp"
+  },
+  "/linh-nguyen-toan-canh.jpg": {
+    "thumbnail": "/temple-images/linh-nguyen-toan-canh.ee1c8bd98dfd19df.webp",
+    "card": "/temple-images/linh-nguyen-toan-canh.361b7ede62a9039e.webp",
+    "cardMobile": "/temple-images/linh-nguyen-toan-canh.3623393729a5a30e.webp"
+  },
+  "/linh-quang-rong-san.jpg": {
+    "thumbnail": "/temple-images/linh-quang-rong-san.e91beefa5cd5de9b.webp",
+    "card": "/temple-images/linh-quang-rong-san.91e8e66e064c961f.webp",
+    "cardMobile": "/temple-images/linh-quang-rong-san.0a39aeb5078525b8.webp"
+  },
+  "/linh-quy-phap-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/linh-quy-phap-an-toan-canh.36c92a93b884ead9.webp",
+    "card": "/temple-images/linh-quy-phap-an-toan-canh.235e4be9a6c50399.webp",
+    "cardMobile": "/temple-images/linh-quy-phap-an-toan-canh.1a6d127f59fe9ebd.webp"
+  },
+  "/linh-son-co-tu-toan-canh.jpg": {
+    "thumbnail": "/temple-images/linh-son-co-tu-toan-canh.32078df148627daf.webp",
+    "card": "/temple-images/linh-son-co-tu-toan-canh.c819dea9416e300c.webp",
+    "cardMobile": "/temple-images/linh-son-co-tu-toan-canh.8b2b208888c04062.webp"
+  },
+  "/linh-son-da-lat-toan-canh.jpg": {
+    "thumbnail": "/temple-images/linh-son-da-lat-toan-canh.73348a6df2945c07.webp",
+    "card": "/temple-images/linh-son-da-lat-toan-canh.d0f9a980ba396b53.webp",
+    "cardMobile": "/temple-images/linh-son-da-lat-toan-canh.8391b1dda7b6b9b5.webp"
+  },
+  "/linh-son-tien-thach-toan-canh.jpg": {
+    "thumbnail": "/temple-images/linh-son-tien-thach-toan-canh.9e436f293df4ad8a.webp",
+    "card": "/temple-images/linh-son-tien-thach-toan-canh.486b069e5a0f7507.webp",
+    "cardMobile": "/temple-images/linh-son-tien-thach-toan-canh.d9394e4594371aff.webp"
+  },
+  "/linh-son-truong-tho-toan-canh.jpg": {
+    "thumbnail": "/temple-images/linh-son-truong-tho-toan-canh.c24df04d1f4baa26.webp",
+    "card": "/temple-images/linh-son-truong-tho-toan-canh.b80450c3b1ddae0e.webp",
+    "cardMobile": "/temple-images/linh-son-truong-tho-toan-canh.1bfb343a66fc3d23.webp"
+  },
+  "/linh-thuu-toan-canh.jpg": {
+    "thumbnail": "/temple-images/linh-thuu-toan-canh.bbabb8185db6d015.webp",
+    "card": "/temple-images/linh-thuu-toan-canh.c482ef5be594bf2d.webp",
+    "cardMobile": "/temple-images/linh-thuu-toan-canh.238eb313dac34078.webp"
+  },
+  "/linh-ung-ba-na-toan-canh.jpg": {
+    "thumbnail": "/temple-images/linh-ung-ba-na-toan-canh.40c5ddf578bf5c87.webp",
+    "card": "/temple-images/linh-ung-ba-na-toan-canh.11674c3eb0aaf827.webp",
+    "cardMobile": "/temple-images/linh-ung-ba-na-toan-canh.f7fc0f8c9f86e943.webp"
+  },
+  "/linh-ung-non-nuoc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/linh-ung-non-nuoc-toan-canh.e66490b35069f487.webp",
+    "card": "/temple-images/linh-ung-non-nuoc-toan-canh.d2c39e08935a70e2.webp",
+    "cardMobile": "/temple-images/linh-ung-non-nuoc-toan-canh.b9b46c29f3603ff4.webp"
+  },
+  "/loi-am-toan-canh.jpg": {
+    "thumbnail": "/temple-images/loi-am-toan-canh.4584e16febf77a7b.webp",
+    "card": "/temple-images/loi-am-toan-canh.36599b79e0ce5f5a.webp",
+    "cardMobile": "/temple-images/loi-am-toan-canh.47722e65e8f21eac.webp"
+  },
+  "/long-an-sa-dec-toan-canh.jpg": {
+    "thumbnail": "/temple-images/long-an-sa-dec-toan-canh.d678c68228f2df30.webp",
+    "card": "/temple-images/long-an-sa-dec-toan-canh.9560cf804fe7bca4.webp",
+    "cardMobile": "/temple-images/long-an-sa-dec-toan-canh.059ab0c60c17a42e.webp"
+  },
+  "/long-doi-son-toan-canh.jpg": {
+    "thumbnail": "/temple-images/long-doi-son-toan-canh.5b82f2cf92442e8f.webp",
+    "card": "/temple-images/long-doi-son-toan-canh.998598f6ff7194f6.webp",
+    "cardMobile": "/temple-images/long-doi-son-toan-canh.d390723b612b7714.webp"
+  },
+  "/long-hoa-toan-canh.jpg": {
+    "thumbnail": "/temple-images/long-hoa-toan-canh.65a02db617461d7e.webp",
+    "card": "/temple-images/long-hoa-toan-canh.a6bd911d78332457.webp",
+    "cardMobile": "/temple-images/long-hoa-toan-canh.f8f28d08bba1b5ef.webp"
+  },
+  "/long-hue-toan-canh.jpg": {
+    "thumbnail": "/temple-images/long-hue-toan-canh.68b3f2ae175da07d.webp",
+    "card": "/temple-images/long-hue-toan-canh.8ac5c4a6670922d2.webp",
+    "cardMobile": "/temple-images/long-hue-toan-canh.8f6063b342318e38.webp"
+  },
+  "/long-hung-toan-canh.jpg": {
+    "thumbnail": "/temple-images/long-hung-toan-canh.cf47b22031d701e4.webp",
+    "card": "/temple-images/long-hung-toan-canh.7dc8ff35a251173c.webp",
+    "cardMobile": "/temple-images/long-hung-toan-canh.56c7574c5be48f1b.webp"
+  },
+  "/long-khanh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/long-khanh-toan-canh.01c76eb7ab714e8a.webp",
+    "card": "/temple-images/long-khanh-toan-canh.8f14a38e5f97f108.webp",
+    "cardMobile": "/temple-images/long-khanh-toan-canh.367c420049b8b868.webp"
+  },
+  "/long-phuoc-binh-dinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/long-phuoc-binh-dinh-toan-canh.e44146976c79d58d.webp",
+    "card": "/temple-images/long-phuoc-binh-dinh-toan-canh.3f3288f94122d014.webp",
+    "cardMobile": "/temple-images/long-phuoc-binh-dinh-toan-canh.16b9f75c5e1e2c3b.webp"
+  },
+  "/long-quang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/long-quang-toan-canh.5c163a21d4c1e758.webp",
+    "card": "/temple-images/long-quang-toan-canh.2cb1bb736cb9a0f6.webp",
+    "cardMobile": "/temple-images/long-quang-toan-canh.dd149e4d21c83ad3.webp"
+  },
+  "/long-thanh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/long-thanh-toan-canh.6afcee3fe600c1a8.webp",
+    "card": "/temple-images/long-thanh-toan-canh.586b788bf5debfd3.webp",
+    "cardMobile": "/temple-images/long-thanh-toan-canh.c71df922b6eb7239.webp"
+  },
+  "/long-thien-toan-canh.jpg": {
+    "thumbnail": "/temple-images/long-thien-toan-canh.3841870fd5332739.webp",
+    "card": "/temple-images/long-thien-toan-canh.eb62d109564eff05.webp",
+    "cardMobile": "/temple-images/long-thien-toan-canh.ef50e40bdf30724d.webp"
+  },
+  "/long-tien-toan-canh.jpg": {
+    "thumbnail": "/temple-images/long-tien-toan-canh.b73081363cc43ba6.webp",
+    "card": "/temple-images/long-tien-toan-canh.280fa69f75fe39a7.webp",
+    "cardMobile": "/temple-images/long-tien-toan-canh.47083d801ded58c9.webp"
+  },
+  "/long-van-dong-nai-toan-canh.jpg": {
+    "thumbnail": "/temple-images/long-van-dong-nai-toan-canh.a52a39c832533c9e.webp",
+    "card": "/temple-images/long-van-dong-nai-toan-canh.f763ce7483704cc8.webp",
+    "cardMobile": "/temple-images/long-van-dong-nai-toan-canh.03800be7bc07a6a7.webp"
+  },
+  "/mia-toan-canh.jpg": {
+    "thumbnail": "/temple-images/mia-toan-canh.dca6535be50f4814.webp",
+    "card": "/temple-images/mia-toan-canh.5814c69e4bf39c0c.webp",
+    "cardMobile": "/temple-images/mia-toan-canh.e3b31ad6619f52cc.webp"
+  },
+  "/minh-duc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/minh-duc-toan-canh.181805fd20864e99.webp",
+    "card": "/temple-images/minh-duc-toan-canh.b01ebd655b1760f6.webp",
+    "cardMobile": "/temple-images/minh-duc-toan-canh.0d3b3dfe67919aa8.webp"
+  },
+  "/minh-tinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/minh-tinh-toan-canh.dc544e5b344ae12e.webp",
+    "card": "/temple-images/minh-tinh-toan-canh.6f09dcf574c13fe2.webp",
+    "cardMobile": "/temple-images/minh-tinh-toan-canh.a11352733f23505e.webp"
+  },
+  "/monivongsa-ca-mau-toan-canh.jpg": {
+    "thumbnail": "/temple-images/monivongsa-ca-mau-toan-canh.ff5e7a3d398d1c73.webp",
+    "card": "/temple-images/monivongsa-ca-mau-toan-canh.ea4e49d0fce5fbb6.webp",
+    "cardMobile": "/temple-images/monivongsa-ca-mau-toan-canh.b2d79fd9a20b3579.webp"
+  },
+  "/muc-dong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/muc-dong-toan-canh.62851fe44fa3a625.webp",
+    "card": "/temple-images/muc-dong-toan-canh.b41da9d23d2be95f.webp",
+    "cardMobile": "/temple-images/muc-dong-toan-canh.3bff37d9c99b2d8e.webp"
+  },
+  "/munirangsy-toan-canh.jpg": {
+    "thumbnail": "/temple-images/munirangsy-toan-canh.222d60a79ae72bac.webp",
+    "card": "/temple-images/munirangsy-toan-canh.c34421741e875689.webp",
+    "cardMobile": "/temple-images/munirangsy-toan-canh.46b618b472be1aea.webp"
+  },
+  "/nam-nha-can-tho-toan-canh.jpg": {
+    "thumbnail": "/temple-images/nam-nha-can-tho-toan-canh.4ecd88e38eff3d20.webp",
+    "card": "/temple-images/nam-nha-can-tho-toan-canh.35488c9753f9b262.webp",
+    "cardMobile": "/temple-images/nam-nha-can-tho-toan-canh.3a83562f62c328b1.webp"
+  },
+  "/nam-son-da-nang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/nam-son-da-nang-toan-canh.d62466ef84b28133.webp",
+    "card": "/temple-images/nam-son-da-nang-toan-canh.5f24aa7c667b6123.webp",
+    "cardMobile": "/temple-images/nam-son-da-nang-toan-canh.ea0a5ecde3dc483d.webp"
+  },
+  "/nam-thien-nhat-tru-toan-canh.jpg": {
+    "thumbnail": "/temple-images/nam-thien-nhat-tru-toan-canh.c584f3cb7e5e8040.webp",
+    "card": "/temple-images/nam-thien-nhat-tru-toan-canh.3a68132e32eceb72.webp",
+    "cardMobile": "/temple-images/nam-thien-nhat-tru-toan-canh.476cf6a53804202b.webp"
+  },
+  "/nga-my-toan-canh.jpg": {
+    "thumbnail": "/temple-images/nga-my-toan-canh.ac25f72471a7bf38.webp",
+    "card": "/temple-images/nga-my-toan-canh.b17b475ada61759f.webp",
+    "cardMobile": "/temple-images/nga-my-toan-canh.d5d23de13f81e3eb.webp"
+  },
+  "/ngoc-am-yen-bai-toan-canh.jpg": {
+    "thumbnail": "/temple-images/ngoc-am-yen-bai-toan-canh.28c51f75b79ca421.webp",
+    "card": "/temple-images/ngoc-am-yen-bai-toan-canh.95c4b9bb27ef00d4.webp",
+    "cardMobile": "/temple-images/ngoc-am-yen-bai-toan-canh.5c0435eb6f6405ab.webp"
+  },
+  "/nhan-thap-nam-dinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/nhan-thap-nam-dinh-toan-canh.d678c68228f2df30.webp",
+    "card": "/temple-images/nhan-thap-nam-dinh-toan-canh.9560cf804fe7bca4.webp",
+    "cardMobile": "/temple-images/nhan-thap-nam-dinh-toan-canh.059ab0c60c17a42e.webp"
+  },
+  "/nhu-lai-go-vap-toan-canh.jpg": {
+    "thumbnail": "/temple-images/nhu-lai-go-vap-toan-canh.ce8257226e4d83f7.webp",
+    "card": "/temple-images/nhu-lai-go-vap-toan-canh.d2d9c87e7bf613e9.webp",
+    "cardMobile": "/temple-images/nhu-lai-go-vap-toan-canh.dfcd2ceb360f65a5.webp"
+  },
+  "/niet-ban-tinh-xa-vung-tau-toan-canh.jpg": {
+    "thumbnail": "/temple-images/niet-ban-tinh-xa-vung-tau-toan-canh.b77aa1a16157b6ac.webp",
+    "card": "/temple-images/niet-ban-tinh-xa-vung-tau-toan-canh.b19a09f5a232276f.webp",
+    "cardMobile": "/temple-images/niet-ban-tinh-xa-vung-tau-toan-canh.97a9f37c26ea05db.webp"
+  },
+  "/nom-tam-quan.jpg": {
+    "thumbnail": "/temple-images/nom-tam-quan.0eb961f5616325dc.webp",
+    "card": "/temple-images/nom-tam-quan.15835b70bae2d071.webp",
+    "cardMobile": "/temple-images/nom-tam-quan.7abf736bc9648ad8.webp"
+  },
+  "/ong-bon-tam-quan.jpg": {
+    "thumbnail": "/temple-images/ong-bon-tam-quan.f92f539693d1abd1.webp",
+    "card": "/temple-images/ong-bon-tam-quan.a99ee00781262a1e.webp",
+    "cardMobile": "/temple-images/ong-bon-tam-quan.a5a6a0003d7d717c.webp"
+  },
+  "/ong-can-tho-toan-canh.jpg": {
+    "thumbnail": "/temple-images/ong-can-tho-toan-canh.51e9cf99e925f7d4.webp",
+    "card": "/temple-images/ong-can-tho-toan-canh.8c89715a0a1aabc2.webp",
+    "cardMobile": "/temple-images/ong-can-tho-toan-canh.e544d356f2825994.webp"
+  },
+  "/ong-dia-toan-canh.jpg": {
+    "thumbnail": "/temple-images/ong-dia-toan-canh.612bb0b7b938231c.webp",
+    "card": "/temple-images/ong-dia-toan-canh.364180fd09cea87c.webp",
+    "cardMobile": "/temple-images/ong-dia-toan-canh.9e891d19383a2e0f.webp"
+  },
+  "/ong-nha-trang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/ong-nha-trang-toan-canh.d5a3dfea2f97162e.webp",
+    "card": "/temple-images/ong-nha-trang-toan-canh.171aba745ee929d6.webp",
+    "cardMobile": "/temple-images/ong-nha-trang-toan-canh.f6463860e91cbccd.webp"
+  },
+  "/ong-nui-toan-canh.jpg": {
+    "thumbnail": "/temple-images/ong-nui-toan-canh.62c29e854925db60.webp",
+    "card": "/temple-images/ong-nui-toan-canh.1097cc2fddbdb414.webp",
+    "cardMobile": "/temple-images/ong-nui-toan-canh.41419b396b18f9cf.webp"
+  },
+  "/ong-quan-5-toan-canh.jpg": {
+    "thumbnail": "/temple-images/ong-quan-5-toan-canh.021041a2ce979374.webp",
+    "card": "/temple-images/ong-quan-5-toan-canh.c0a5acc8ef825ea2.webp",
+    "cardMobile": "/temple-images/ong-quan-5-toan-canh.7cfed6aedf59b058.webp"
+  },
+  "/phap-hoa-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phap-hoa-toan-canh.c554a2c87a04db37.webp",
+    "card": "/temple-images/phap-hoa-toan-canh.a29053d618b4cb88.webp",
+    "cardMobile": "/temple-images/phap-hoa-toan-canh.28896f17689ef4d7.webp"
+  },
+  "/phap-thanh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phap-thanh-toan-canh.d819547c7d19b508.webp",
+    "card": "/temple-images/phap-thanh-toan-canh.8d29f1ae49c76337.webp",
+    "cardMobile": "/temple-images/phap-thanh-toan-canh.ae595c967616c17d.webp"
+  },
+  "/phap-van-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phap-van-toan-canh.47be3a0078ddc996.webp",
+    "card": "/temple-images/phap-van-toan-canh.799c7f6e31656ceb.webp",
+    "cardMobile": "/temple-images/phap-van-toan-canh.c9fbb55c883d008e.webp"
+  },
+  "/phap-vien-minh-dang-quang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phap-vien-minh-dang-quang-toan-canh.dc708ff48e1544cb.webp",
+    "card": "/temple-images/phap-vien-minh-dang-quang-toan-canh.7e526e35246d629b.webp",
+    "cardMobile": "/temple-images/phap-vien-minh-dang-quang-toan-canh.788d0011737e7f1b.webp"
+  },
+  "/phap-vuong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phap-vuong-toan-canh.e3394b1c6da839e3.webp",
+    "card": "/temple-images/phap-vuong-toan-canh.8d515fd728ea0e1b.webp",
+    "cardMobile": "/temple-images/phap-vuong-toan-canh.3b4553cb829d68bf.webp"
+  },
+  "/phat-co-don-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phat-co-don-toan-canh.83d405aa79783d12.webp",
+    "card": "/temple-images/phat-co-don-toan-canh.c5e8cf6d9315646b.webp",
+    "cardMobile": "/temple-images/phat-co-don-toan-canh.e6adc8ea4c025d91.webp"
+  },
+  "/phat-hoc-can-tho-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phat-hoc-can-tho-toan-canh.4603f7580db09575.webp",
+    "card": "/temple-images/phat-hoc-can-tho-toan-canh.4c77d81aecb181d4.webp",
+    "cardMobile": "/temple-images/phat-hoc-can-tho-toan-canh.8e062cfb72270cc8.webp"
+  },
+  "/phat-lon-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phat-lon-toan-canh.c05469cb92358f2c.webp",
+    "card": "/temple-images/phat-lon-toan-canh.d4b1fa1a193054da.webp",
+    "cardMobile": "/temple-images/phat-lon-toan-canh.aac6055940b9f4f1.webp"
+  },
+  "/phat-ngoc-xa-loi-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phat-ngoc-xa-loi-toan-canh.5a2fefa6dd377738.webp",
+    "card": "/temple-images/phat-ngoc-xa-loi-toan-canh.0bb6c42f13eb8a3f.webp",
+    "cardMobile": "/temple-images/phat-ngoc-xa-loi-toan-canh.f51fa1ce969a1ab7.webp"
+  },
+  "/phat-quang-ha-nam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phat-quang-ha-nam-toan-canh.70b26495ade604d2.webp",
+    "card": "/temple-images/phat-quang-ha-nam-toan-canh.30e9f183a5c24287.webp",
+    "cardMobile": "/temple-images/phat-quang-ha-nam-toan-canh.018d407b3bcf839d.webp"
+  },
+  "/phat-quang-phan-thiet-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phat-quang-phan-thiet-toan-canh.cc643052fdcae934.webp",
+    "card": "/temple-images/phat-quang-phan-thiet-toan-canh.cb9868f8781ae076.webp",
+    "cardMobile": "/temple-images/phat-quang-phan-thiet-toan-canh.cc2fc56aefd47874.webp"
+  },
+  "/phat-quang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phat-quang-toan-canh.f87f24e7751182d6.webp",
+    "card": "/temple-images/phat-quang-toan-canh.fee8c0e237f531f1.webp",
+    "cardMobile": "/temple-images/phat-quang-toan-canh.8a1831b5056d289d.webp"
+  },
+  "/phat-tich-truc-lam-ban-gioc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phat-tich-truc-lam-ban-gioc-toan-canh.46a1c1ee563a04c4.webp",
+    "card": "/temple-images/phat-tich-truc-lam-ban-gioc-toan-canh.da981c6c92096415.webp",
+    "cardMobile": "/temple-images/phat-tich-truc-lam-ban-gioc-toan-canh.f8133620f51d67c7.webp"
+  },
+  "/phat-to-ca-mau-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phat-to-ca-mau-toan-canh.0ca7a51ef670a6d7.webp",
+    "card": "/temple-images/phat-to-ca-mau-toan-canh.69c68ebedd8c42a1.webp",
+    "cardMobile": "/temple-images/phat-to-ca-mau-toan-canh.342a32b4a50ce16c.webp"
+  },
+  "/pho-da-toan-canh.jpg": {
+    "thumbnail": "/temple-images/pho-da-toan-canh.05c71f59668ad4ae.webp",
+    "card": "/temple-images/pho-da-toan-canh.532b85badb92157d.webp",
+    "cardMobile": "/temple-images/pho-da-toan-canh.2918fde1871f95d8.webp"
+  },
+  "/pho-minh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/pho-minh-toan-canh.43ee690bd71debdb.webp",
+    "card": "/temple-images/pho-minh-toan-canh.6d60f474f5345a64.webp",
+    "cardMobile": "/temple-images/pho-minh-toan-canh.e4be8c3a5a50d59a.webp"
+  },
+  "/pho-quang-tan-binh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/pho-quang-tan-binh-toan-canh.ecabbb1c785a158b.webp",
+    "card": "/temple-images/pho-quang-tan-binh-toan-canh.f7a383776dba4680.webp",
+    "cardMobile": "/temple-images/pho-quang-tan-binh-toan-canh.c8a8d80aa831bfeb.webp"
+  },
+  "/phu-dung-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phu-dung-toan-canh.09e95a80eea8df05.webp",
+    "card": "/temple-images/phu-dung-toan-canh.e0c682d23c46cef4.webp",
+    "cardMobile": "/temple-images/phu-dung-toan-canh.a63e37a0d1f8f551.webp"
+  },
+  "/phu-lien-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phu-lien-toan-canh.d84393130583d366.webp",
+    "card": "/temple-images/phu-lien-toan-canh.dc11c944386e6f45.webp",
+    "cardMobile": "/temple-images/phu-lien-toan-canh.088f5b03db0f7485.webp"
+  },
+  "/phuc-khanh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phuc-khanh-toan-canh.82a743b94c4b4a3a.webp",
+    "card": "/temple-images/phuc-khanh-toan-canh.7ae1b81348bb835e.webp",
+    "cardMobile": "/temple-images/phuc-khanh-toan-canh.79f7728efd696466.webp"
+  },
+  "/phuc-lam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phuc-lam-toan-canh.cbcdba4ea36e9ef0.webp",
+    "card": "/temple-images/phuc-lam-toan-canh.b9896318e53c9d59.webp",
+    "cardMobile": "/temple-images/phuc-lam-toan-canh.631d6ec0efcaccb0.webp"
+  },
+  "/phuc-long-vinh-phuc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phuc-long-vinh-phuc-toan-canh.cc643052fdcae934.webp",
+    "card": "/temple-images/phuc-long-vinh-phuc-toan-canh.cb9868f8781ae076.webp",
+    "cardMobile": "/temple-images/phuc-long-vinh-phuc-toan-canh.cc2fc56aefd47874.webp"
+  },
+  "/phuoc-duyen-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phuoc-duyen-toan-canh.6ebe4a060cd89478.webp",
+    "card": "/temple-images/phuoc-duyen-toan-canh.ae90e11ac033c809.webp",
+    "cardMobile": "/temple-images/phuoc-duyen-toan-canh.57748295292fc013.webp"
+  },
+  "/phuoc-hai-tam-quan.jpg": {
+    "thumbnail": "/temple-images/phuoc-hai-tam-quan.bbd78f676d7bb264.webp",
+    "card": "/temple-images/phuoc-hai-tam-quan.36903d17126471d2.webp",
+    "cardMobile": "/temple-images/phuoc-hai-tam-quan.5ba5f86b5077abc6.webp"
+  },
+  "/phuoc-hai-vung-tau-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phuoc-hai-vung-tau-toan-canh.1e225aab3ec7b197.webp",
+    "card": "/temple-images/phuoc-hai-vung-tau-toan-canh.f8522f52fb4e86fe.webp",
+    "cardMobile": "/temple-images/phuoc-hai-vung-tau-toan-canh.394abc2631ccb279.webp"
+  },
+  "/phuoc-hau-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phuoc-hau-toan-canh.fe05321c86932290.webp",
+    "card": "/temple-images/phuoc-hau-toan-canh.bf6de6b6e79a950c.webp",
+    "cardMobile": "/temple-images/phuoc-hau-toan-canh.0d3d7c7ec5c5ea9e.webp"
+  },
+  "/phuoc-lam-hoi-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phuoc-lam-hoi-an-toan-canh.c44502120b3aa8ed.webp",
+    "card": "/temple-images/phuoc-lam-hoi-an-toan-canh.c4ada0511345214a.webp",
+    "cardMobile": "/temple-images/phuoc-lam-hoi-an-toan-canh.9c77922f58bc323f.webp"
+  },
+  "/phuoc-long-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phuoc-long-toan-canh.1d17ee65833de95b.webp",
+    "card": "/temple-images/phuoc-long-toan-canh.786abe961b7e8a09.webp",
+    "cardMobile": "/temple-images/phuoc-long-toan-canh.ac4ae8f9d3639338.webp"
+  },
+  "/phuoc-quang-vinh-long-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phuoc-quang-vinh-long-toan-canh.afee3966a95ef87e.webp",
+    "card": "/temple-images/phuoc-quang-vinh-long-toan-canh.71186af0dfdb8dc2.webp",
+    "cardMobile": "/temple-images/phuoc-quang-vinh-long-toan-canh.dc8f966d77352cb5.webp"
+  },
+  "/phuoc-thanh-binh-thanh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/phuoc-thanh-binh-thanh-toan-canh.c9fa44c21ab955f0.webp",
+    "card": "/temple-images/phuoc-thanh-binh-thanh-toan-canh.b6dd7000695544da.webp",
+    "cardMobile": "/temple-images/phuoc-thanh-binh-thanh-toan-canh.ef22212edcc17f7c.webp"
+  },
+  "/pothisomron-can-tho-toan-canh.jpg": {
+    "thumbnail": "/temple-images/pothisomron-can-tho-toan-canh.021fc8c06205ee27.webp",
+    "card": "/temple-images/pothisomron-can-tho-toan-canh.47b9d3c05a9a622a.webp",
+    "cardMobile": "/temple-images/pothisomron-can-tho-toan-canh.49d215ed8775108d.webp"
+  },
+  "/quan-am-da-lat-toan-canh.jpg": {
+    "thumbnail": "/temple-images/quan-am-da-lat-toan-canh.e5b25dfcc3dd0f64.webp",
+    "card": "/temple-images/quan-am-da-lat-toan-canh.454cb06a00222b91.webp",
+    "cardMobile": "/temple-images/quan-am-da-lat-toan-canh.6b70533008d223a4.webp"
+  },
+  "/quan-am-nam-hai-toan-canh.jpg": {
+    "thumbnail": "/temple-images/quan-am-nam-hai-toan-canh.b6dcf44159212d5b.webp",
+    "card": "/temple-images/quan-am-nam-hai-toan-canh.2ab98b351daff9e7.webp",
+    "cardMobile": "/temple-images/quan-am-nam-hai-toan-canh.b5e00abd7ccde18d.webp"
+  },
+  "/quan-am-tu-vien-bien-hoa-toan-canh.jpg": {
+    "thumbnail": "/temple-images/quan-am-tu-vien-bien-hoa-toan-canh.f7f6752b5961a71c.webp",
+    "card": "/temple-images/quan-am-tu-vien-bien-hoa-toan-canh.5d20d4b9f74e1b21.webp",
+    "cardMobile": "/temple-images/quan-am-tu-vien-bien-hoa-toan-canh.b6b2483114f44c8b.webp"
+  },
+  "/quan-hoa-toan-canh.jpg": {
+    "thumbnail": "/temple-images/quan-hoa-toan-canh.a4c2340514b6d88f.webp",
+    "card": "/temple-images/quan-hoa-toan-canh.d617bb7f024e8068.webp",
+    "cardMobile": "/temple-images/quan-hoa-toan-canh.0f9392c4dd9bcec1.webp"
+  },
+  "/quan-the-am-da-nang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/quan-the-am-da-nang-toan-canh.5d2996fb3eb4d25e.webp",
+    "card": "/temple-images/quan-the-am-da-nang-toan-canh.533733c12d889a74.webp",
+    "cardMobile": "/temple-images/quan-the-am-da-nang-toan-canh.78ab8864fed3b455.webp"
+  },
+  "/quynh-lam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/quynh-lam-toan-canh.9bb05f54d9bb294a.webp",
+    "card": "/temple-images/quynh-lam-toan-canh.355afb6eac75f537.webp",
+    "cardMobile": "/temple-images/quynh-lam-toan-canh.5a52138e2062ea68.webp"
+  },
+  "/sac-tu-khai-doan-toan-canh.jpg": {
+    "thumbnail": "/temple-images/sac-tu-khai-doan-toan-canh.6bf73bdbbe51027c.webp",
+    "card": "/temple-images/sac-tu-khai-doan-toan-canh.8a67613773f26b80.webp",
+    "cardMobile": "/temple-images/sac-tu-khai-doan-toan-canh.8871d80208ef7f65.webp"
+  },
+  "/sac-tu-tinh-quang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/sac-tu-tinh-quang-toan-canh.437ab80a0add4c60.webp",
+    "card": "/temple-images/sac-tu-tinh-quang-toan-canh.1a991b3f2151040c.webp",
+    "cardMobile": "/temple-images/sac-tu-tinh-quang-toan-canh.3df6ac849f57f9af.webp"
+  },
+  "/samten-hills-toan-canh.jpg": {
+    "thumbnail": "/temple-images/samten-hills-toan-canh.8b881f99bdb43a38.webp",
+    "card": "/temple-images/samten-hills-toan-canh.8c86914f9441db20.webp",
+    "cardMobile": "/temple-images/samten-hills-toan-canh.c5a1535c27d95e91.webp"
+  },
+  "/son-long-binh-dinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/son-long-binh-dinh-toan-canh.d7ad25810722f860.webp",
+    "card": "/temple-images/son-long-binh-dinh-toan-canh.7022fcae1ebd0d69.webp",
+    "cardMobile": "/temple-images/son-long-binh-dinh-toan-canh.ebfccc2a1d58eb2c.webp"
+  },
+  "/sung-khanh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/sung-khanh-toan-canh.3789d86d2cc1b1bd.webp",
+    "card": "/temple-images/sung-khanh-toan-canh.1b2dfabd0d7d46a6.webp",
+    "cardMobile": "/temple-images/sung-khanh-toan-canh.b34c1a57dd3c1ee7.webp"
+  },
+  "/sung-nghiem-toan-canh.jpg": {
+    "thumbnail": "/temple-images/sung-nghiem-toan-canh.27915b08f096fe11.webp",
+    "card": "/temple-images/sung-nghiem-toan-canh.80f59f15e018f3a4.webp",
+    "cardMobile": "/temple-images/sung-nghiem-toan-canh.f88d2ce5c67140ee.webp"
+  },
+  "/sung-phuc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/sung-phuc-toan-canh.b86fb1b156c5a31d.webp",
+    "card": "/temple-images/sung-phuc-toan-canh.49c2beb1a821087e.webp",
+    "cardMobile": "/temple-images/sung-phuc-toan-canh.bb17fa060488e442.webp"
+  },
+  "/tam-bao-da-nang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tam-bao-da-nang-toan-canh.106bb80bd727d696.webp",
+    "card": "/temple-images/tam-bao-da-nang-toan-canh.bd7fb97901171273.webp",
+    "cardMobile": "/temple-images/tam-bao-da-nang-toan-canh.2512372301bebdef.webp"
+  },
+  "/tam-bao-ha-tien-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tam-bao-ha-tien-toan-canh.ffd8b99e6d5ba7ed.webp",
+    "card": "/temple-images/tam-bao-ha-tien-toan-canh.5626c7ffdde639d1.webp",
+    "cardMobile": "/temple-images/tam-bao-ha-tien-toan-canh.8c62d7b2644795c6.webp"
+  },
+  "/tam-bao-kien-giang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tam-bao-kien-giang-toan-canh.a6465c1c781a34ad.webp",
+    "card": "/temple-images/tam-bao-kien-giang-toan-canh.acd0abcb51841367.webp",
+    "cardMobile": "/temple-images/tam-bao-kien-giang-toan-canh.fd94160858115be3.webp"
+  },
+  "/tam-thai-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tam-thai-toan-canh.4b30b4c0271dd711.webp",
+    "card": "/temple-images/tam-thai-toan-canh.3e694030da3cca83.webp",
+    "cardMobile": "/temple-images/tam-thai-toan-canh.3fbc41e25ed32ead.webp"
+  },
+  "/tam-thanh-lang-son-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tam-thanh-lang-son-toan-canh.c10e6d450122c4e6.webp",
+    "card": "/temple-images/tam-thanh-lang-son-toan-canh.ec33e1447c3b5999.webp",
+    "cardMobile": "/temple-images/tam-thanh-lang-son-toan-canh.b1525373654fec0d.webp"
+  },
+  "/tao-sach-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tao-sach-toan-canh.abcbd350618bb64f.webp",
+    "card": "/temple-images/tao-sach-toan-canh.b293850e489a0325.webp",
+    "cardMobile": "/temple-images/tao-sach-toan-canh.b93790643dfbec0a.webp"
+  },
+  "/tay-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tay-an-toan-canh.79d0fbfb0918f479.webp",
+    "card": "/temple-images/tay-an-toan-canh.fd47c27ca0e71362.webp",
+    "cardMobile": "/temple-images/tay-an-toan-canh.e968456da9c260d1.webp"
+  },
+  "/tay-phuong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tay-phuong-toan-canh.0a79c68fed0dbeea.webp",
+    "card": "/temple-images/tay-phuong-toan-canh.06ec21ffe36c1112.webp",
+    "cardMobile": "/temple-images/tay-phuong-toan-canh.bb607a280b456149.webp"
+  },
+  "/tay-tang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tay-tang-toan-canh.2bde8cdf086bdc52.webp",
+    "card": "/temple-images/tay-tang-toan-canh.7bae44833d976553.webp",
+    "cardMobile": "/temple-images/tay-tang-toan-canh.524bd0310ea27137.webp"
+  },
+  "/tay-thien-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tay-thien-toan-canh.eff3738bb081da53.webp",
+    "card": "/temple-images/tay-thien-toan-canh.a0f7b7280eeb1ab0.webp",
+    "cardMobile": "/temple-images/tay-thien-toan-canh.da5c5c24ea37a886.webp"
+  },
+  "/thai-lac-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thai-lac-toan-canh.3f35560149920b50.webp",
+    "card": "/temple-images/thai-lac-toan-canh.d3aa333c299447ef.webp",
+    "cardMobile": "/temple-images/thai-lac-toan-canh.597b470785aa4f97.webp"
+  },
+  "/thai-son-binh-duong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thai-son-binh-duong-toan-canh.ecabbb1c785a158b.webp",
+    "card": "/temple-images/thai-son-binh-duong-toan-canh.ad04bda9440c1509.webp",
+    "cardMobile": "/temple-images/thai-son-binh-duong-toan-canh.e973f33f0324a120.webp"
+  },
+  "/than-dinh-quang-binh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/than-dinh-quang-binh-toan-canh.ff5e7a3d398d1c73.webp",
+    "card": "/temple-images/than-dinh-quang-binh-toan-canh.ea4e49d0fce5fbb6.webp",
+    "cardMobile": "/temple-images/than-dinh-quang-binh-toan-canh.b2d79fd9a20b3579.webp"
+  },
+  "/thanh-duyen-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thanh-duyen-toan-canh.e3c9572e56e5d920.webp",
+    "card": "/temple-images/thanh-duyen-toan-canh.2dc40cafc9709906.webp",
+    "cardMobile": "/temple-images/thanh-duyen-toan-canh.e5b6d7f7cf28b1d8.webp"
+  },
+  "/thanh-luong-phu-yen-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thanh-luong-phu-yen-toan-canh.169d02ca3498beff.webp",
+    "card": "/temple-images/thanh-luong-phu-yen-toan-canh.489444d0e7ce933a.webp",
+    "cardMobile": "/temple-images/thanh-luong-phu-yen-toan-canh.f6c31beccf2b996a.webp"
+  },
+  "/thanh-mai-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thanh-mai-toan-canh.28391128cd07b3ef.webp",
+    "card": "/temple-images/thanh-mai-toan-canh.4fa6dc6cddfa01ee.webp",
+    "cardMobile": "/temple-images/thanh-mai-toan-canh.55c3bbece179e9cd.webp"
+  },
+  "/thanh-tien-phu-yen-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thanh-tien-phu-yen-toan-canh.d678c68228f2df30.webp",
+    "card": "/temple-images/thanh-tien-phu-yen-toan-canh.9560cf804fe7bca4.webp",
+    "cardMobile": "/temple-images/thanh-tien-phu-yen-toan-canh.059ab0c60c17a42e.webp"
+  },
+  "/thap-thap-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thap-thap-toan-canh.5433047ebd96d168.webp",
+    "card": "/temple-images/thap-thap-toan-canh.cca597b2a3ac5ae8.webp",
+    "cardMobile": "/temple-images/thap-thap-toan-canh.f9318c6482f71810.webp"
+  },
+  "/thap-tuong-long-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thap-tuong-long-toan-canh.24ee7c95c20a0bc6.webp",
+    "card": "/temple-images/thap-tuong-long-toan-canh.ea34567ec4f76c6f.webp",
+    "cardMobile": "/temple-images/thap-tuong-long-toan-canh.3ed6a9e150c01e74.webp"
+  },
+  "/thich-ca-phat-dai-vung-tau-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thich-ca-phat-dai-vung-tau-toan-canh.cc643052fdcae934.webp",
+    "card": "/temple-images/thich-ca-phat-dai-vung-tau-toan-canh.cb9868f8781ae076.webp",
+    "cardMobile": "/temple-images/thich-ca-phat-dai-vung-tau-toan-canh.cc2fc56aefd47874.webp"
+  },
+  "/thien-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thien-an-toan-canh.21453d3b03386664.webp",
+    "card": "/temple-images/thien-an-toan-canh.c85973804ae13d08.webp",
+    "cardMobile": "/temple-images/thien-an-toan-canh.60e7aabeaac76559.webp"
+  },
+  "/thien-hau-binh-duong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thien-hau-binh-duong-toan-canh.c35254995fb21288.webp",
+    "card": "/temple-images/thien-hau-binh-duong-toan-canh.a616fcd1f66e7c7b.webp",
+    "cardMobile": "/temple-images/thien-hau-binh-duong-toan-canh.f671f8d53b92ceb6.webp"
+  },
+  "/thien-hau-quan-5-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thien-hau-quan-5-toan-canh.66e32d7c017fca5c.webp",
+    "card": "/temple-images/thien-hau-quan-5-toan-canh.285d83bdd0d0544f.webp",
+    "cardMobile": "/temple-images/thien-hau-quan-5-toan-canh.181444c83fa377b8.webp"
+  },
+  "/thien-hung-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thien-hung-toan-canh.ec9871d4d70c2f4e.webp",
+    "card": "/temple-images/thien-hung-toan-canh.dd862aa4437983de.webp",
+    "cardMobile": "/temple-images/thien-hung-toan-canh.7cbdd47743b3e567.webp"
+  },
+  "/thien-phuoc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thien-phuoc-toan-canh.84abcd301eecb676.webp",
+    "card": "/temple-images/thien-phuoc-toan-canh.be1e2d875007755f.webp",
+    "cardMobile": "/temple-images/thien-phuoc-toan-canh.a51bc013b587b9f3.webp"
+  },
+  "/thien-quang-bac-ninh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thien-quang-bac-ninh-toan-canh.f400e6a90614b02a.webp",
+    "card": "/temple-images/thien-quang-bac-ninh-toan-canh.f26288353e2d0bae.webp",
+    "cardMobile": "/temple-images/thien-quang-bac-ninh-toan-canh.e7878c62f219bfb8.webp"
+  },
+  "/thien-quang-binh-dinh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thien-quang-binh-dinh-toan-canh.389432d947072960.webp",
+    "card": "/temple-images/thien-quang-binh-dinh-toan-canh.d58e4c13517e2f47.webp",
+    "cardMobile": "/temple-images/thien-quang-binh-dinh-toan-canh.60a4804b6ccc6d76.webp"
+  },
+  "/thien-quang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thien-quang-toan-canh.cbbee36b01892e46.webp",
+    "card": "/temple-images/thien-quang-toan-canh.057e336ede22bca0.webp",
+    "cardMobile": "/temple-images/thien-quang-toan-canh.840998d9a8c3a919.webp"
+  },
+  "/thien-tam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thien-tam-toan-canh.69289b85a685f7cd.webp",
+    "card": "/temple-images/thien-tam-toan-canh.76588aa02cfa2204.webp",
+    "cardMobile": "/temple-images/thien-tam-toan-canh.9f04050903f96647.webp"
+  },
+  "/thien-ton-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thien-ton-toan-canh.20b50c76656a93ed.webp",
+    "card": "/temple-images/thien-ton-toan-canh.31c0fae8bd4fef28.webp",
+    "cardMobile": "/temple-images/thien-ton-toan-canh.67e4f9ffd0d86a71.webp"
+  },
+  "/thien-truc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thien-truc-toan-canh.20293b567592ddee.webp",
+    "card": "/temple-images/thien-truc-toan-canh.b6a5ace082dedd58.webp",
+    "cardMobile": "/temple-images/thien-truc-toan-canh.a7e0fc1a0176f6e7.webp"
+  },
+  "/thien-vien-thuong-chieu-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thien-vien-thuong-chieu-toan-canh.53705158038f0dd4.webp",
+    "card": "/temple-images/thien-vien-thuong-chieu-toan-canh.11d81d5c4af5e965.webp",
+    "cardMobile": "/temple-images/thien-vien-thuong-chieu-toan-canh.a2e0212f2059929d.webp"
+  },
+  "/thien-vien-truc-lam-giac-tam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thien-vien-truc-lam-giac-tam-toan-canh.831ca212f447cac4.webp",
+    "card": "/temple-images/thien-vien-truc-lam-giac-tam-toan-canh.a62c2a3994771f04.webp",
+    "cardMobile": "/temple-images/thien-vien-truc-lam-giac-tam-toan-canh.6803c6ea2002bcb0.webp"
+  },
+  "/thien-vien-truc-lam-phuong-nam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thien-vien-truc-lam-phuong-nam-toan-canh.b24ed134445648ab.webp",
+    "card": "/temple-images/thien-vien-truc-lam-phuong-nam-toan-canh.0b8f97cac4416996.webp",
+    "cardMobile": "/temple-images/thien-vien-truc-lam-phuong-nam-toan-canh.e66ca7f4cb42c587.webp"
+  },
+  "/thien-vuong-co-sat-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thien-vuong-co-sat-toan-canh.c104759903adbe87.webp",
+    "card": "/temple-images/thien-vuong-co-sat-toan-canh.3da3e9f04b7eff47.webp",
+    "cardMobile": "/temple-images/thien-vuong-co-sat-toan-canh.b915a1bd548bc3f8.webp"
+  },
+  "/thuyen-lam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thuyen-lam-toan-canh.8ff1bebb84d82d49.webp",
+    "card": "/temple-images/thuyen-lam-toan-canh.ae49638c82033dff.webp",
+    "cardMobile": "/temple-images/thuyen-lam-toan-canh.e701b2464521ef33.webp"
+  },
+  "/thuyen-ton-toan-canh.jpg": {
+    "thumbnail": "/temple-images/thuyen-ton-toan-canh.65fd964b61a6c463.webp",
+    "card": "/temple-images/thuyen-ton-toan-canh.6432fabb0bd3fe7b.webp",
+    "cardMobile": "/temple-images/thuyen-ton-toan-canh.c3d59d256636b798.webp"
+  },
+  "/tieu-dao-ha-noi-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tieu-dao-ha-noi-toan-canh.4ecd88e38eff3d20.webp",
+    "card": "/temple-images/tieu-dao-ha-noi-toan-canh.35488c9753f9b262.webp",
+    "cardMobile": "/temple-images/tieu-dao-ha-noi-toan-canh.3a83562f62c328b1.webp"
+  },
+  "/tieu-son-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tieu-son-toan-canh.79375cc24934d8cc.webp",
+    "card": "/temple-images/tieu-son-toan-canh.3f51f19d0e2782b3.webp",
+    "cardMobile": "/temple-images/tieu-son-toan-canh.09f1bb5729b2f852.webp"
+  },
+  "/to-dinh-thien-thai-toan-canh.jpg": {
+    "thumbnail": "/temple-images/to-dinh-thien-thai-toan-canh.d1ae66f28d75e4b4.webp",
+    "card": "/temple-images/to-dinh-thien-thai-toan-canh.24fbd0f18bfbb560.webp",
+    "cardMobile": "/temple-images/to-dinh-thien-thai-toan-canh.a5df69457adc993f.webp"
+  },
+  "/ton-thanh-long-an-toan-canh.jpg": {
+    "thumbnail": "/temple-images/ton-thanh-long-an-toan-canh.ae938f5f7895fb20.webp",
+    "card": "/temple-images/ton-thanh-long-an-toan-canh.7fa05d43fe0a82c5.webp",
+    "cardMobile": "/temple-images/ton-thanh-long-an-toan-canh.735efef94218d0dd.webp"
+  },
+  "/tra-phuong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tra-phuong-toan-canh.d715c3a084acdbe4.webp",
+    "card": "/temple-images/tra-phuong-toan-canh.6f664a4e207cd932.webp",
+    "cardMobile": "/temple-images/tra-phuong-toan-canh.7d153b352a9e5d6b.webp"
+  },
+  "/tram-gian-hai-duong-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tram-gian-hai-duong-toan-canh.c10e6d450122c4e6.webp",
+    "card": "/temple-images/tram-gian-hai-duong-toan-canh.ec33e1447c3b5999.webp",
+    "cardMobile": "/temple-images/tram-gian-hai-duong-toan-canh.b1525373654fec0d.webp"
+  },
+  "/tram-gian-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tram-gian-toan-canh.f1cb9f8419efd176.webp",
+    "card": "/temple-images/tram-gian-toan-canh.7cedc45099b7f204.webp",
+    "cardMobile": "/temple-images/tram-gian-toan-canh.78c0b7986f7e26e7.webp"
+  },
+  "/tram-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tram-toan-canh.97ab8449e214e358.webp",
+    "card": "/temple-images/tram-toan-canh.733357c793122dd1.webp",
+    "cardMobile": "/temple-images/tram-toan-canh.779f80dfe39eddf9.webp"
+  },
+  "/truc-lam-ta-thiet-toan-canh.jpg": {
+    "thumbnail": "/temple-images/truc-lam-ta-thiet-toan-canh.b9e635b396d3039d.webp",
+    "card": "/temple-images/truc-lam-ta-thiet-toan-canh.87865ca0437770e5.webp",
+    "cardMobile": "/temple-images/truc-lam-ta-thiet-toan-canh.6418ab792d3147cc.webp"
+  },
+  "/trung-son-ninh-thuan-toan-canh.jpg": {
+    "thumbnail": "/temple-images/trung-son-ninh-thuan-toan-canh.b9e635b396d3039d.webp",
+    "card": "/temple-images/trung-son-ninh-thuan-toan-canh.b01b467d84f388bc.webp",
+    "cardMobile": "/temple-images/trung-son-ninh-thuan-toan-canh.e8067c16101a609a.webp"
+  },
+  "/tu-dam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tu-dam-toan-canh.e4149ae81d24644e.webp",
+    "card": "/temple-images/tu-dam-toan-canh.67d9152740613765.webp",
+    "cardMobile": "/temple-images/tu-dam-toan-canh.09df9656327623d5.webp"
+  },
+  "/tu-quang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tu-quang-toan-canh.622bf0b1fd2aa662.webp",
+    "card": "/temple-images/tu-quang-toan-canh.7f90ea9674866033.webp",
+    "cardMobile": "/temple-images/tu-quang-toan-canh.da741aaefb78aa0a.webp"
+  },
+  "/tu-ton-nha-trang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tu-ton-nha-trang-toan-canh.b9e635b396d3039d.webp",
+    "card": "/temple-images/tu-ton-nha-trang-toan-canh.b01b467d84f388bc.webp",
+    "cardMobile": "/temple-images/tu-ton-nha-trang-toan-canh.e8067c16101a609a.webp"
+  },
+  "/tuong-van-toan-canh.jpg": {
+    "thumbnail": "/temple-images/tuong-van-toan-canh.d9e468938a4447c3.webp",
+    "card": "/temple-images/tuong-van-toan-canh.0ddf3c5f6ffefc4b.webp",
+    "cardMobile": "/temple-images/tuong-van-toan-canh.80cfcef67741f7c3.webp"
+  },
+  "/uu-dam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/uu-dam-toan-canh.595f9707bd893112.webp",
+    "card": "/temple-images/uu-dam-toan-canh.e5492c8f8346f5a8.webp",
+    "cardMobile": "/temple-images/uu-dam-toan-canh.df2d13722a8bcb52.webp"
+  },
+  "/van-duc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/van-duc-toan-canh.80a9136e9e9ca147.webp",
+    "card": "/temple-images/van-duc-toan-canh.f71ae556300f0be0.webp",
+    "cardMobile": "/temple-images/van-duc-toan-canh.fa2345031cd2521a.webp"
+  },
+  "/van-hanh-dalat-toan-canh.jpg": {
+    "thumbnail": "/temple-images/van-hanh-dalat-toan-canh.69fe91b14a237c0c.webp",
+    "card": "/temple-images/van-hanh-dalat-toan-canh.2e999a7fd913827f.webp",
+    "cardMobile": "/temple-images/van-hanh-dalat-toan-canh.bb1a0d0adcbfe527.webp"
+  },
+  "/van-linh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/van-linh-toan-canh.ca5ebccb2436d676.webp",
+    "card": "/temple-images/van-linh-toan-canh.975d9f82b636b5dd.webp",
+    "cardMobile": "/temple-images/van-linh-toan-canh.464e88b44da2a227.webp"
+  },
+  "/van-nien-tam-quan.jpg": {
+    "thumbnail": "/temple-images/van-nien-tam-quan.e1de39851a72b5d6.webp",
+    "card": "/temple-images/van-nien-tam-quan.5d7d694e15d428b5.webp",
+    "cardMobile": "/temple-images/van-nien-tam-quan.78c84fbac6ced0fd.webp"
+  },
+  "/van-phat-toan-canh.jpg": {
+    "thumbnail": "/temple-images/van-phat-toan-canh.de035657067ee8db.webp",
+    "card": "/temple-images/van-phat-toan-canh.13d11ea9580af56e.webp",
+    "cardMobile": "/temple-images/van-phat-toan-canh.486f527cec74529d.webp"
+  },
+  "/van-phuoc-toan-canh.jpg": {
+    "thumbnail": "/temple-images/van-phuoc-toan-canh.1eed4b323328d4e7.webp",
+    "card": "/temple-images/van-phuoc-toan-canh.e500d59a8a6fe81b.webp",
+    "cardMobile": "/temple-images/van-phuoc-toan-canh.e2e63374391bd9cc.webp"
+  },
+  "/van-son-con-dao-toan-canh.jpg": {
+    "thumbnail": "/temple-images/van-son-con-dao-toan-canh.3385063f60671c1a.webp",
+    "card": "/temple-images/van-son-con-dao-toan-canh.008b97182910d5d1.webp",
+    "cardMobile": "/temple-images/van-son-con-dao-toan-canh.5751ffdf4574e3bb.webp"
+  },
+  "/vang-ha-nam-toan-canh.jpg": {
+    "thumbnail": "/temple-images/vang-ha-nam-toan-canh.9b8607fe838f98b6.webp",
+    "card": "/temple-images/vang-ha-nam-toan-canh.09688e8d8425cd60.webp",
+    "cardMobile": "/temple-images/vang-ha-nam-toan-canh.3e4654d5a29c501f.webp"
+  },
+  "/vang-ninh-binh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/vang-ninh-binh-toan-canh.8a990c1ebd1eed8d.webp",
+    "card": "/temple-images/vang-ninh-binh-toan-canh.95f44d6d58b97c4b.webp",
+    "cardMobile": "/temple-images/vang-ninh-binh-toan-canh.8bb109b9192af0e8.webp"
+  },
+  "/vien-minh-ben-tre-toan-canh.jpg": {
+    "thumbnail": "/temple-images/vien-minh-ben-tre-toan-canh.28c51f75b79ca421.webp",
+    "card": "/temple-images/vien-minh-ben-tre-toan-canh.95c4b9bb27ef00d4.webp",
+    "cardMobile": "/temple-images/vien-minh-ben-tre-toan-canh.5c0435eb6f6405ab.webp"
+  },
+  "/vien-quang-toan-canh.jpg": {
+    "thumbnail": "/temple-images/vien-quang-toan-canh.27abf21e16078162.webp",
+    "card": "/temple-images/vien-quang-toan-canh.66fb9ed78fe1d7e7.webp",
+    "cardMobile": "/temple-images/vien-quang-toan-canh.b339f7a05fd95b06.webp"
+  },
+  "/vinh-trieu-minh-toan-canh.jpg": {
+    "thumbnail": "/temple-images/vinh-trieu-minh-toan-canh.347a870acf303f8d.webp",
+    "card": "/temple-images/vinh-trieu-minh-toan-canh.369e3ca00dd3d076.webp",
+    "cardMobile": "/temple-images/vinh-trieu-minh-toan-canh.55ca3f2531d51dda.webp"
+  },
+  "/xiem-can-toan-canh.jpg": {
+    "thumbnail": "/temple-images/xiem-can-toan-canh.7c1cf27c2e554dbb.webp",
+    "card": "/temple-images/xiem-can-toan-canh.13bf626001119e83.webp",
+    "cardMobile": "/temple-images/xiem-can-toan-canh.bff2fe2fa60b736d.webp"
+  },
+  "/yen-phu-toan-canh.jpg": {
+    "thumbnail": "/temple-images/yen-phu-toan-canh.45e852740876f9de.webp",
+    "card": "/temple-images/yen-phu-toan-canh.975f2448c70ffc16.webp",
+    "cardMobile": "/temple-images/yen-phu-toan-canh.9cc447b63b4dd297.webp"
   }
 };

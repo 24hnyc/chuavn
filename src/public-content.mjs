@@ -1,4 +1,5 @@
 import { fallbackRecords } from './fallback-records.mjs';
+import { contributionIndex } from './contribution-queries.mjs';
 
 const catalogKey = 'internal/public-catalog-v1.json';
 const catalogMemory = new WeakMap();
@@ -13,16 +14,7 @@ export async function templeContent(db, temple) {
     const { results } = await db.prepare(`SELECT kind, body FROM records
       WHERE kind IN ('events','posts','photos','stays','comments') AND json_extract(body,'$.temple')=? ORDER BY rowid`)
       .bind(temple).all();
-    if (results && results.length > 0) {
-      for (const { kind, body } of results) groups[kind].push(JSON.parse(body));
-      if (results.every(row => row.kind === 'comments')) {
-        for (const kind of contentKinds.filter(kind => kind !== 'comments')) {
-          groups[kind] = fallbackRows(kind).filter(row => row.temple === temple);
-        }
-      }
-    } else {
-      for (const kind of contentKinds) groups[kind] = fallbackRows(kind).filter(row => row.temple === temple);
-    }
+    for (const { kind, body } of results) groups[kind].push(JSON.parse(body));
   } catch {
     for (const kind of contentKinds) groups[kind] = fallbackRows(kind).filter(row => row.temple === temple);
   }
@@ -47,11 +39,15 @@ export async function photoAtPath(db, pathname) {
   return row && JSON.parse(row.body);
 }
 
-export async function refreshPublicCatalog({ DB, BUCKET }) {
+export async function ensurePublicIndexes(DB) {
   await DB.batch([
+    DB.prepare(contributionIndex),
     DB.prepare("CREATE INDEX IF NOT EXISTS records_by_temple ON records (kind, json_extract(body,'$.temple'))"),
     DB.prepare("CREATE INDEX IF NOT EXISTS records_by_photo_url ON records (json_extract(body,'$.url')) WHERE kind='photos'")
   ]);
+}
+
+async function catalogPayload(DB) {
   const { results } = await DB.prepare(`WITH ranked_photos AS (
     SELECT rowid, body, row_number() OVER (PARTITION BY json_extract(body,'$.temple') ORDER BY
       CASE WHEN coalesce(json_extract(body,'$.cover'),0) NOT IN (0,'') THEN -rowid ELSE rowid END) AS choice
@@ -63,12 +59,31 @@ export async function refreshPublicCatalog({ DB, BUCKET }) {
     FROM records WHERE kind IN ('temples','posts') AND coalesce(json_extract(body,'$.visibility'),'published')='published'
     UNION ALL
     SELECT 'photos', rowid, body FROM ranked_photos WHERE choice=1
+    UNION ALL
+    SELECT kind, rowid, CASE WHEN json_extract(body,'$.visibility')='published'
+      THEN json_remove(body,'$.body','$.sources','$.document')
+      ELSE json_object('id',id,'visibility',json_extract(body,'$.visibility'),'slug',json_extract(body,'$.slug'),
+        'previousSlugs',json_extract(body,'$.previousSlugs')) END
+    FROM records WHERE kind='information'
   ) ORDER BY rowid`).all();
-  const groups = { temples: [], photos: [], posts: [] };
+  const groups = { temples: [], photos: [], posts: [], information: [] };
   for (const { kind, record } of results) groups[kind].push(record);
   const payload = Object.entries(groups).map(([kind, rows]) => `"${kind}":[${rows.join(',')}]`).join(',');
-  await BUCKET.put(catalogKey, `{${payload}}`, { httpMetadata: { contentType: 'application/json' } });
-  catalogMemory.delete(BUCKET);
+  return `{"version":"${crypto.randomUUID()}",${payload}}`;
+}
+
+export async function refreshPublicCatalog({ DB, BUCKET }) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const current = await BUCKET.head(catalogKey);
+    const onlyIf = current ? { etagMatches: current.etag } : new Headers({ 'If-None-Match': '*' });
+    const payload = await catalogPayload(DB);
+    const result = await BUCKET.put(catalogKey, payload, { onlyIf, httpMetadata: { contentType: 'application/json' } });
+    if (result) {
+      catalogMemory.delete(BUCKET);
+      return;
+    }
+  }
+  throw new Error('Concurrent writes prevented the public catalog refresh');
 }
 
 export async function publicCatalog(bucket) {

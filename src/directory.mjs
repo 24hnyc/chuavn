@@ -4,10 +4,21 @@ import { rankTemples, searchWords, templeSuggestions } from './temple-search.mjs
 import { scriptureLibrary } from './scripture-library.mjs';
 import { findProvince, templeLocality, wardOptions } from './administrative-areas.mjs';
 
-const banner = `<section class="hero">
-  <img class="hero-image" src="/temple-images/thien-mu-banner.e6f5a4786e071cc3.webp" srcset="/temple-images/thien-mu-banner.1f523bf02699d013.webp 640w, /temple-images/thien-mu-banner.e6f5a4786e071cc3.webp 1280w" sizes="(max-width: 780px) calc(100vw - 30px), (max-width: 1252px) calc(100vw - 72px), 1180px" fetchpriority="high" alt="">
-  <div class="hero-inner"><p class="eyebrow">Danh bạ chùa Việt Nam</p><h1>Tìm chùa Việt Nam</h1><p>Tra cứu địa chỉ, xem trên bản đồ và tìm hiểu về từng ngôi chùa.</p></div>
-  <div class="credit"><a class="text-link" target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5,_Hu%E1%BA%BF.jpg">Ảnh Thiên Mụ · Gurval Le Bouter</a></div>
+const mobileBanner = '/home-banner/banner-forest-mobile-v2.avif';
+const desktopBanner = '/home-banner/banner-forest-860-v2.avif 860w, /home-banner/banner-forest-1280-v2.avif 1280w, /home-banner/banner-forest-v2.avif 1671w';
+const bannerSizes = '(max-width: 1292px) calc(100vw - 72px), 1220px';
+const banner = `<section class="hero home-banner" data-home-banner>
+  <picture>
+    <source media="(max-width: 640px)" type="image/avif" srcset="${mobileBanner}">
+    <source media="(max-width: 640px)" srcset="/home-banner/banner-forest-mobile-v1.webp">
+    <source type="image/avif" srcset="${desktopBanner}" sizes="${bannerSizes}">
+    <img class="home-banner-forest" src="/home-banner/banner-forest-1280-v1.webp" srcset="/home-banner/banner-forest-860-v1.webp 860w, /home-banner/banner-forest-1280-v1.webp 1280w, /home-banner/banner-forest.webp 1671w" sizes="${bannerSizes}" width="1671" height="941" fetchpriority="high" alt="">
+  </picture>
+  <div class="home-banner-art" aria-hidden="true">
+    <img class="home-banner-statue" src="/home-banner/banner-statue.webp" srcset="/home-banner/banner-statue-270-v1.webp 270w, /home-banner/banner-statue-405-v1.webp 405w, /home-banner/banner-statue.webp 525w" sizes="(max-width: 640px) 240px, 365px" width="525" height="505" alt="">
+  </div>
+  <div class="hero-inner"><p class="eyebrow">Danh bạ chùa Việt Nam</p><h1>Tìm chùa<br class="home-banner-break"> Việt Nam</h1><p>Tra cứu địa chỉ và tìm hiểu về từng ngôi chùa.</p></div>
+  <button class="home-banner-motion" type="button" hidden>Tạm dừng hiệu ứng</button>
 </section>`;
 
 export const isDirectoryPath = path => /^\/(?:danh-sach\/?)?$/.test(path);
@@ -38,6 +49,11 @@ export function renderDirectoryShell(html, url, normalize) {
   </div>`;
   return html
     .replace(/<link rel="stylesheet" href="\/leaflet\.css">\s*|<script src="\/leaflet\.js" defer><\/script>\s*/g, '')
+    .replace('<link rel="stylesheet" href="/style.css">', home ?
+      `<link rel="stylesheet" href="/style.css">
+<link rel="preload" as="image" type="image/avif" href="${mobileBanner}" media="(max-width: 640px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" imagesrcset="${desktopBanner}" imagesizes="${bannerSizes}" media="(width > 640px)" fetchpriority="high">` : '$&')
+    .replace('</head>', home ? '<script type="module" src="/home-banner.js"></script>\n</head>' : '</head>')
     .replace(/(<main\b[^>]*>).*?(<\/main>)/s, (_, open, close) => open + content + close);
 }
 
@@ -63,11 +79,22 @@ export function directoryData(params, records, photos, normalize, isPublic) {
   const approximate = matches.length === 0 && ranked.length === 1 && ranked[0].score === 20;
   if (approximate) matches.push(available.find(t => t.id === ranked[0].id));
   const view = params.get('view');
-  const paginated = view === 'list';
+  const paginated = view === 'list' || view === 'home';
   const requestedOffset = Number(params.get('offset'));
   const offset = Number.isSafeInteger(requestedOffset) && requestedOffset > 0 ? requestedOffset : 0;
   const page = paginated ? matches.slice(offset, offset + 10) : matches;
   const pageIds = new Set(page.map(t => t.id));
+  const featured = [];
+  if (view === 'home' && offset === 0) {
+    const pool = matches.slice();
+    const limit = Math.min(pool.length, 18);
+    for (let i = 0; i < limit; i++) {
+      const draw = i + Math.floor(Math.random() * (pool.length - i));
+      [pool[i], pool[draw]] = [pool[draw], pool[i]];
+      featured.push(pool[i]);
+      pageIds.add(pool[i].id);
+    }
+  }
   const covers = new Map();
   for (const photo of photos) {
     if (pageIds.has(photo.temple) && isPublic(photo) && (!covers.has(photo.temple) || photo.cover)) {
@@ -82,7 +109,10 @@ export function directoryData(params, records, photos, normalize, isPublic) {
     });
     const total = matches.length;
     const response = { province, suggestions, temples, total, approximate, nextOffset: paginated && offset + page.length < total ? offset + page.length : null };
-    if (view === 'map') {
+    if (view === 'home' && offset === 0) {
+      response.featured = featured.map(({ id, name, province, ward }) => ({ id, name, province, ward, image: covers.get(id)?.url }));
+    }
+    if (view === 'map' || (view === 'home' && offset === 0)) {
       const retreats = published.filter(temple => /^tinh\s+that\b/.test(normalize(temple.name))).length;
       response.directoryCounts = { total: published.length, retreats };
     }

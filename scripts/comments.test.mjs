@@ -198,7 +198,9 @@ test('local admin and a guest can complete moderation using the Node server', { 
   assert.equal((await postJSON('admin/comments', { id: overviewId, status: 'approved' }, cookie)).status, 200);
   const markup = await (await fetch(overviewURL)).text();
   assert.match(markup, /Bình luận giới thiệu &lt;chùa&gt;/);
-  assert.doesNotMatch(markup, /Khách thử nghiệm|guest@example\.com/);
+  const [, renderedMain] = markup.match(/<main\b[^>]*>([\s\S]*?)<\/main>/);
+  assert.doesNotMatch(renderedMain, /Khách thử nghiệm/);
+  assert.doesNotMatch(markup, /guest@example\.com/);
   const overviewComment = (await (await fetch(detailURL)).json()).comments.find(item => item.id === overviewId);
   assert.equal(overviewComment?.kind, 'temples');
 

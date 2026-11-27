@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { isIP } from 'node:net';
 import { createHash, randomBytes, randomUUID, scryptSync, timingSafeEqual } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
+import { clearTempleCovers, contributionIndex, contributionsForUser } from './src/contribution-queries.mjs';
 import { readFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, extname } from 'node:path';
@@ -11,11 +12,18 @@ import { isDuplicateTemple, templeLocality, templeLocalityIndex, templeSuggestio
 import { legalPages } from './legal-pages.mjs';
 import { directoryData, isDirectoryPath, renderDirectoryShell } from './src/directory.mjs';
 import { isPageNavigation, notFoundResponse } from './src/not-found.mjs';
-import { greatCompassionArticle, greatCompassionMetadata, renderGreatCompassionArticle, renderScriptureLibrary, scriptureLibrary } from './src/scripture-library.mjs';
+import { greatCompassionArticle, renderGreatCompassionArticle, renderScriptureLibrary, renderScriptureArticle, scriptureArticleMetadata, scriptureArticleRoute, scriptureEntries, scriptureLibrary, prepareScripture, scriptureListingSQL, scriptureWriteSQL } from './src/scripture-library.mjs';
+import { practiceCatalog } from './src/practice.mjs';
+import { addPublicCanonical, canonicalTempleId, publicRedirectPath } from './src/public-routes.mjs';
+import { informationPage, informationRoute, informationListingSQL, informationWriteSQL, initialInformationArticle, informationEntries, prepareInformation, informationIndex, informationArticle } from './src/information.mjs';
+import { informationImagePrefix, informationImagePublishedSQL, informationMediaEntries, informationMediaSQL, informationPublicPhotosSQL, informationArticleSQL } from './src/information.mjs';
+import { informationImagePath } from './public/rich-editor-model.js';
 import { stayFields, validateStay } from './src/stays.mjs';
 import { canReplyToComment, commentAuthor, commentEmailTemplateId, limitGuestComments, notifyCommentApproval, validateCommentEmail } from './src/comment-notifications.mjs';
 import { defaultCommentEmail } from './public/comment-email.js';
-import { escapeHTML, renderTempleGuide, getTempleGuideMeta } from './public/temple-guide.js';
+import { withoutHeaderAccount } from './public/html.js';
+import { templeGuidesData } from './public/temple-guides-data.js';
+import { escapeHTML, renderTempleGuide, getTempleGuideMeta } from './public/temple-guide-renderer.js';
 import { selectTempleCover } from './public/temple-cover.js';
 import { renderTempleDetail, renderTempleOverview } from './public/temple-detail.js';
 import { renderNextTempleEvent, startOf } from './public/temple-events.js';
@@ -32,6 +40,8 @@ await mkdir(dataDir, { recursive: true });
 const db = new DatabaseSync(resolve(dataDir, 'directory.sqlite'));
 db.exec("PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS records (kind TEXT, id TEXT, body TEXT NOT NULL, PRIMARY KEY(kind,id)); CREATE TABLE IF NOT EXISTS images (id TEXT PRIMARY KEY, mime TEXT NOT NULL, bytes BLOB NOT NULL);");
 db.exec(templeLocalityIndex);
+db.exec(contributionIndex);
+db.exec("CREATE INDEX IF NOT EXISTS records_by_temple ON records (kind,json_extract(body,'$.temple'))");
 const get = (kind,id) => JSON.parse(db.prepare('SELECT body FROM records WHERE kind=? AND id=?').get(kind,id)?.body || 'null');
 const all = kind => db.prepare('SELECT body FROM records WHERE kind=? ORDER BY rowid').all(kind).map(record => JSON.parse(record.body));
 const put = (kind,item) => db.prepare('INSERT INTO records VALUES (?,?,?) ON CONFLICT(kind,id) DO UPDATE SET body=excluded.body').run(kind,item.id,JSON.stringify(item));
@@ -154,14 +164,14 @@ const imageMime = bytes => {
   return null;
 };
 const imageId = url => /^\/anh\/([a-f0-9-]{36})$/.exec(url || '')?.[1];
-function saveImage(encoded) {
+function saveImage(encoded, prefix = '') {
   if (typeof encoded !== 'string' || encoded.length>5_592_408 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) fail('Ảnh tải lên phải nhỏ hơn hoặc bằng 4 MB.');
   const bytes=Buffer.from(encoded,'base64');
   const mime=imageMime(bytes);
   if (!mime || bytes.length>4*1024*1024) fail('Chọn tệp JPG, PNG hoặc WebP hợp lệ, tối đa 4 MB.');
   const id=randomUUID();
-  db.prepare('INSERT INTO images VALUES (?,?,?)').run(id,mime,bytes);
-  return '/anh/'+id;
+  db.prepare('INSERT INTO images VALUES (?,?,?)').run(prefix + id,mime,bytes);
+  return (prefix ? '/anh-thong-tin/' : '/anh/')+id;
 }
 function saveContent(kind,input) {
   const item = Object.fromEntries(contentFields[kind].map(f => [f,f==='affiliateUrl'?String(input[f]??'').trim():clean(input[f],f==='body'?14000:700)]));
@@ -181,7 +191,7 @@ function saveContent(kind,input) {
     if (previousImage && old.url!==item.url) db.prepare('DELETE FROM images WHERE id=?').run(previousImage);
     safeLink(item.license);
     item.cover = item.cover === 'true';
-    if (item.cover && isPublic(item)) for (const photo of all('photos').filter(p=>p.id!==old?.id && p.temple===item.temple && p.cover && isPublic(p))) put('photos',{...photo,cover:false,revision:(photo.revision ?? 0)+1});
+    if (item.cover && isPublic(item)) db.prepare(clearTempleCovers).run(item.temple,old?.id || '');
   } else if (kind==='stays') validateStay(item,fail);
   else needed(item.body,'Nhập nội dung.');
   if (kind === 'events') {
@@ -286,24 +296,27 @@ async function api(req,res,url) {
     }
     if (section==='contributions') {
       if (!user) fail('Đăng nhập để xem đóng góp.',401);
-      return ['suggestions','comments'].flatMap(kind=>all(kind).filter(item=>item.userId===user.id).map(item=>({
-        kind,temple:item.temple,name:get('temples',item.temple)?.name,label:item.field || get(item.kind,item.target)?.title,
-        text:item.text ?? item.value,status:item.status,note:item.note,created:item.created
-      }))).sort((a,b)=>b.created.localeCompare(a.created));
+      return db.prepare(contributionsForUser).all(user.id).map(({kind,body,name,title})=>{
+        const item=JSON.parse(body);
+        return {kind,temple:item.temple,name:name ?? undefined,label:item.field || title || undefined,
+          text:item.text ?? item.value,status:item.status,note:item.note,created:item.created};
+      });
     }
     if (section==='temples') {
       if (id) {
         const temple = get('temples',id);
         if (!isPublic(temple)) fail('Không tìm thấy chùa.',404);
-        const data = Object.fromEntries(Object.keys(contentFields).map(kind=>[kind,all(kind).filter(r=>r.temple===id && isPublic(r))]));
-        const targets={temples:new Set([id]),posts:new Set(data.posts.map(item=>item.id)),photos:new Set(data.photos.map(item=>item.id))};
-        const comments = all('comments').filter(c=>c.temple===id && c.status==='approved' && targets[c.kind]?.has(c.target)).map(({id,target,kind,text,author,created,parentId})=>({id,target,kind,text,author,created,parentId}));
-        return {temple:{...temple,...templeLocality(temple,normalize)},...data,comments};
+        return templePageData(temple);
       }
     }
     if (section==='admin') {
       requireAdmin(user);
       if (id==='email-template') return get('settings',commentEmailTemplateId)?.template ?? defaultCommentEmail;
+      if (id==='scriptures' && !action) return scriptureEntries(all('scriptures'));
+      if (id==='information' && !action) return informationEntries(all('information').reverse());
+      if (id==='information' && action==='media') {
+        return informationMediaEntries(db.prepare(informationMediaSQL).all(),db.prepare(informationPublicPhotosSQL).all());
+      }
       if (!['temples','suggestions','comments',...Object.keys(contentFields)].includes(id)) fail('Không tìm thấy mục quản trị.',404);
       return all(id).map(item=>{
         if (id==='temples') return {...item,...templeLocality(item,normalize)};
@@ -315,7 +328,7 @@ async function api(req,res,url) {
   }
   if (req.method==='POST') {
     if (req.headers.origin && (publicMode ? req.headers.origin!==origin : req.headers.origin!=='http://'+req.headers.host && req.headers.origin!=='https://'+req.headers.host)) fail('Nguồn yêu cầu không hợp lệ.',403);
-    const photoUpload=section==='admin' && id==='photos';
+    const photoUpload=section==='admin' && (id==='photos' || (id==='information' && action==='image'));
     if (section==='admin') requireAdmin(user);
     const input = await readJSON(req,photoUpload?6_000_000:undefined);
     if (section==='account') {
@@ -356,6 +369,29 @@ async function api(req,res,url) {
       return {id,status};
     }
     if (section==='admin') {
+      if (id==='information' && action==='image') return transaction(()=>{
+        const url=saveImage(input.upload,informationImagePrefix);
+        put('information-media',{id:url,url,name:clean(input.name,180)});
+        return {url};
+      });
+      if (id==='information' && !action) {
+        return transaction(() => {
+          const previous = typeof input.id === 'string' ? get('information', input.id) : null;
+          const item = prepareInformation(input, previous, fail);
+          const saved = db.prepare(informationWriteSQL).run(item.slug, item.id, JSON.stringify(item), previous?.revision ?? 0);
+          if (!saved.changes) fail('Đường dẫn đã được sử dụng hoặc bài viết vừa thay đổi. Hãy kiểm tra lại trước khi lưu.',409);
+          return informationEntries([item])[0];
+        });
+      }
+      if (id==='scriptures' && !action) {
+        return transaction(() => {
+          const previous = typeof input.id === 'string' ? get('scriptures', input.id) : null;
+          const item = prepareScripture(input, previous, slug, fail);
+          const saved = db.prepare(scriptureWriteSQL).run(item.id, JSON.stringify(item), previous?.revision ?? 0);
+          if (!saved.changes) fail('Bài kinh vừa được thay đổi. Hãy tải lại danh sách trước khi sửa.', 409);
+          return scriptureEntries([item]).find(entry => entry.id === item.id);
+        });
+      }
       if (id==='email-template') {
         const template = validateCommentEmail(input,fail);
         put('settings',{id:commentEmailTemplateId,template});
@@ -385,7 +421,7 @@ async function api(req,res,url) {
   fail('Không tìm thấy đường dẫn.',404);
 }
 
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.txt':'text/plain; charset=utf-8','.json':'application/json'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.avif':'image/avif','.txt':'text/plain; charset=utf-8','.json':'application/json','.woff2':'font/woff2'};
 function describePage(html,title,description) {
   return html.replace(/<title>.*?<\/title>/,()=>'<title>'+escapeHTML(title)+' | Chùa Việt</title>')
     .replace(/name="description" content="[^"]*"/,()=> 'name="description" content="'+escapeHTML(description)+'"');
@@ -411,19 +447,25 @@ function articleHead({title,description,canonical,image,schema}) {
     (image?'<meta property="og:image" content="'+escapeHTML(image)+'">':'')+
     '<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>';
 }
-function renderGuidePage(html,temple) {
-  const guide=renderTempleGuide(temple);
-  const posts=publicPosts(temple);
-  const events=all('events').filter(item=>item.temple===temple.id && isPublic(item)).sort((a,b)=>startOf(a)-startOf(b));
-  const photo=selectTempleCover(all('photos').filter(item=>item.temple===temple.id && isPublic(item)));
-  const stays=all('stays').filter(item=>item.temple===temple.id && isPublic(item));
-  const comments=all('comments').filter(item=>item.temple===temple.id && item.kind==='temples' && item.status==='approved');
-  const article=renderTempleDetail({temple,cover:photo,overview:renderTempleOverview(temple,guide,stays,[],comments),nextEvent:renderNextTempleEvent(events),fallbackPosts:posts.length?renderPostCards(temple,posts):''});
+function templePageData(temple) {
+  const id = temple.id;
+  const data = Object.fromEntries(Object.keys(contentFields).map(kind=>[kind,all(kind).filter(r=>r.temple===id && isPublic(r))]));
+  const targets={temples:new Set([id]),posts:new Set(data.posts.map(item=>item.id)),photos:new Set(data.photos.map(item=>item.id))};
+  const comments = all('comments').filter(c=>c.temple===id && c.status==='approved' && targets[c.kind]?.has(c.target)).map(({id,target,kind,text,author,created,parentId})=>({id,target,kind,text,author,created,parentId}));
+  return {temple:{...temple,...templeLocality(temple,normalize)},...data,comments,guide:get('guides',id) ?? templeGuidesData[id] ?? null};
+}
+
+function renderGuidePage(html,data) {
+  const {temple,posts,events,photos,stays,comments}=data;
+  const guide=renderTempleGuide(temple,'',photos,data.guide);
+  const sortedEvents=[...events].sort((a,b)=>startOf(a)-startOf(b));
+  const photo=selectTempleCover(photos);
+  const article=renderTempleDetail({temple,cover:photo,overview:renderTempleOverview(temple,guide,stays,photos,comments,data.guide),nextEvent:renderNextTempleEvent(sortedEvents),fallbackPosts:posts.length?renderPostCards(temple,posts,comments):''});
   if (!guide) {
     const described=describePage(html,temple.name,(temple.description || [temple.address || temple.ward,temple.province].filter(Boolean).join(', ')).slice(0,160));
     return replaceMain(described,article);
   }
-  const {title,description,modified}=getTempleGuideMeta(temple);
+  const {title,description,modified}=getTempleGuideMeta(temple,data.guide);
   const origin=publicOrigin();
   const canonical=origin?origin+'/chua/'+temple.id:undefined;
   const image=origin && photo?new URL(photo.url,origin).href:undefined;
@@ -494,6 +536,39 @@ const server = createServer(async (req,res)=>{
     res.setHeader('X-Content-Type-Options','nosniff');
     res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
     res.setHeader('X-Frame-Options','SAMEORIGIN');
+    const redirectPath = ['GET', 'HEAD'].includes(req.method) && publicRedirectPath(url.pathname);
+    if (redirectPath) {
+      res.writeHead(301, { Location: redirectPath + url.search }).end();
+      return;
+    }
+    if (/^\/tu-tap\/index(?:\.html)?$/.test(url.pathname)) {
+      res.writeHead(307, { Location: '/tu-tap/' + url.search }).end();
+      return;
+    }
+    if (url.pathname === '/api/tu-tap/bai-tung') {
+      if (!['GET', 'HEAD'].includes(req.method)) {
+        res.writeHead(405, { Allow: 'GET, HEAD' }).end();
+        return;
+      }
+      const catalog = await practiceCatalog(() => get('practice', 'scriptures'));
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.end(req.method === 'HEAD' ? undefined : JSON.stringify(catalog));
+      return;
+    }
+    const practiceFile = url.pathname === '/tu-tap/' ? 'index.html'
+      : /^\/tu-tap\/(?:am-thanh\/)?([a-z-]+(?:-v1)?\.(?:js|css|mp3|webp))$/.exec(url.pathname)?.[1];
+    if (practiceFile) {
+      if (!['GET', 'HEAD'].includes(req.method)) {
+        res.writeHead(405, { Allow: 'GET, HEAD' }).end();
+        return;
+      }
+      const type = extname(practiceFile);
+      const bytes = await readFile(resolve(root, 'public', 'tu-tap', practiceFile))
+        .catch(() => fail('Không tìm thấy tệp.', 404));
+      res.setHeader('Content-Type', type === '.mp3' ? 'audio/mpeg' : mime[type]);
+      res.end(req.method === 'HEAD' ? undefined : bytes);
+      return;
+    }
     if (url.pathname.startsWith('/api/')) {
       res.setHeader('Content-Type','application/json; charset=utf-8');
       res.setHeader('Cache-Control','no-store');
@@ -501,6 +576,17 @@ const server = createServer(async (req,res)=>{
       return;
     }
     if (!['GET','HEAD'].includes(req.method)) fail('Phương thức không hỗ trợ.',405);
+    const informationImage=informationImagePath.exec(url.pathname);
+    if (informationImage) {
+      const visible = db.prepare(informationImagePublishedSQL).get(url.pathname);
+      if (!visible && session(req).user?.role!=='admin') fail('Không tìm thấy ảnh.',404);
+      const image=db.prepare('SELECT mime,bytes FROM images WHERE id=?').get(informationImagePrefix + informationImage[1]);
+      if (!image) fail('Không tìm thấy ảnh.',404);
+      res.setHeader('Content-Type',image.mime);
+      res.setHeader('Cache-Control', visible?'no-cache':'private, no-store');
+      res.end(req.method==='HEAD'?undefined:image.bytes);
+      return;
+    }
     const asset=imageId(url.pathname);
     if (asset) {
       const photo=all('photos').find(p=>p.url===url.pathname);
@@ -513,51 +599,97 @@ const server = createServer(async (req,res)=>{
     }
     const legal=Object.hasOwn(legalPages,url.pathname.replace(/\/$/,'')) && legalPages[url.pathname.replace(/\/$/,'')];
     const scripturePage=url.pathname.replace(/\/$/,'')===scriptureLibrary.path;
-    const scriptureArticle=url.pathname.replace(/\/$/,'')===greatCompassionArticle.path;
-    if (scriptureArticle && url.pathname.endsWith('/')) {
-      res.writeHead(301,{Location:greatCompassionArticle.path+url.search}).end();
-      return;
-    }
+    const scriptureArticle=scriptureArticleRoute.exec(url.pathname);
+    const information=informationRoute.exec(url.pathname);
     const articleRoute=/^\/chua\/([a-z0-9-]+)\/bai-viet\/([a-z0-9-]+)\/?$/.exec(url.pathname);
-    const page = legal || scripturePage || scriptureArticle || articleRoute || /^\/(?:$|danh-sach\/?$|quan-tri\/?$|tai-khoan\/?$|chua\/[a-z0-9-]+\/?$)/.test(url.pathname);
+    const page = legal || scripturePage || scriptureArticle || information || articleRoute || /^\/(?:$|danh-sach\/?$|quan-tri\/?$|tai-khoan\/?$|chua\/[a-z0-9-]+\/?$)/.test(url.pathname);
     const file = page ? 'index.html' : decodeURIComponent(url.pathname.slice(1));
     const optimizedImage=/^temple-images\/[\w.-]+\.[a-f0-9]{16}\.webp$/.test(file);
-    if ((!optimizedImage && !/^[\w.-]+$/.test(file)) || !mime[extname(file)]) fail('Không tìm thấy tệp.',404);
+    const bundledAsset = /^(?:home-banner\/(?:gpu\.js|banner-(?:forest|statue)(?:-[a-z0-9]+)*\.(?:avif|webp))|vendor\/three\/three\.(?:core|module)\.min\.js|fonts\/[\w-]+\.woff2)$/.test(file);
+    if ((!optimizedImage && !bundledAsset && !/^[\w.-]+$/.test(file)) || !mime[extname(file)]) fail('Không tìm thấy tệp.',404);
     let bytes = await readFile(resolve(root,'public',file)).catch(()=>fail('Không tìm thấy tệp.',404));
+    let canonicalPath;
     if (isDirectoryPath(url.pathname)) bytes=renderDirectoryShell(bytes.toString(),url,normalize);
-    else if (scripturePage) bytes=replaceMain(describePage(bytes.toString(),scriptureLibrary.title,scriptureLibrary.description),renderScriptureLibrary());
+    else if (information) {
+      const [, id] = information;
+      if (id) {
+        const row = db.prepare(informationArticleSQL).get(id);
+        const item = row ? JSON.parse(row.body) : initialInformationArticle(id);
+        if (item?.visibility !== 'published') return await sendNotFound(req, res);
+        const article = informationArticle(item);
+        if (url.pathname !== article.path) {
+          res.writeHead(301,{Location:article.path + url.search,'Cache-Control':'no-store'}).end();
+          return;
+        }
+        bytes=replaceMain(describePage(bytes.toString(),article.title,article.description),article.content);
+        bytes=bytes.replace('</head>',()=>scriptureArticleMetadata(origin, article)+'</head>');
+      } else {
+        const records = db.prepare(informationListingSQL).all().map(row => JSON.parse(row.body));
+        const index = informationIndex(records, url.searchParams.get('trang'));
+        if (!index) return await sendNotFound(req, res);
+        canonicalPath = index.href;
+        bytes=replaceMain(describePage(bytes.toString(),index.title,informationPage.description),index.content);
+      }
+      bytes=bytes.replace('<a href="/thong-tin">', '<a href="/thong-tin" aria-current="'+(id?'true':'page')+'">');
+      res.setHeader('Cache-Control','no-cache');
+    }
+    else if (scripturePage) {
+      const records = db.prepare(scriptureListingSQL).all().map(row => JSON.parse(row.body));
+      bytes=replaceMain(describePage(bytes.toString(),scriptureLibrary.title,scriptureLibrary.description),renderScriptureLibrary(records));
+      res.setHeader('Cache-Control','no-cache');
+    }
     else if (scriptureArticle) {
-      bytes=replaceMain(describePage(bytes.toString(),greatCompassionArticle.title,greatCompassionArticle.description),renderGreatCompassionArticle());
-      bytes=bytes.replace('</head>',()=>greatCompassionMetadata(origin)+'</head>');
+      const [, id] = scriptureArticle;
+      if (url.pathname === greatCompassionArticle.path) {
+        bytes=replaceMain(describePage(bytes.toString(),greatCompassionArticle.title,greatCompassionArticle.description),renderGreatCompassionArticle());
+        bytes=bytes.replace('</head>',()=>scriptureArticleMetadata(origin, greatCompassionArticle)+'</head>');
+      } else {
+        const item = get('scriptures', id);
+        if (item?.visibility !== 'published' || !item.body) return await sendNotFound(req, res);
+        const path = scriptureLibrary.path + '/' + item.id;
+        if (url.pathname !== path) {
+          res.writeHead(301,{Location:path + url.search}).end();
+          return;
+        }
+        const description = item.summary || item.body.slice(0, 160).replace(/\s+/g, ' ');
+        bytes=replaceMain(describePage(bytes.toString(),item.title,description),renderScriptureArticle(item));
+        bytes=bytes.replace('</head>',()=>scriptureArticleMetadata(origin, {...item,path,description})+'</head>');
+      }
+      res.setHeader('Cache-Control','no-cache');
     }
     else if (legal) bytes=renderLegalPage(bytes.toString(),legal);
     else if (articleRoute) {
-      const [,templeId,postId]=articleRoute;
-      if (templeId==='thien-hau-binh-duong') {
-        res.writeHead(301,{Location:postPath('mieu-ba-thien-hau-binh-duong',postId)+url.search}).end();
-        return;
-      }
+      const [,requestedId,postId]=articleRoute;
+      const templeId=canonicalTempleId(requestedId);
       const temple=get('temples',templeId);
       const post=get('posts',postId);
       if (!isPublic(temple) || !isPublic(post) || post.temple!==templeId) {
         return await sendNotFound(req, res);
-      } else if (url.pathname.endsWith('/')) {
+      } else if (templeId!==requestedId || url.pathname.endsWith('/')) {
         res.writeHead(301,{Location:postPath(templeId,postId)+url.search}).end();
         return;
       } else bytes=renderArticlePage(bytes.toString(),temple,post);
     }
     else if (page) {
-      const templeId=/^\/chua\/([a-z0-9-]+)/.exec(url.pathname)?.[1];
-      if (templeId) {
-        if (templeId==='thien-hau-binh-duong') {
-          res.writeHead(301,{Location:'/chua/mieu-ba-thien-hau-binh-duong'+url.search}).end();
-          return;
-        }
+      const requestedId=/^\/chua\/([a-z0-9-]+)/.exec(url.pathname)?.[1];
+      if (requestedId) {
+        const templeId=canonicalTempleId(requestedId);
         const temple=get('temples',templeId);
         if (!isPublic(temple)) return await sendNotFound(req, res);
-        bytes=renderGuidePage(bytes.toString(),{...temple,...templeLocality(temple,normalize)});
-      } else if (/^\/(?:quan-tri|tai-khoan)/.test(url.pathname)) res.setHeader('X-Robots-Tag','noindex');
+        if (templeId!==requestedId || url.pathname.endsWith('/')) {
+          res.writeHead(301,{Location:'/chua/'+templeId+url.search}).end();
+          return;
+        }
+        const data=templePageData(temple);
+        const initialData=JSON.stringify(data).replace(/</g,'\\u003c');
+        bytes=renderGuidePage(bytes.toString(),data).replace('</body>',()=>
+          '<script type="application/json" id="temple-data">'+initialData+'</script></body>');
+      } else if (/^\/(?:quan-tri|tai-khoan)/.test(url.pathname)) {
+        res.setHeader('X-Robots-Tag','noindex');
+        if (/^\/quan-tri\/?$/.test(url.pathname)) bytes=withoutHeaderAccount(bytes.toString());
+      }
     }
+    if (page) bytes=addPublicCanonical(bytes.toString(),url.pathname,origin,canonicalPath);
     res.setHeader('Content-Type',mime[extname(file)]);
     if (optimizedImage) res.setHeader('Cache-Control','public, max-age=31536000, immutable');
     res.end(req.method==='HEAD'?undefined:bytes);

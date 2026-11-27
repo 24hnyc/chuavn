@@ -5,3 +5,5 @@ export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, chara
   '"': '&quot;',
   "'": '&#39;'
 }[character]));
+
+export const withoutHeaderAccount = html => html.replace(/<a\b[^>]*\bid="account"[^>]*>[^<]*<\/a>/, '');

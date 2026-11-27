@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lần chuỗi, niệm Phật, gõ chuông mõ, tụng kinh và thiền định cùng Chùa Việt. Nhật ký tu tập được lưu trên thiết bị của bạn.">
+  <meta name="theme-color" content="#f7f5ed">
+  <title>Tu tập Phật giáo | Chùa Việt</title>
+  <link rel="canonical" href="https://chuavn.top/tu-tap/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/tu-tap/practice.css">
+  <script type="module" src="/tu-tap/practice.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <header class="site-header"><div class="shell topbar">
+    <a href="/" aria-label="Chùa Việt · Trang chủ"><img src="/logo-ngang.png" alt="Chùa Việt" height="34"></a>
+    <nav aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/danh-sach">Danh sách chùa</a><a href="/tu-tap/" aria-current="page">Tu tập</a></nav>
+  </div></header>
+  <main class="shell" id="main">
+    <header class="hero">
+      <h1>Tu tập Phật giáo</h1>
+      <p>Chọn một thực hành cho thời khóa hôm nay.</p>
+    </header>
+    <noscript><p>Vui lòng bật JavaScript để dùng các công cụ tu tập.</p></noscript>
+    <p id="storage-warning" class="warning" role="status" hidden>Trình duyệt không cho phép lưu dữ liệu. Tiến độ và nhật ký có thể mất khi rời trang.</p>
+    <div class="workspace">
+      <nav class="practice-nav" id="cac-muc" aria-label="Chọn thực hành">
+        <a href="#lan-chuoi" aria-current="location"><span class="icon beads" aria-hidden="true"></span>Lần chuỗi</a>
+        <a href="#niem-phat"><span class="icon" aria-hidden="true">♫</span>Niệm Phật</a>
+        <a href="#chuong-mo"><span class="icon" aria-hidden="true">♢</span>Chuông mõ</a>
+        <a href="#tung-kinh"><span class="icon" aria-hidden="true">▤</span>Tụng kinh</a>
+        <a href="#thien-dinh"><span class="icon" aria-hidden="true">◷</span>Thiền định</a>
+        <a href="#nhat-ky"><span class="icon" aria-hidden="true">≡</span>Nhật ký tu tập</a>
+      </nav>
+      <section id="lan-chuoi" class="panel" aria-labelledby="mala-title">
+        <header class="mala-header">
+          <div class="mala-toolbar">
+            <a id="mala-exit" class="mala-exit" href="#cac-muc"><span aria-hidden="true">‹</span> Các mục</a>
+            <h2 id="mala-title" tabindex="-1">Lần chuỗi</h2>
+            <div class="mala-audio">
+              <label class="mala-sound"><input type="checkbox" id="mala-sound" checked> Tiếng hạt</label>
+              <button type="button" id="mala-volume-toggle" class="mala-volume-toggle" aria-label="Chỉnh âm lượng tiếng hạt" aria-expanded="false" aria-controls="mala-volume-panel"><span aria-hidden="true">🔊</span></button>
+            </div>
+            <div id="mala-volume-panel" class="mala-volume-panel" hidden>
+              <label for="mala-volume">Âm lượng tiếng hạt</label>
+              <output for="mala-volume" id="mala-volume-value">50%</output>
+              <input type="range" id="mala-volume" min="0" max="100" step="5" value="50">
+            </div>
+          </div>
+          <div class="mala-status">
+            <p id="mala-result" class="mala-count" aria-live="polite">0 / 108 hạt · 0 vòng</p>
+            <button type="button" id="mala-fullscreen" class="mala-fullscreen" aria-label="Toàn màn hình" aria-pressed="false">Toàn màn hình</button>
+          </div>
+        </header>
+        <button id="bead" class="mala-stage" type="button" aria-label="Đếm thêm một hạt" aria-describedby="mala-instruction">
+          <span class="mala-strand" aria-hidden="true">
+            <span class="mala-bead"></span><span class="mala-bead"></span>
+            <span class="mala-bead"></span><span class="mala-bead"></span><span class="mala-bead"></span>
+            <span class="mala-bead"></span><span class="mala-bead"></span>
+            <span class="mala-bead"></span><span class="mala-bead"></span>
+          </span>
+          <span id="mala-instruction" class="mala-instruction">Chạm hoặc vuốt dọc dây hạt</span>
+        </button>
+        <div class="controls mala-controls">
+          <label>Hạt mỗi vòng <select id="mala-goal"><option>27</option><option>54</option><option selected>108</option></select></label>
+          <button type="button" id="mala-reset">Đặt lại</button>
+        </div>
+      </section>
+      <section id="niem-phat" class="panel" aria-labelledby="chant-title" hidden>
+        <h2 id="chant-title" tabindex="-1">Niệm Phật</h2>
+        <p>Chọn câu niệm để nghe lặp và niệm theo.</p>
+        <div class="controls">
+          <label>Câu niệm <select id="chant-choice">
+            <option value="a-di-da">Nam mô A Di Đà Phật</option>
+            <option value="quan-the-am">Nam mô Quán Thế Âm Bồ Tát</option>
+            <option value="bon-su">Nam mô Bổn Sư Thích Ca Mâu Ni Phật</option>
+          </select></label>
+          <label>Khoảng nghỉ <select id="chant-gap"><option value="1200">Ngắn</option><option value="2200" selected>Vừa</option><option value="3500">Dài</option></select></label>
+        </div>
+        <p id="chant-words" class="chant-words"></p>
+        <p id="chant-reps" class="readout" aria-live="off"></p>
+        <div class="controls">
+          <button type="button" class="primary" id="chant-toggle">Phát câu niệm</button>
+          <button type="button" id="chant-save">Lưu và kết thúc</button>
+          <button type="button" id="chant-count">Tự niệm +1</button>
+        </div>
+        <p class="feedback" id="chant-status" role="status">Âm thanh dùng giọng tổng hợp tiếng Việt.</p>
+        <details><summary>Nguồn giọng đọc</summary><p>Âm thanh tổng hợp bằng Piper, giọng vi_VN-vais1000. Dữ liệu VAIS 1000 theo giấy phép <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD">Thông tin mô hình giọng đọc</a></p></details>
+      </section>
+      <section id="chuong-mo" class="panel" aria-labelledby="sound-title" hidden>
+        <h2 id="sound-title" tabindex="-1">Chuông mõ</h2>
+        <p>Chạm để gõ, hoặc đặt nhịp mõ đều cho thời khóa.</p>
+        <button type="button" id="wood" class="wood-stage">
+          <span id="wood-model" class="wood-model" aria-hidden="true">
+            <img src="/tu-tap/wood-reference.webp" alt="" width="850" height="567" loading="lazy">
+          </span>
+          <span class="wood-action">Gõ mõ</span>
+        </button>
+        <div class="controls sound-controls">
+          <div class="wood-tempo">
+            <div class="wood-tempo-heading">
+              <label for="wood-tempo">Nhịp mõ</label>
+              <span id="wood-tempo-value" aria-hidden="true">100 nhịp/phút</span>
+            </div>
+            <input type="range" id="wood-tempo" min="1" max="120" step="1" value="100">
+          </div>
+          <button type="button" class="primary" id="wood-auto">Bật nhịp mõ</button>
+          <button type="button" id="bell">Gõ chuông</button>
+        </div>
+        <p class="feedback" id="sound-status" role="status"></p>
+      </section>
+      <section id="tung-kinh" class="panel" aria-labelledby="sutra-title" hidden>
+        <h2 id="sutra-title" tabindex="-1">Tụng kinh</h2>
+        <p>Đọc theo từng câu và ghi lại mỗi lượt tụng hoàn tất.</p>
+        <p class="feedback" id="sutra-status" role="status"></p>
+        <button type="button" id="sutra-retry" hidden>Thử tải lại bài tụng</button>
+        <div id="sutra-body" hidden>
+          <div class="controls">
+            <label>Bài tụng <select id="sutra-choice"></select></label>
+            <label>Cỡ chữ <select id="sutra-size"><option value="normal">Vừa</option><option value="large">Lớn</option></select></label>
+          </div>
+          <div class="reading">
+            <p id="sutra-opening"></p>
+            <p id="sutra-verse" class="chant-words" aria-live="polite"></p>
+            <p id="sutra-position" class="readout"></p>
+          </div>
+          <div class="controls spread">
+            <button type="button" id="sutra-prev">Câu trước</button>
+            <button type="button" class="primary" id="sutra-next">Câu tiếp</button>
+          </div>
+          <details id="sutra-full"><summary>Đọc toàn bài</summary><ol id="sutra-verses"></ol></details>
+          <p class="source-links"><a id="sutra-article" hidden>Giới thiệu và hướng dẫn tụng</a><a id="sutra-source" hidden>Đối chiếu bản tụng</a></p>
+        </div>
+      </section>
+      <section id="thien-dinh" class="panel" aria-labelledby="timer-title" hidden>
+        <h2 id="timer-title" tabindex="-1">Thiền định</h2>
+        <p>Ngồi thoải mái, thả lỏng vai và theo dõi hơi thở tự nhiên.</p>
+        <div class="clock" id="timer-clock" role="timer" aria-label="Thời gian thiền còn lại">05:00</div>
+        <p id="timer-status" class="feedback" role="status"></p>
+        <div class="controls">
+          <label>Thời lượng <select id="timer-duration"><option value="1">1 phút</option><option value="3">3 phút</option><option value="5" selected>5 phút</option><option value="10">10 phút</option><option value="15">15 phút</option><option value="20">20 phút</option><option value="30">30 phút</option><option value="45">45 phút</option></select></label>
+          <label class="check"><input type="checkbox" id="timer-bell" checked> Chuông khi kết thúc</label>
+        </div>
+        <div class="controls">
+          <button type="button" class="primary" id="timer-toggle">Bắt đầu thiền</button>
+          <button type="button" id="timer-reset">Đặt lại</button>
+        </div>
+        <p class="feedback">Giữ trang mở để nghe chuông kết thúc.</p>
+      </section>
+      <section id="nhat-ky" class="panel" aria-labelledby="journal-title" hidden>
+        <h2 id="journal-title" tabindex="-1">Nhật ký tu tập</h2>
+        <p>Các thời khóa đã lưu và ghi chú của bạn trên thiết bị này.</p>
+        <form id="journal-form" class="note-form">
+          <label for="journal-note">Ghi chú hôm nay</label>
+          <textarea id="journal-note" rows="3" maxlength="1000" required></textarea>
+          <button class="primary" type="submit">Lưu ghi chú</button>
+        </form>
+        <p id="journal-status" class="feedback" role="status"></p>
+        <div class="journal-head">
+          <h3>Lịch sử tu tập</h3>
+          <button type="button" id="journal-export">Tải nhật ký</button>
+        </div>
+        <p id="journal-empty">Chưa có hoạt động được lưu.</p>
+        <ul class="journal-list" id="journal-list"></ul>
+        <button type="button" id="journal-more" hidden>Xem thêm</button>
+      </section>
+    </div>
+  </main>
+  <footer class="shell footer"><a href="/">Chùa Việt</a><nav aria-label="Liên kết cuối trang"><a href="/kinh-phat">Thư viện kinh</a><a href="/chinh-sach">Chính sách bảo mật</a></nav></footer>
+</body>
+</html>

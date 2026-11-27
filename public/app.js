@@ -1,9 +1,12 @@
 
 import {escapeHTML as E} from './html.js';
-import {renderPhotoCredit as credit,selectTempleCover,templeThumbnailUrl} from './temple-cover.js';
+import {featuredImage,renderPhotoCredit as credit,selectTempleCover,templeThumbnailUrl} from './temple-cover.js';
 import {startOf,endOf,eventStatus,eventDate,eventClock,renderNextTempleEvent} from './temple-events.js';
 import {commentEmailLimits,commentEmailText} from './comment-email.js';
 import {readCommentGuest,rememberCommentGuest} from './comment-guest.js';
+import {renderSourceLink as link} from './source-links.js';
+import {scriptureTraditions} from './scripture-traditions.js';
+import {informationCategories,informationSlug} from './information-categories.js';
 
 const app = document.querySelector('#app');
 const modal = document.querySelector('#modal');
@@ -18,10 +21,10 @@ window.addEventListener('keydown', event => {
 const query = new URLSearchParams(location.search);
 const path = location.pathname.replace(/\/$/,'') || '/';
 const legalPage = path==='/dieu-khoan' || path==='/chinh-sach';
-const scripturePage = path==='/kinh-phat' || path==='/kinh-phat/chu-dai-bi';
+const scripturePage = path==='/kinh-phat' || path.startsWith('/kinh-phat/');
+const informationPage = path==='/thong-tin' || path.startsWith('/thong-tin/');
 const articlePage = /^\/chua\/[a-z0-9-]+\/bai-viet\/[a-z0-9-]+$/.test(path);
 const templePath = id => '/chua/'+encodeURIComponent(id);
-const link = (url,label) => url ? '<a class="text-link" target="_blank" rel="noopener noreferrer" href="'+E(url)+'">'+E(label)+'</a>' : '';
 const muted = value => '<p class="empty">'+E(value)+'</p>';
 const fold = value => String(value??'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/g,'d');
 const visibilityLabels={draft:'Bản nháp',published:'Công khai',archived:'Đã ẩn'};
@@ -30,12 +33,16 @@ const fieldNames = {
   name:'Tên chùa',province:'Tỉnh/thành',wardCode:'Xã/phường',address:'Địa chỉ',aliases:'Tên thường gọi',lat:'Vĩ độ',lng:'Kinh độ',description:'Giới thiệu',founded:'Năm thành lập',hours:'Giờ mở cửa',source:'URL nguồn thông tin',abbot:'Trụ trì',area:'Diện tích',features:'Đặc điểm',verified:'Ngày xác minh',
   areaSource:'URL nguồn diện tích',
   timeNote:'Ghi chú giờ tổ chức',image:'Đường dẫn ảnh bìa',
+  tradition:'Truyền thống',collection:'Bộ kinh hoặc thể loại',code:'Mã kinh',translator:'Dịch giả',summary:'Tóm tắt',
+  author:'Tác giả',sources:'Nguồn tham khảo (mỗi URL một dòng)',
   temple:'Chùa',title:'Tiêu đề',body:'Nội dung',start:'Bắt đầu',end:'Kết thúc',allDay:'Chỉ có ngày',lunar:'Ngày âm lịch',venue:'Địa điểm',category:'Loại bài viết',speaker:'Người phát biểu',date:'Ngày đăng hoặc phát biểu',url:'URL ảnh HTTPS',credit:'Tác giả ảnh',license:'URL giấy phép',cover:'Dùng làm ảnh đại diện'
 };
 const fields = {
   temples:['name','province','wardCode','address','aliases','abbot','area','areaSource','founded','hours','lat','lng','description','features','source','verified'],
   events:['temple','title','allDay','start','end','timeNote','lunar','venue','body','source'],
   posts:['temple','title','category','speaker','date','image','body','source'],
+  scriptures:['title','tradition','collection','code','translator','image','summary','body','source'],
+  information:['title','category','author','image','summary','body','sources'],
   photos:['temple','title','url','credit','source','license','cover'],
   stays:['temple','title','stayAddress','lat','lng','stayOrder','affiliateUrl']
 };
@@ -71,6 +78,112 @@ function input(name,value='',type='text',required=false,label=fieldNames[name]) 
 const textarea = (name,label,value='',required=false) => '<label class="field span">'+E(label)+'<textarea name="'+name+'" '+(required?'required':'')+'>'+E(value)+'</textarea></label>';
 const options = (values,selected) => values.map(([v,label])=>'<option value="'+E(v)+'" '+(v===selected?'selected':'')+'>'+E(label)+'</option>').join('');
 const dropdown = (name,label,values,value) => '<label class="field">'+E(label)+'<select name="'+name+'" required>'+options(values,value)+'</select></label>';
+async function readImageUpload(file) {
+  if(file.size>4*1024*1024) throw Error('Chọn ảnh tối đa 4 MB.');
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result.split(',')[1]);
+    reader.onerror=()=>reject(Error('Không đọc được tệp ảnh.'));
+    reader.readAsDataURL(file);
+  });
+}
+async function uploadInformationImage(file) {
+  return (await api('admin/information/image',{name:file.name,upload:await readImageUpload(file)})).url;
+}
+
+function bindInformationCover(panel, onBusy) {
+  const value=panel.querySelector('[name=image]');
+  const preview=panel.querySelector('img');
+  const upload=panel.querySelector('input[type=file]');
+  const uploadButton=panel.querySelector('[data-cover-upload]');
+  const libraryButton=panel.querySelector('[data-cover-library]');
+  const remove=panel.querySelector('[data-cover-remove]');
+  const status=panel.querySelector('[data-cover-status]');
+  const library=panel.querySelector('dialog');
+  const search=library.querySelector('input[type=search]');
+  const choices=library.querySelector('[data-cover-choices]');
+  const result=library.querySelector('[data-cover-results]');
+  const more=library.querySelector('[data-cover-more]');
+  let items=[];
+  let limit=36;
+
+  function select(url) {
+    value.value=url;
+    preview.hidden=remove.hidden=!url;
+    if(url) preview.src=url;
+    else preview.removeAttribute('src');
+  }
+
+  function drawLibrary() {
+    const query=fold(search.value.trim());
+    const matches=items.filter(item=>fold(item.name+' '+item.url).includes(query));
+    choices.replaceChildren(...matches.slice(0,limit).map(item=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='photo-button';
+      const image=document.createElement('img');
+      image.src=item.url;
+      image.alt='';
+      image.loading='lazy';
+      const label=document.createElement('span');
+      label.textContent=item.name;
+      button.append(image,label);
+      if(item.url===value.value) button.setAttribute('aria-current','true');
+      button.onclick=()=>{select(item.url);library.close();};
+      return button;
+    }));
+    result.textContent=matches.length?matches.length+' ảnh':'Không tìm thấy ảnh phù hợp.';
+    more.hidden=matches.length<=limit;
+  }
+
+  select(value.value);
+  uploadButton.onclick=()=>upload.click();
+  upload.onchange=async ()=>{
+    const file=upload.files[0];
+    if(!file)return;
+    uploadButton.disabled=libraryButton.disabled=remove.disabled=true;
+    onBusy(true);
+    status.classList.remove('error');
+    status.textContent='Đang tải ảnh…';
+    try {
+      const url=await uploadInformationImage(file);
+      if(panel.isConnected){
+        select(url);
+        status.textContent='Đã chọn ảnh bìa.';
+      }
+    } catch(error) {
+      status.classList.add('error');
+      status.textContent=error.message;
+    } finally {
+      upload.value='';
+      uploadButton.disabled=libraryButton.disabled=remove.disabled=false;
+      onBusy(false);
+    }
+  };
+  remove.onclick=()=>{select('');status.textContent='';};
+  libraryButton.onclick=async ()=>{
+    search.value='';
+    limit=36;
+    choices.replaceChildren();
+    more.hidden=true;
+    result.textContent='Đang tải thư viện…';
+    search.disabled=true;
+    library.showModal();
+    try {
+      items=await api('admin/information/media');
+      if(library.open) drawLibrary();
+    } catch(error) {
+      result.textContent=error.message;
+    } finally {
+      search.disabled=false;
+      if(library.open) search.focus();
+    }
+  };
+  search.oninput=()=>{limit=36;drawLibrary();};
+  more.onclick=()=>{limit+=36;drawLibrary();};
+  library.querySelector('[data-cover-close]').onclick=()=>library.close();
+  library.addEventListener('keydown',event=>{if(event.key==='Enter'&&event.target===search)event.preventDefault();});
+}
 const localityLabel = temple => [temple.ward,temple.province].filter(Boolean).join(', ');
 
 function bindWardSelect(province, ward, emptyLabel, loadInitial = false) {
@@ -196,25 +309,49 @@ function bindSearchSuggestions(form) {
   return items => { if (requestVersion === 0) render(items, true); };
 }
 
-async function loadLeaflet() {
-  const style = document.createElement('link');
-  style.rel = 'stylesheet';
-  style.href = '/leaflet.css';
-  const script = document.createElement('script');
-  script.src = '/leaflet.js';
-  const load = node => new Promise((resolve, reject) => {
-    node.onload = resolve;
-    node.onerror = reject;
-    document.head.append(node);
-  });
-  await Promise.all([load(style), load(script)]);
+function bindFeatured(section, temples, recordReturn) {
+  const cards = section.querySelector('.featured-cards');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let start = 0;
+  let timer;
+  const canRotate = () => temples.length > 3 && !motion.matches && !document.hidden &&
+    !cards.contains(document.activeElement) && !cards.matches(':hover');
+  function render() {
+    const visible = Array.from({length: Math.min(3, temples.length)}, (_, i) => temples[(start + i) % temples.length]);
+    cards.innerHTML = visible.map(t => `<a class="featured-card" href="${templePath(t.id)}">
+      ${t.image ? featuredImage(t.image) : '<span class="featured-placeholder" aria-hidden="true">◇</span>'}
+      <span class="featured-copy"><span class="region">${E(localityLabel(t))}</span><strong>${E(t.name)}</strong></span></a>`).join('');
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!canRotate()) return;
+    timer = setTimeout(async () => {
+      if (!canRotate()) return;
+      await cards.animate([{opacity: 1}, {opacity: .25}], {duration: 160, easing: 'ease-in'}).finished;
+      if (canRotate()) {
+        start = (start + 3) % temples.length;
+        render();
+        cards.animate([{opacity: .25, transform: 'translateY(4px)'}, {opacity: 1, transform: 'translateY(0)'}],
+          {duration: 280, easing: 'ease-out'});
+      }
+      schedule();
+    }, 8000);
+  }
+  motion.addEventListener('change', schedule);
+  cards.addEventListener('click', event => { if (event.target.closest('a')) recordReturn(); });
+  for (const event of ['mouseenter','mouseleave','focusin']) cards.addEventListener(event, schedule);
+  cards.addEventListener('focusout', () => queueMicrotask(schedule));
+  document.addEventListener('visibilitychange', schedule);
+  render();
+  schedule();
 }
 
 async function directory(data,home,searchForm,results,requestPage) {
   const selected = data.province || '';
-  const renderRow = t=>'<a class="row" href="'+templePath(t.id)+'">'+(t.cover?'<img loading="lazy" src="'+E(templeThumbnailUrl(t.cover))+'" alt="">':'<span class="placeholder" aria-hidden="true">◇</span>')+'<span><span class="region">'+E(localityLabel(t))+'</span><strong>'+E(t.name)+'</strong>'+(t.address?'<small>'+E(t.address)+'</small>':'')+'</span><span class="row-more" aria-hidden="true">›</span></a>';
+  const renderRow = t=>'<a class="row" href="'+templePath(t.id)+'">'+(t.cover?'<img width="69" height="57" loading="lazy" decoding="async" src="'+E(templeThumbnailUrl(t.cover))+'" alt="">':'<span class="placeholder" aria-hidden="true">◇</span>')+'<span><span class="region">'+E(localityLabel(t))+'</span><strong>'+E(t.name)+'</strong>'+(t.address?'<small>'+E(t.address)+'</small>':'')+'</span><span class="row-more" aria-hidden="true">›</span></a>';
   const panel = '<section class="list-panel" aria-label="Kết quả tìm kiếm"><div class="list-head"><span>'+data.total+' ngôi chùa</span><div class="list-links">'+(selected||query.get('q')?'<a class="text-link" href="'+path+'">Xóa bộ lọc</a>':'')+(home?'<a class="text-link" href="/danh-sach'+(filters?'?'+E(filters):'')+'">Mở danh sách</a>':'')+'</div></div><div class="rows"><button class="quiet more-results" id="more-results" type="button" hidden>Xem thêm kết quả</button><p class="empty" id="page-status" role="status" hidden></p></div></section>';
-  results.innerHTML = '<div class="section-head"><div><h2>'+(home?'Bản đồ chùa':'Kết quả tra cứu')+'</h2>'+(home?'<p>Chọn một điểm trên bản đồ để xem thông tin chùa.</p>':'')+'</div>'+(home?'<button class="quiet mobile-switch" aria-pressed="false">Danh sách</button>':'')+'</div><div class="'+(home?'explorer map-mode':'wide-list')+'">'+(home?'<div class="map" id="map" aria-label="Bản đồ vị trí các chùa"><p class="empty" role="status">Đang tải bản đồ…</p></div>':'')+panel+'</div>';
+  const featured = data.featured?.length ? '<section class="featured-temples" aria-labelledby="featured-title"><div class="section-head"><h2 id="featured-title">Khám phá ngôi chùa</h2></div><div class="featured-cards"></div></section>' : '';
+  results.innerHTML = featured + '<div class="section-head"><h2>'+(home?'Danh sách chùa':'Kết quả tra cứu')+'</h2></div><div class="wide-list">'+panel+'</div>';
   results.setAttribute('aria-busy','false');
   const rowsEl = results.querySelector('.rows');
   const more = rowsEl.querySelector('#more-results');
@@ -226,7 +363,7 @@ async function directory(data,home,searchForm,results,requestPage) {
   function appendRows(items) {
     more.insertAdjacentHTML('beforebegin',items.map(renderRow).join(''));
     displayed += items.length;
-    more.hidden = home ? displayed >= data.total : nextOffset === null;
+    more.hidden = nextOffset === null;
     return items[0];
   }
   async function loadNextPage() {
@@ -237,12 +374,12 @@ async function directory(data,home,searchForm,results,requestPage) {
   }
   if (!data.temples.length) more.insertAdjacentHTML('beforebegin',muted('Không tìm thấy chùa phù hợp. Thử tên chùa hoặc địa danh khác.'));
   if (data.approximate) more.insertAdjacentHTML('beforebegin',muted('Hiển thị kết quả gần đúng với từ khóa bạn nhập.'));
-  appendRows(home ? data.temples.slice(0, Math.max(30,historyScroll?.displayed || 0)) : data.temples);
+  appendRows(data.temples);
   more.addEventListener('click',async ()=>{
     more.disabled = true;
     more.textContent = 'Đang tải…';
     try {
-      const first = home ? appendRows(data.temples.slice(displayed, displayed + 30)) : await loadNextPage();
+      const first = await loadNextPage();
       if (first) rowsEl.querySelector('[href="'+templePath(first.id)+'"]').focus();
     } catch {
       pageStatus.textContent = 'Chưa tải được kết quả tiếp theo. Hãy thử lại.';
@@ -255,7 +392,7 @@ async function directory(data,home,searchForm,results,requestPage) {
   if (historyScroll) {
     more.disabled = true;
     try {
-      while (!home && nextOffset !== null && displayed < historyScroll.displayed) await loadNextPage();
+      while (nextOffset !== null && displayed < historyScroll.displayed) await loadNextPage();
     } catch {
       pageStatus.textContent = 'Chưa tải được kết quả tiếp theo. Hãy thử lại.';
       pageStatus.hidden = false;
@@ -272,85 +409,7 @@ async function directory(data,home,searchForm,results,requestPage) {
   searchForm.querySelector('#search-suggestions').addEventListener('click', event => {
     if (event.target.closest('a')) recordReturn();
   });
-  if (!home) return;
-  const container = document.querySelector('.explorer');
-  const switcher = document.querySelector('.mobile-switch');
-  let map;
-  switcher.addEventListener('click',()=>{
-    const showList=container.classList.toggle('list-mode');
-    container.classList.toggle('map-mode',!showList);
-    switcher.textContent=showList?'Bản đồ':'Danh sách';
-    switcher.setAttribute('aria-pressed',String(showList));
-    if(!showList) map?.invalidateSize();
-  });
-  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-  try {
-    if (!window.L) await loadLeaflet();
-  } catch {
-    document.querySelector('#map').innerHTML = muted('Không tải được bản đồ. Chọn Danh sách để xem các chùa.');
-    return;
-  }
-  document.querySelector('#map').replaceChildren();
-  map = L.map('map',{scrollWheelZoom:false,zoomControl:false,minZoom:4,maxZoom:19});
-  L.control.zoom({zoomInTitle:'Phóng to',zoomOutTitle:'Thu nhỏ'}).addTo(map);
-  const markers = data.temples.filter(t=>Number.isFinite(t.lat) && Number.isFinite(t.lng));
-  const missing=data.temples.length-markers.length;
-  if(missing) app.querySelector('.section-head p').textContent=missing+' chùa chưa có tọa độ. Bạn vẫn có thể xem trong danh sách.';
-  const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxNativeZoom:19});
-  tiles.addTo(map);
-  // Representative coordinates from the official Vietnamese island gazetteer.
-  const archipelagos = [
-    {name:'Quần đảo Hoàng Sa',position:[16.46667,112.225]},
-    {name:'Quần đảo Trường Sa',position:[8.80833,114.005]}
-  ];
-  for (const {name,position} of archipelagos) {
-    L.marker(position,{
-      interactive:false,
-      keyboard:false,
-      zIndexOffset:1000,
-      icon:L.divIcon({
-        className:'map-archipelago',
-        html:`<span class="map-archipelago-label"><strong>${name}</strong><span>Việt Nam</span></span><span class="map-archipelago-dot" aria-hidden="true"></span>`,
-        iconSize:[142,48],
-        iconAnchor:[71,42]
-      })
-    }).addTo(map);
-  }
-  const groups = new Map();
-  function renderPins() {
-    groups.clear();
-    const zoom = map.getZoom();
-    const step = zoom<8 ? 37 : 21;
-    for (const t of markers) {
-      const xy = map.project([t.lat,t.lng],zoom);
-      const key = Math.floor(xy.x/step)+','+Math.floor(xy.y/step);
-      const list = groups.get(key)||[];
-      list.push(t);
-      groups.set(key,list);
-    }
-    pins.clearLayers();
-    for (const group of groups.values()) {
-      const [t] = group;
-      const label = group.length>1 ? String(group.length) : '◇';
-      const popup = document.createElement('div');
-      popup.className='map-popup';
-      popup.innerHTML=group.map(item=>'<a href="'+templePath(item.id)+'">'+E(item.name)+'</a><small>'+E(localityLabel(item))+'</small>').join('');
-      popup.addEventListener('click',recordReturn);
-      L.marker([t.lat,t.lng],{alt:group.map(item=>item.name).join(', '),title:group.map(item=>item.name).join(', '),icon:L.divIcon({className:'map-pin',html:label,iconSize:[28,28]})}).bindPopup(popup).addTo(pins);
-    }
-  }
-  const pins = L.layerGroup().addTo(map);
-  map.on('zoomend',renderPins);
-  const templePositions = markers.map(t=>[t.lat,t.lng]);
-  if ((selected || query.get('q')?.trim()) && templePositions.length) {
-    if (templePositions.length===1) map.setView(templePositions[0],12);
-    else map.fitBounds(templePositions,{padding:[38,38],maxZoom:12});
-  } else {
-    map.fitBounds([[8.5,102],[23.4,109.6],...archipelagos.map(({position})=>position),...templePositions],{
-      paddingTopLeft:[28,50],paddingBottomRight:[76,38],maxZoom:7
-    });
-  }
-  renderPins();
+  if (featured) bindFeatured(results.querySelector('.featured-temples'), data.featured, recordReturn);
 }
 
 const dateFormat = new Intl.DateTimeFormat('vi-VN',{dateStyle:'medium',timeZone:'Asia/Ho_Chi_Minh'});
@@ -421,11 +480,11 @@ function commentForm(target,kind) {
 }
 async function detail(data) {
   const [{renderTempleGuide,getTempleGuideMeta},{renderPostCards,renderCommentSection},{renderTempleDetail,renderTempleOverview}] =
-    await Promise.all([import('./temple-guide.js'),import('./temple-post.js'),import('./temple-detail.js')]);
+    await Promise.all([import('./temple-guide-renderer.js'),import('./temple-post.js'),import('./temple-detail.js')]);
   const {temple:t,events,posts,photos,stays,comments}=data;
   const cover=selectTempleCover(photos);
-  const guide=renderTempleGuide(t,'',photos);
-  const guideMeta=guide?getTempleGuideMeta(t):null;
+  const guide=renderTempleGuide(t,'',photos,data.guide);
+  const guideMeta=guide?getTempleGuideMeta(t,data.guide):null;
   document.title=(guideMeta?guideMeta.title:t.name)+' | Chùa Việt';
   const sortedEvents=events.slice().sort((a,b)=>startOf(a)-startOf(b));
   const compactEvents=matchMedia('(max-width: 570px)');
@@ -438,7 +497,7 @@ async function detail(data) {
     return '<h2 class="pane-title">Lịch sự kiện</h2>'+[['Đang và sắp diễn ra',upcoming],['Sự kiện trước đây',past]].filter(([,list])=>list.length).map(([title,list])=>'<section class="cards event-group"><h3>'+title+'</h3>'+list.map(event=>renderEvent(event,compactEvents.matches,expandedEvents.has(event.id))).join('')+'</section>').join('');
   }
   const panes = {
-    overview:renderTempleOverview(t,guide,stays,photos,comments),
+    overview:renderTempleOverview(t,guide,stays,photos,comments,data.guide),
     events:'',
     posts:renderPostCards(t,posts,comments),
     photos: photos.length?'<div class="gallery cards">'+photos.map(photo=>'<button class="photo-button" data-photo="'+E(photo.id)+'"><img loading="lazy" src="'+E(photo.url)+'" alt="'+E(photo.title||t.name)+'"><span>'+E(photo.title)+'</span></button>').join('')+'</div>':muted('Chùa chưa có ảnh.')
@@ -548,7 +607,9 @@ function accountPage() {
   show(identity.setup && destination==='/quan-tri'?'setup':'login');
 }
 
-const adminLabels={temples:'Chùa',events:'Sự kiện',posts:'Bài viết',photos:'Ảnh',stays:'Chỗ nghỉ',suggestions:'Góp ý',comments:'Bình luận','email-template':'Mẫu email'};
+const adminLabels={temples:'Chùa',events:'Sự kiện',posts:'Bài viết',scriptures:'Kinh Phật',information:'Thông tin',photos:'Ảnh',stays:'Chỗ nghỉ',suggestions:'Góp ý',comments:'Bình luận','email-template':'Mẫu email'};
+const independentPosts = new Set(['scriptures','information']);
+const adminItemLabel = kind => ({scriptures:'bài kinh',information:'bài thông tin'}[kind] ?? adminLabels[kind].toLowerCase());
 const commentEmailLabels={sent:'Resend đã nhận email để gửi.',failed:'Gửi email thông báo thất bại.',not_configured:'Chưa cấu hình Resend để gửi email.',unavailable:'Nội dung đang ẩn nên chưa gửi email.'};
 const stayFieldLabels={title:'Tên chỗ nghỉ',stayAddress:'Địa chỉ chỗ nghỉ',stayOrder:'Thứ tự hiển thị',affiliateUrl:'Link affiliate HTTPS'};
 function parseCSV(source) {
@@ -587,6 +648,7 @@ async function adminPage() {
     panel.innerHTML='<div class="card"><p>'+(identity.setup?'Tạo tài khoản quản trị đầu tiên trên máy đang chạy website.':'Đăng nhập với tài khoản quản trị để tiếp tục.')+'</p>'+linkAuth(identity.setup?'Thiết lập quản trị':'Đăng nhập quản trị')+'</div>';
     return;
   }
+  const {createRichEditor}=await import('./rich-editor.js');
   app.querySelector('h1').insertAdjacentHTML('afterend','<nav class="tabs" aria-label="Quản trị">'+Object.entries(adminLabels).map(([key,label])=>'<button data-section="'+key+'">'+label+'</button>').join('')+'</nav>');
   let active;
   let emailDraft;
@@ -605,18 +667,106 @@ async function adminPage() {
       return '<label class="field">Xã/phường<select name="wardCode"'+(item.province?'':' disabled')+'>'+options(values,value)+'</select></label>';
     }
     if(field==='temple') return dropdown(field,fieldNames[field],[['','Chọn chùa'],...temples.map(t=>[t.id,t.name+' · '+localityLabel(t)])],value);
-    if(field==='category') return dropdown(field,fieldNames[field],['Thông báo','Phát biểu của trụ trì','Hoạt động của chùa'].map(v=>[v,v]),value);
-    if(['description','features','body'].includes(field)) return textarea(field,fieldNames[field],value,field==='body');
+    if(field==='category') {
+      if(kind==='information') return dropdown(field,'Chủ đề',[['','Chọn chủ đề'],...Object.entries(informationCategories)],value);
+      return dropdown(field,fieldNames[field],['Thông báo','Phát biểu của trụ trì','Hoạt động của chùa'].map(v=>[v,v]),value);
+    }
+    if(field==='tradition') return dropdown(field,label,[['','Chọn truyền thống'],...Object.entries(scriptureTraditions)],value);
+    if(['description','features','body','summary','sources'].includes(field)) return textarea(field,label,value,field==='body' && !independentPosts.has(kind));
     if(['cover','allDay'].includes(field)) return '<label class="check"><input type="checkbox" name="'+field+'" value="true" '+(value?'checked':'')+'> '+fieldNames[field]+'</label>';
     const type=['start','end'].includes(field)?(item.allDay?'date':'datetime-local'):['verified','date'].includes(field)?'date':field==='affiliateUrl'?'url':field==='stayOrder'?'number':'text';
     return input(field,value,type,['name','title','start'].includes(field),label);
   }
   function edit(kind,item,temples) {
     const media=kind==='photos'?'<div class="span stack">'+(item.url?'<img class="admin-preview" src="'+E(item.url)+'" alt="Ảnh hiện tại">':'')+'<label class="field">Tải ảnh từ máy<input type="file" name="media" accept="image/jpeg,image/png,image/webp"></label><p class="tag">Chọn JPG, PNG hoặc WebP tối đa 4 MB. Có thể dùng đường dẫn HTTPS.</p></div>':'';
-    const visible=dropdown('visibility','Hiển thị',Object.entries(visibilityLabels),item.visibility ?? (item.id?'published':'draft'));
+    const scripture=kind==='scriptures';
+    const information=kind==='information';
+    const visible=dropdown('visibility',scripture && item.builtin?'Hiển thị trong thư viện':'Hiển thị',
+      Object.entries(visibilityLabels).filter(([value])=>!item.builtin || value!=='draft'),item.visibility ?? (item.id?'published':'draft'));
     const stayHelp=kind==='stays'?'<p class="span tag">Nhập cả hai tọa độ để hiện khoảng cách từ chùa. Số thứ tự nhỏ hiện trước. Có thể lưu nháp khi chưa có link affiliate.</p>':'';
-    openModal((item.id?'Chỉnh sửa ':'Thêm ')+adminLabels[kind].toLowerCase(),'<form class="grid-form">'+media+stayHelp+fields[kind].map(field=>fieldEditor(field,item,temples,kind)).join('')+visible+'<div class="span">'+submit('Lưu')+'</div></form>');
+    const editFields=scripture && item.builtin ? fields[kind].filter(field=>!['body','source'].includes(field)) : fields[kind];
+    const statusHelp=scripture && item.builtin?'<p class="span tag">Bạn có thể sửa thông tin hoặc ẩn mục này trong thư viện. Bản gốc vẫn có đường dẫn riêng.</p>':'';
+    const cover=information?`<section class="span information-cover-picker" aria-label="Ảnh bìa">
+      <h3>Ảnh bìa</h3>
+      <input type="hidden" name="image" value="${E(item.image)}">
+      <img class="information-cover-preview" alt="Ảnh bìa đã chọn" hidden>
+      <div class="actions">
+        <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Tệp ảnh bìa" hidden>
+        <button type="button" class="quiet" data-cover-upload>Tải ảnh lên</button>
+        <button type="button" class="quiet" data-cover-library>Chọn từ thư viện</button>
+        <button type="button" class="quiet" data-cover-remove hidden>Bỏ ảnh bìa</button>
+      </div>
+      <p class="feedback" data-cover-status role="status"></p>
+      <details class="information-cover-details"${item.imageAlt || item.imageTitle || item.imageCaption ? ' open' : ''}>
+        <summary>Mô tả và chú thích ảnh</summary>
+        ${input('imageAlt',item.imageAlt,'text',false,'Mô tả ảnh (alt)')}
+        ${input('imageTitle',item.imageTitle,'text',false,'Tiêu đề ảnh')}
+        ${input('imageCaption',item.imageCaption,'text',false,'Chú thích ảnh')}
+      </details>
+      <dialog class="information-media-dialog" aria-labelledby="information-media-title">
+        <header><h3 id="information-media-title">Thư viện ảnh</h3><button type="button" class="quiet" data-cover-close aria-label="Đóng">×</button></header>
+        <input type="search" aria-label="Tìm ảnh trong thư viện" placeholder="Tìm theo tên ảnh">
+        <p class="tag" data-cover-results role="status"></p>
+        <div class="information-media-grid" data-cover-choices></div>
+        <button type="button" class="quiet" data-cover-more hidden>Xem thêm ảnh</button>
+      </dialog>
+    </section>`:'';
+    const controls=information
+      ? '<div class="span information-writing-layout"><div class="information-writing-main">'+
+        '<div class="information-editor-title">'+fieldEditor('title',item,temples,kind)+'</div>'+
+        '<label class="field">Đường dẫn bài viết<span class="information-slug"><span aria-hidden="true">/thong-tin/</span>'+
+        '<input name="slug" value="'+E(item.slug ?? item.id)+'" maxlength="80" required spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="information-slug-help"></span>'+
+        '<small class="tag" id="information-slug-help">Dùng chữ không dấu, số và dấu gạch ngang.</small></label>'+
+        '<div data-information-editor></div><p class="feedback error" data-editor-feedback role="status"></p></div>'+
+        '<div class="information-writing-settings" role="group" aria-label="Thông tin bài viết">'+
+        editFields.filter(field=>!['title','body'].includes(field)).map(field=>field==='image'?cover:fieldEditor(field,item,temples,kind)).join('')+
+        visible+'</div></div>'
+      : editFields.map(field=>fieldEditor(field,item,temples,kind)).join('')+visible;
+    modal.classList.toggle('information-editor-modal',information);
+    const actions=information?'span information-editor-actions':'span';
+    openModal((item.id?'Chỉnh sửa ':'Thêm ')+adminItemLabel(kind),'<form class="grid-form">'+media+stayHelp+statusHelp+controls+'<div class="'+actions+'">'+submit('Lưu')+'</div></form>');
     const form=modalBody.querySelector('form');
+    let editor;
+    let editorBusy=false;
+    let coverBusy=false;
+    if(information) {
+      const slugField=form.elements.slug;
+      let automaticSlug=!item.id;
+      form.elements.title.addEventListener('input',()=>{
+        if(automaticSlug) slugField.value=informationSlug(form.elements.title.value);
+      });
+      slugField.addEventListener('input',()=>{automaticSlug=false;});
+      slugField.addEventListener('blur',()=>{
+        slugField.value=informationSlug(slugField.value.trim().replace(/^\/thong-tin\//,''));
+      });
+      const button=form.querySelector('button[type=submit]');
+      editor=createRichEditor({
+        container:form.querySelector('[data-information-editor]'),
+        value:item.document,
+        fallbackBody:item.body,
+        uploadFile:uploadInformationImage,
+        onBusy:busy=>{editorBusy=busy;button.disabled=editorBusy||coverBusy;},
+        onStatus:message=>{form.querySelector('[data-editor-feedback]').textContent=message;},
+      });
+      bindInformationCover(form.querySelector('.information-cover-picker'),busy=>{
+        coverBusy=busy;
+        button.disabled=editorBusy||coverBusy;
+      });
+      modal.addEventListener('close',()=>{
+        editor.destroy();
+        if(!modal.open) modal.classList.remove('information-editor-modal');
+      },{once:true});
+    }
+    if(independentPosts.has(kind) && !item.builtin) {
+      const button=form.querySelector('button[type="submit"]');
+      const reflectStatus=()=>{
+        const published=form.elements.visibility.value==='published';
+        if(form.elements.body) form.elements.body.required=published;
+        button.textContent=published?(item.visibility==='published'?'Lưu thay đổi':'Đăng bài'):form.elements.visibility.value==='draft'?'Lưu nháp':'Lưu';
+      };
+      form.elements.visibility.addEventListener('change',reflectStatus);
+      reflectStatus();
+    }
     if(kind==='temples') bindWardSelect(form.elements.province,form.elements.wardCode,'Chưa xác định xã/phường',true);
     if(kind==='events') form.elements.allDay.onchange=()=>{
       for(const name of ['start','end']) {
@@ -627,14 +777,14 @@ async function adminPage() {
       }
     };
     bindForm(form,async ({media,...payload})=>{
-      if(media?.size) {
-        if(media.size>4*1024*1024) throw Error('Chọn ảnh tối đa 4 MB.');
-        payload.upload=await new Promise((resolve,reject)=>{
-          const reader=new FileReader();
-          reader.onload=()=>resolve(reader.result.split(',')[1]);
-          reader.onerror=()=>reject(Error('Không đọc được tệp ảnh.'));
-          reader.readAsDataURL(media);
-        });
+      if(media?.size) payload.upload=await readImageUpload(media);
+      if(editor) {
+        if(editorBusy||coverBusy) throw Error('Vui lòng chờ ảnh tải xong.');
+        payload.document=editor.getValue();
+        if(payload.visibility==='published' && !payload.document.blocks.some(block=>block.type==='image'||block.children.some(run=>run.text.trim()))) {
+          editor.focus();
+          throw Error('Nhập nội dung trước khi đăng bài.');
+        }
       }
       await api('admin/'+kind,{...payload,id:item.id,revision:item.revision ?? 0});
       modal.close();
@@ -714,11 +864,14 @@ async function adminPage() {
         if(active===kind) renderEmailTemplate(template);
         return;
       }
-      const [items,temples]=await Promise.all([api('admin/'+kind),knownTemples()]);
+      const scripture=kind==='scriptures';
+      const independent=independentPosts.has(kind);
+      const topic=item=>scripture?[scriptureTraditions[item.tradition],item.collection].filter(Boolean).join(' · '):informationCategories[item.category];
+      const [items,temples]=await Promise.all([api('admin/'+kind),independent?[]:knownTemples()]);
       if(active!==kind) return;
       const byTemple=new Map(temples.map(t=>[t.id,t]));
       if(fields[kind]) {
-        panel.innerHTML='<div class="actions"><button class="primary" id="add-record">Thêm '+adminLabels[kind].toLowerCase()+'</button>'+(kind==='temples'?'<button class="quiet" id="import">Nhập CSV</button>':'')+'</div><div class="admin-filters">'+input('record-search','','search',false,'Tìm trong danh sách')+dropdown('record-status','Trạng thái',[['','Tất cả'],...Object.entries(visibilityLabels)],'')+'</div><p class="tag" id="record-count" role="status"></p><div class="cards admin-list"></div>';
+        panel.innerHTML='<div class="actions"><button class="primary" id="add-record">Thêm '+adminItemLabel(kind)+'</button>'+(kind==='temples'?'<button class="quiet" id="import">Nhập CSV</button>':'')+'</div><div class="admin-filters">'+input('record-search','','search',false,'Tìm trong danh sách')+dropdown('record-status','Trạng thái',[['','Tất cả'],...Object.entries(visibilityLabels)],'')+'</div><p class="tag" id="record-count" role="status"></p><div class="cards admin-list"></div>';
         panel.querySelector('#add-record').onclick=()=>edit(kind,{},temples);
         panel.querySelector('#import')?.addEventListener('click',importDialog);
         const list=panel.querySelector('.admin-list');
@@ -728,14 +881,17 @@ async function adminPage() {
         function renderList() {
           const matches=items.filter(item=>{
             const temple=kind==='temples'?item:byTemple.get(item.temple);
-            return (!filter.value || filter.value===(item.visibility ?? 'published')) && fold([item.title,item.stayAddress,temple?.name,temple?.ward,temple?.province,temple?.address].join(' ')).includes(fold(search.value.trim()));
+            const searchable=independent?[item.title,topic(item),item.code,item.author]:[item.title,item.stayAddress,temple?.name,temple?.ward,temple?.province,temple?.address];
+            return (!filter.value || filter.value===(item.visibility ?? 'published')) && fold(searchable.join(' ')).includes(fold(search.value.trim()));
           });
           panel.querySelector('#record-count').textContent=matches.length+' mục';
           list.innerHTML=matches.slice(0,limit).map(item=>{
             const temple=kind==='temples'?item:byTemple.get(item.temple);
-            const subtitle=kind==='temples'?localityLabel(item):temple?.name;
-            const canView=(temple?.visibility ?? 'published')==='published';
-            return '<article class="card event-feature"><div><h3>'+E(item.name||item.title)+'</h3><p class="tag">'+E(subtitle)+' · '+E(visibilityLabels[item.visibility ?? 'published'])+'</p></div><div class="actions">'+(canView?'<a class="text-link" href="'+templePath(item.temple||item.id)+'">Xem chùa</a>':'')+'<button class="quiet" data-edit="'+E(item.id)+'">Sửa</button></div></article>';
+            const subtitle=independent?topic(item):kind==='temples'?localityLabel(item):temple?.name;
+            const view=independent
+              ? (item.visibility==='published'?'<a class="text-link" href="'+E(item.href)+'">Xem bài</a>':'')
+              : ((temple?.visibility ?? 'published')==='published'?'<a class="text-link" href="'+templePath(item.temple||item.id)+'">Xem chùa</a>':'');
+            return '<article class="card event-feature"><div><h3>'+E(item.name||item.title)+'</h3><p class="tag">'+E(subtitle)+' · '+E(visibilityLabels[item.visibility ?? 'published'])+'</p></div><div class="actions">'+view+'<button class="quiet" data-edit="'+E(item.id)+'">Sửa</button></div></article>';
           }).join('')||muted('Không có mục phù hợp.');
           if(matches.length>limit) list.insertAdjacentHTML('beforeend','<button class="quiet" id="more-admin">Xem thêm</button>');
         }
@@ -784,11 +940,41 @@ async function loadIdentity() {
   identity=await api(needsSetup?'session':'session?public=1');
   if(!needsSetup && !identity.user) sessionStorage.setItem(guestSessionKey,String(Date.now()+180000));
   const userLink=document.querySelector('#account');
-  if(identity.user) userLink.textContent=identity.user.role==='admin'?'Quản trị':'Tài khoản';
-  if(identity.user?.role==='admin') userLink.href='/quan-tri';
+  if(userLink && identity.user) {
+    userLink.textContent=identity.user.role==='admin'?'Quản trị':'Tài khoản';
+    if(identity.user.role==='admin') userLink.href='/quan-tri';
+  }
 }
 
 for(const nav of document.querySelectorAll('.topbar nav a')) if(nav.getAttribute('href')===path) { nav.classList.add('active');nav.setAttribute('aria-current','page'); }
+const scriptureLibrary = app.querySelector('.scripture-library');
+if (scriptureLibrary) {
+  const search = scriptureLibrary.querySelector('input[type=search]');
+  const filter = scriptureLibrary.querySelector('.scripture-filter');
+  const status = scriptureLibrary.querySelector('.scripture-search-status');
+  const entries = Array.from(scriptureLibrary.querySelectorAll('[data-tradition]'), item => ({
+    item,
+    text: fold(item.querySelector('.scripture-entry-copy').textContent).replace(/[\s-]+/g, ' '),
+  }));
+  const updateReadings = () => {
+    const words = fold(search.value).trim().split(/[\s-]+/).filter(Boolean);
+    let found = false;
+    for (const { item, text } of entries) {
+      const matchesTradition = !filter.value || item.dataset.tradition === filter.value;
+      item.hidden = !matchesTradition || !words.every(word => text.includes(word));
+      found ||= !item.hidden;
+    }
+    status.textContent = found ? '' : 'Không tìm thấy bài kinh. Hãy thử từ khóa hoặc truyền thống khác.';
+  };
+
+  search.addEventListener('input', updateReadings);
+  filter.addEventListener('change', updateReadings);
+  window.addEventListener('pageshow', updateReadings);
+  search.closest('label').hidden = false;
+  filter.hidden = false;
+  updateReadings();
+}
+
 const directoryResults = app.querySelector('#directory-results');
 if (directoryResults) {
   const home = path === '/';
@@ -798,7 +984,7 @@ if (directoryResults) {
   const requestPage = (offset = 0) => {
     const params = new URLSearchParams();
     for (const key of ['q', 'province', 'ward']) if (query.has(key)) params.set(key, query.get(key));
-    params.set('view', home ? 'map' : 'list');
+    params.set('view', home && !offset ? 'home' : 'list');
     if (offset) params.set('offset', offset);
     return api('temples?'+params);
   };
@@ -831,6 +1017,6 @@ if (directoryResults) {
     await detail(initialData?JSON.parse(initialData.textContent):await api('temples/'+path.split('/')[2]));
   }
 } catch(error) {
-  if(!legalPage && !articlePage && !scripturePage) app.innerHTML='<div class="wrap content card"><h2>Không thể mở trang</h2><p>'+E(error.message)+'</p><a class="text-link" href="/">Về trang chủ</a></div>';
+  if(!legalPage && !articlePage && !scripturePage && !informationPage) app.innerHTML='<div class="wrap content card"><h2>Không thể mở trang</h2><p>'+E(error.message)+'</p><a class="text-link" href="/">Về trang chủ</a></div>';
 }
 

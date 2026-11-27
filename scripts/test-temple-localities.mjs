@@ -112,7 +112,7 @@ test('Worker validates CSV preview and inserts the batch together', async t => {
   const DB = {
     prepare(sql) {
       const statement = sqlite.prepare(sql);
-      return { run: () => statement.run(), bind: (...args) => ({
+      return { run: () => statement.run(), all: () => ({ results: statement.all() }), bind: (...args) => ({
         first: () => statement.get(...args),
         all: () => ({ results: statement.all(...args) }),
         run: () => statement.run(...args)
@@ -131,10 +131,18 @@ test('Worker validates CSV preview and inserts the batch together', async t => {
     }
   };
   const origin = 'https://example.test';
+  let catalog;
+  const BUCKET = {
+    head: async () => catalog,
+    async put(_key, payload) {
+      catalog = { etag: createHash('sha256').update(payload).digest('hex') };
+      return catalog;
+    }
+  };
   const postCSV = (rows, preview) => worker.fetch(new Request(origin + '/api/admin/temples/import', {
     method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: `pagoda=${token}` },
     body: JSON.stringify({ rows, preview })
-  }), { DB });
+  }), { DB, BUCKET });
   const count = () => sqlite.prepare("SELECT count(*) AS count FROM records WHERE kind='temples'").get().count;
   const first = { name: 'Chùa Thử Worker', provinceCode: '01', wardCode: '00004' };
   const second = { ...first, wardCode: '00008' };

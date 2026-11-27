@@ -1,18 +1,18 @@
 import { renderTempleCover } from './temple-cover.js';
-import { escapeHTML as E, renderTempleGuide } from './temple-guide.js';
+import { escapeHTML as E, renderTempleGuide } from './temple-guide-renderer.js';
 import { renderCommentSection } from './temple-post.js';
 import { renderTempleStays } from './temple-stays.js';
+import { renderSourceLink as link } from './source-links.js';
 
 const factLabels = {abbot:'Trụ trì',area:'Diện tích',founded:'Năm thành lập',hours:'Giờ mở cửa',aliases:'Tên thường gọi',verified:'Ngày xác minh'};
 const tabs = {overview:'Giới thiệu',events:'Sự kiện',posts:'Bài viết',photos:'Hình ảnh'};
-const link = (url,label) => url ? '<a class="text-link" target="_blank" rel="noopener noreferrer" href="'+E(url)+'">'+E(label)+'</a>' : '';
 
-export function renderTempleOverview(temple, guide, stays=[], photos=[], comments=[]) {
+export function renderTempleOverview(temple, guide, stays=[], photos=[], comments=[], custom=null) {
   const {inline,sidebar} = renderTempleStays(temple,stays);
   const facts = Object.entries({abbot:temple.abbot||'Chưa xác minh',area:temple.area,founded:temple.founded,hours:temple.hours||'Chưa cập nhật',aliases:temple.aliases,verified:temple.verified})
     .filter(([,value])=>value)
     .map(([field,value])=>'<dt>'+E(factLabels[field])+'</dt><dd>'+E(value)+(!guide&&field==='area'&&temple.areaSource?' <span class="fact-source">'+link(temple.areaSource,'Xem nguồn')+'</span>':'')+'</dd>').join('');
-  const introduction = guide ? (inline ? renderTempleGuide(temple,inline,photos) : guide) : '<section class="card"><h3>Giới thiệu</h3>'+(temple.description?'<p class="prose">'+E(temple.description)+'</p>':'<p class="muted">Chưa cập nhật giới thiệu.</p>')+(temple.features?'<h3 style="margin-top:15px">Đặc điểm</h3><p class="prose">'+E(temple.features)+'</p>':'')+inline+'</section>';
+  const introduction = guide ? (inline ? renderTempleGuide(temple,inline,photos,custom) : guide) : '<section class="card"><h3>Giới thiệu</h3>'+(temple.description?'<p class="prose">'+E(temple.description)+'</p>':'<p class="muted">Chưa cập nhật giới thiệu.</p>')+(temple.features?'<h3 style="margin-top:15px">Đặc điểm</h3><p class="prose">'+E(temple.features)+'</p>':'')+inline+'</section>';
   const basicInfo = '<section class="card facts"><h3>Thông tin cơ bản</h3><dl>'+facts+'</dl>'+(guide?'':'<div class="actions">'+link(temple.source,'Nguồn thông tin')+'</div>')+
     '<button type="button" class="quiet" id="suggest">Góp ý chỉnh sửa</button></section>';
   const discussion = comments.filter(comment=>comment.kind==='temples' && comment.target===temple.id);

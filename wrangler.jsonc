@@ -8,7 +8,7 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/danh-sach", "/danh-sach/", "/quan-tri", "/quan-tri/"]
+    "run_worker_first": ["/", "/danh-sach", "/danh-sach/", "/quan-tri", "/quan-tri/", "/tu-tap", "/tu-tap/"]
   },
   "routes": [
     {
